@@ -1,0 +1,3065 @@
+{
+  "金": [
+    {
+      "file": "金-bigseal.svg",
+      "prefix": "金",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "金-bronze.svg",
+      "prefix": "金",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "金-kaishu.png",
+      "prefix": "金",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "金-mingti-kangxi.svg",
+      "prefix": "金",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "金-seal.svg",
+      "prefix": "金",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "木": [
+    {
+      "file": "木-bigseal.svg",
+      "prefix": "木",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "木-bronze.svg",
+      "prefix": "木",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "木-kaishu.png",
+      "prefix": "木",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "木-mingti-kangxi.svg",
+      "prefix": "木",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "木-oracle.svg",
+      "prefix": "木",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "木-seal.svg",
+      "prefix": "木",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "木-silk.svg",
+      "prefix": "木",
+      "stage_key": "silk",
+      "variant": "1"
+    }
+  ],
+  "水": [
+    {
+      "file": "水-bigseal.svg",
+      "prefix": "水",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "水-bronze-warring.svg",
+      "prefix": "水",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "水-bronze.svg",
+      "prefix": "水",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "水-kaishu.png",
+      "prefix": "水",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "水-mingti-Kangxi.svg",
+      "prefix": "水",
+      "stage_key": "mingti",
+      "variant": "Kangxi"
+    },
+    {
+      "file": "水-mingti-kangxi.svg",
+      "prefix": "水",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "水-oracle.svg",
+      "prefix": "水",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "水-seal.svg",
+      "prefix": "水",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "水-silk.svg",
+      "prefix": "水",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "水-slip.svg",
+      "prefix": "水",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "火": [
+    {
+      "file": "火-bigseal.svg",
+      "prefix": "火",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "火-bronze-2.svg",
+      "prefix": "火",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "火-bronze-3.svg",
+      "prefix": "火",
+      "stage_key": "bronze",
+      "variant": "3"
+    },
+    {
+      "file": "火-bronze-spring.svg",
+      "prefix": "火",
+      "stage_key": "bronze",
+      "variant": "spring"
+    },
+    {
+      "file": "火-bronze.svg",
+      "prefix": "火",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "火-kaishu.png",
+      "prefix": "火",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "火-mingti-kangxi.svg",
+      "prefix": "火",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "火-oracle-2.svg",
+      "prefix": "火",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "火-oracle-3.svg",
+      "prefix": "火",
+      "stage_key": "oracle",
+      "variant": "3"
+    },
+    {
+      "file": "火-oracle-4.svg",
+      "prefix": "火",
+      "stage_key": "oracle",
+      "variant": "4"
+    },
+    {
+      "file": "火-oracle.svg",
+      "prefix": "火",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "火-seal.svg",
+      "prefix": "火",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "火-silk.svg",
+      "prefix": "火",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "火-slip.svg",
+      "prefix": "火",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "土": [
+    {
+      "file": "土-bigseal.svg",
+      "prefix": "土",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "土-bronze-2.svg",
+      "prefix": "土",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "土-bronze-3.svg",
+      "prefix": "土",
+      "stage_key": "bronze",
+      "variant": "3"
+    },
+    {
+      "file": "土-bronze-spring.svg",
+      "prefix": "土",
+      "stage_key": "bronze",
+      "variant": "spring"
+    },
+    {
+      "file": "土-bronze.svg",
+      "prefix": "土",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "土-kaishu.png",
+      "prefix": "土",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "土-mingti-kangxi.svg",
+      "prefix": "土",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "土-oracle-2.svg",
+      "prefix": "土",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "土-oracle-3.svg",
+      "prefix": "土",
+      "stage_key": "oracle",
+      "variant": "3"
+    },
+    {
+      "file": "土-oracle-4.svg",
+      "prefix": "土",
+      "stage_key": "oracle",
+      "variant": "4"
+    },
+    {
+      "file": "土-oracle-5.svg",
+      "prefix": "土",
+      "stage_key": "oracle",
+      "variant": "5"
+    },
+    {
+      "file": "土-oracle-6.svg",
+      "prefix": "土",
+      "stage_key": "oracle",
+      "variant": "6"
+    },
+    {
+      "file": "土-oracle.svg",
+      "prefix": "土",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "土-seal.svg",
+      "prefix": "土",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "土-silk.svg",
+      "prefix": "土",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "土-slip.svg",
+      "prefix": "土",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "雷": [],
+  "云": [
+    {
+      "file": "云-oracle.svg",
+      "prefix": "云",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "云-seal.svg",
+      "prefix": "云",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "雲-bigseal.svg",
+      "prefix": "雲",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "雲-seal.svg",
+      "prefix": "雲",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "人": [
+    {
+      "file": "人-bigseal-2.svg",
+      "prefix": "人",
+      "stage_key": "bigseal",
+      "variant": "2"
+    },
+    {
+      "file": "人-bigseal.svg",
+      "prefix": "人",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "人-bronze-2.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "人-bronze-3.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "3"
+    },
+    {
+      "file": "人-bronze-4.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "4"
+    },
+    {
+      "file": "人-bronze-shang.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "人-bronze-spring-2.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "spring-2"
+    },
+    {
+      "file": "人-bronze-spring-3.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "spring-3"
+    },
+    {
+      "file": "人-bronze-spring-4.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "spring-4"
+    },
+    {
+      "file": "人-bronze-spring.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "spring"
+    },
+    {
+      "file": "人-bronze-warring-2.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "warring-2"
+    },
+    {
+      "file": "人-bronze-warring.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "人-bronze.svg",
+      "prefix": "人",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "人-clerical.svg",
+      "prefix": "人",
+      "stage_key": "clerical",
+      "variant": "1"
+    },
+    {
+      "file": "人-hanjian.svg",
+      "prefix": "人",
+      "stage_key": "hanjian",
+      "variant": "1"
+    },
+    {
+      "file": "人-kai-Kaicheng.svg",
+      "prefix": "人",
+      "stage_key": "kai",
+      "variant": "Kaicheng"
+    },
+    {
+      "file": "人-kaishu.png",
+      "prefix": "人",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "人-mingti-Kangxi.svg",
+      "prefix": "人",
+      "stage_key": "mingti",
+      "variant": "Kangxi"
+    },
+    {
+      "file": "人-mingti-kangxi.svg",
+      "prefix": "人",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "人-oracle-2.svg",
+      "prefix": "人",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "人-oracle-3.svg",
+      "prefix": "人",
+      "stage_key": "oracle",
+      "variant": "3"
+    },
+    {
+      "file": "人-oracle-4.svg",
+      "prefix": "人",
+      "stage_key": "oracle",
+      "variant": "4"
+    },
+    {
+      "file": "人-oracle-5.svg",
+      "prefix": "人",
+      "stage_key": "oracle",
+      "variant": "5"
+    },
+    {
+      "file": "人-oracle-zhouyuan.svg",
+      "prefix": "人",
+      "stage_key": "oracle",
+      "variant": "zhouyuan"
+    },
+    {
+      "file": "人-oracle.svg",
+      "prefix": "人",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "人-seal.svg",
+      "prefix": "人",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "人-silk-2.svg",
+      "prefix": "人",
+      "stage_key": "silk",
+      "variant": "2"
+    },
+    {
+      "file": "人-silk-3.svg",
+      "prefix": "人",
+      "stage_key": "silk",
+      "variant": "3"
+    },
+    {
+      "file": "人-silk.svg",
+      "prefix": "人",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "人-slip.svg",
+      "prefix": "人",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "从": [
+    {
+      "file": "从-bigseal.svg",
+      "prefix": "从",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "从-bronze.svg",
+      "prefix": "从",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "从-oracle.svg",
+      "prefix": "从",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "从-seal.svg",
+      "prefix": "从",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "從-bigseal.svg",
+      "prefix": "從",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "從-bronze.svg",
+      "prefix": "從",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "從-seal.svg",
+      "prefix": "從",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "草": [
+    {
+      "file": "草-bigseal.svg",
+      "prefix": "草",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "草-seal.svg",
+      "prefix": "草",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "花": [
+    {
+      "file": "花-bigseal.svg",
+      "prefix": "花",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "花-seal.svg",
+      "prefix": "花",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "華-bigseal.svg",
+      "prefix": "華",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "華-bronze.svg",
+      "prefix": "華",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "華-seal.svg",
+      "prefix": "華",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "孝": [
+    {
+      "file": "孝-bronze.svg",
+      "prefix": "孝",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "孝-clerical-han.svg",
+      "prefix": "孝",
+      "stage_key": "clerical",
+      "variant": "han"
+    }
+  ],
+  "学": [
+    {
+      "file": "學-bigseal.svg",
+      "prefix": "學",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "學-bronze-warring.svg",
+      "prefix": "學",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "學-bronze.svg",
+      "prefix": "學",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "學-oracle-2.svg",
+      "prefix": "學",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "學-oracle-3.svg",
+      "prefix": "學",
+      "stage_key": "oracle",
+      "variant": "3"
+    },
+    {
+      "file": "學-oracle-4.svg",
+      "prefix": "學",
+      "stage_key": "oracle",
+      "variant": "4"
+    },
+    {
+      "file": "學-oracle-5.svg",
+      "prefix": "學",
+      "stage_key": "oracle",
+      "variant": "5"
+    },
+    {
+      "file": "學-oracle.svg",
+      "prefix": "學",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "學-seal.svg",
+      "prefix": "學",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "學-silk.svg",
+      "prefix": "學",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "學-slip.svg",
+      "prefix": "學",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "日": [
+    {
+      "file": "日-bigseal.svg",
+      "prefix": "日",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "日-bronze.svg",
+      "prefix": "日",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "日-kaishu.png",
+      "prefix": "日",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "日-mingti-kangxi.svg",
+      "prefix": "日",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "日-oracle-2.png",
+      "prefix": "日",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "日-oracle.svg",
+      "prefix": "日",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "日-seal.svg",
+      "prefix": "日",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "日-silk.svg",
+      "prefix": "日",
+      "stage_key": "silk",
+      "variant": "1"
+    }
+  ],
+  "月": [
+    {
+      "file": "月-bigseal.svg",
+      "prefix": "月",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "月-bronze.svg",
+      "prefix": "月",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "月-kaishu.png",
+      "prefix": "月",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "月-mingti-kangxi.svg",
+      "prefix": "月",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "月-oracle-2.svg",
+      "prefix": "月",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "月-oracle.svg",
+      "prefix": "月",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "月-seal.svg",
+      "prefix": "月",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "月-silk.svg",
+      "prefix": "月",
+      "stage_key": "silk",
+      "variant": "1"
+    }
+  ],
+  "风": [
+    {
+      "file": "風-bigseal.svg",
+      "prefix": "風",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "風-bronze-2.svg",
+      "prefix": "風",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "風-kaishu.png",
+      "prefix": "風",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "風-mingti-kangxi.svg",
+      "prefix": "風",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "風-seal.svg",
+      "prefix": "風",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "風-silk.svg",
+      "prefix": "風",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "風-slip.svg",
+      "prefix": "風",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "雨": [
+    {
+      "file": "雨-bigseal.svg",
+      "prefix": "雨",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "雨-bronze-warring.svg",
+      "prefix": "雨",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "雨-bronze.svg",
+      "prefix": "雨",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "雨-kaishu.png",
+      "prefix": "雨",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "雨-mingti-kangxi.svg",
+      "prefix": "雨",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "雨-oracle.svg",
+      "prefix": "雨",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "雨-seal.svg",
+      "prefix": "雨",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "雨-silk.svg",
+      "prefix": "雨",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "雨-slip.svg",
+      "prefix": "雨",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "山": [
+    {
+      "file": "山-bigseal.svg",
+      "prefix": "山",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "山-bronze.svg",
+      "prefix": "山",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "山-kaishu.png",
+      "prefix": "山",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "山-mingti-kangxi.svg",
+      "prefix": "山",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "山-oracle.svg",
+      "prefix": "山",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "山-seal.svg",
+      "prefix": "山",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "山-silk.svg",
+      "prefix": "山",
+      "stage_key": "silk",
+      "variant": "1"
+    }
+  ],
+  "川": [
+    {
+      "file": "川-bigseal.svg",
+      "prefix": "川",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "川-bronze-2.svg",
+      "prefix": "川",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "川-bronze-warring.svg",
+      "prefix": "川",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "川-bronze.svg",
+      "prefix": "川",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "川-oracle-2.svg",
+      "prefix": "川",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "川-oracle-3.svg",
+      "prefix": "川",
+      "stage_key": "oracle",
+      "variant": "3"
+    },
+    {
+      "file": "川-oracle-4.svg",
+      "prefix": "川",
+      "stage_key": "oracle",
+      "variant": "4"
+    },
+    {
+      "file": "川-oracle-5.svg",
+      "prefix": "川",
+      "stage_key": "oracle",
+      "variant": "5"
+    },
+    {
+      "file": "川-oracle-6.svg",
+      "prefix": "川",
+      "stage_key": "oracle",
+      "variant": "6"
+    },
+    {
+      "file": "川-oracle.svg",
+      "prefix": "川",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "川-seal.svg",
+      "prefix": "川",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "川-silk-2.svg",
+      "prefix": "川",
+      "stage_key": "silk",
+      "variant": "2"
+    },
+    {
+      "file": "川-silk-3.svg",
+      "prefix": "川",
+      "stage_key": "silk",
+      "variant": "3"
+    },
+    {
+      "file": "川-silk-4.svg",
+      "prefix": "川",
+      "stage_key": "silk",
+      "variant": "4"
+    },
+    {
+      "file": "川-silk-5.svg",
+      "prefix": "川",
+      "stage_key": "silk",
+      "variant": "5"
+    },
+    {
+      "file": "川-silk.svg",
+      "prefix": "川",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "川-slip.svg",
+      "prefix": "川",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "石": [
+    {
+      "file": "石-bigseal.svg",
+      "prefix": "石",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "石-bronze.svg",
+      "prefix": "石",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "石-kaishu.png",
+      "prefix": "石",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "石-mingti-kangxi.svg",
+      "prefix": "石",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "石-oracle.svg",
+      "prefix": "石",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "石-seal.svg",
+      "prefix": "石",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "石-silk.svg",
+      "prefix": "石",
+      "stage_key": "silk",
+      "variant": "1"
+    }
+  ],
+  "田": [
+    {
+      "file": "田-bigseal.svg",
+      "prefix": "田",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "田-bronze-shang.svg",
+      "prefix": "田",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "田-bronze.svg",
+      "prefix": "田",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "田-kaishu.png",
+      "prefix": "田",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "田-mingti-kangxi.svg",
+      "prefix": "田",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "田-oracle.svg",
+      "prefix": "田",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "田-seal.svg",
+      "prefix": "田",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "田-silk.svg",
+      "prefix": "田",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "田-slip.svg",
+      "prefix": "田",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "邑": [
+    {
+      "file": "邑-bigseal.svg",
+      "prefix": "邑",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "邑-bronze.svg",
+      "prefix": "邑",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "邑-kaishu.png",
+      "prefix": "邑",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "邑-mingti-kangxi.svg",
+      "prefix": "邑",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "邑-oracle.svg",
+      "prefix": "邑",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "邑-seal.svg",
+      "prefix": "邑",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "目": [
+    {
+      "file": "目-bigseal.svg",
+      "prefix": "目",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "目-bronze.svg",
+      "prefix": "目",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "目-kaishu.png",
+      "prefix": "目",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "目-mingti-kangxi.svg",
+      "prefix": "目",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "目-oracle.svg",
+      "prefix": "目",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "目-seal.svg",
+      "prefix": "目",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "目-slip.svg",
+      "prefix": "目",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "耳": [
+    {
+      "file": "耳-bigseal.svg",
+      "prefix": "耳",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "耳-bronze-2.svg",
+      "prefix": "耳",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "耳-bronze-shang-2.svg",
+      "prefix": "耳",
+      "stage_key": "bronze",
+      "variant": "shang-2"
+    },
+    {
+      "file": "耳-bronze-shang-3.svg",
+      "prefix": "耳",
+      "stage_key": "bronze",
+      "variant": "shang-3"
+    },
+    {
+      "file": "耳-bronze-shang.svg",
+      "prefix": "耳",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "耳-bronze.svg",
+      "prefix": "耳",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "耳-kaishu.png",
+      "prefix": "耳",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "耳-mingti-kangxi.svg",
+      "prefix": "耳",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "耳-oracle-2.svg",
+      "prefix": "耳",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "耳-oracle-3.svg",
+      "prefix": "耳",
+      "stage_key": "oracle",
+      "variant": "3"
+    },
+    {
+      "file": "耳-oracle.svg",
+      "prefix": "耳",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "耳-seal.svg",
+      "prefix": "耳",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "耳-silk-2.svg",
+      "prefix": "耳",
+      "stage_key": "silk",
+      "variant": "2"
+    },
+    {
+      "file": "耳-silk.svg",
+      "prefix": "耳",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "耳-slip.svg",
+      "prefix": "耳",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "口": [
+    {
+      "file": "口-bigseal.svg",
+      "prefix": "口",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "口-bronze-shang.svg",
+      "prefix": "口",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "口-bronze.svg",
+      "prefix": "口",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "口-kaishu.png",
+      "prefix": "口",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "口-mingti-kangxi.svg",
+      "prefix": "口",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "口-oracle.svg",
+      "prefix": "口",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "口-seal.svg",
+      "prefix": "口",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "口-silk.svg",
+      "prefix": "口",
+      "stage_key": "silk",
+      "variant": "1"
+    }
+  ],
+  "手": [
+    {
+      "file": "手-bigseal.svg",
+      "prefix": "手",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "手-bronze.svg",
+      "prefix": "手",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "手-kaishu.png",
+      "prefix": "手",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "手-mingti-kangxi.svg",
+      "prefix": "手",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "手-seal.svg",
+      "prefix": "手",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "手-silk.svg",
+      "prefix": "手",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "手-slip.svg",
+      "prefix": "手",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "心": [
+    {
+      "file": "心-bigseal.svg",
+      "prefix": "心",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "心-bronze-shang.svg",
+      "prefix": "心",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "心-bronze-spring-2.svg",
+      "prefix": "心",
+      "stage_key": "bronze",
+      "variant": "spring-2"
+    },
+    {
+      "file": "心-bronze-spring.svg",
+      "prefix": "心",
+      "stage_key": "bronze",
+      "variant": "spring"
+    },
+    {
+      "file": "心-bronze-warring.svg",
+      "prefix": "心",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "心-bronze.svg",
+      "prefix": "心",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "心-kaishu.png",
+      "prefix": "心",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "心-mingti-kangxi.svg",
+      "prefix": "心",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "心-oracle.svg",
+      "prefix": "心",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "心-seal.svg",
+      "prefix": "心",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "心-silk.svg",
+      "prefix": "心",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "心-slip.svg",
+      "prefix": "心",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "牛": [
+    {
+      "file": "牛-bigseal.svg",
+      "prefix": "牛",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "牛-bronze-2.svg",
+      "prefix": "牛",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "牛-bronze-shang.svg",
+      "prefix": "牛",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "牛-bronze.svg",
+      "prefix": "牛",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "牛-kaishu.png",
+      "prefix": "牛",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "牛-mingti-kangxi.svg",
+      "prefix": "牛",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "牛-oracle.svg",
+      "prefix": "牛",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "牛-seal.svg",
+      "prefix": "牛",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "牛-silk.svg",
+      "prefix": "牛",
+      "stage_key": "silk",
+      "variant": "1"
+    }
+  ],
+  "马": [
+    {
+      "file": "马-kaishu.svg",
+      "prefix": "马",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "馬-bigseal.svg",
+      "prefix": "馬",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "馬-bronze-2.svg",
+      "prefix": "馬",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "馬-bronze-shang.svg",
+      "prefix": "馬",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "馬-bronze-spring.svg",
+      "prefix": "馬",
+      "stage_key": "bronze",
+      "variant": "spring"
+    },
+    {
+      "file": "馬-bronze-warring-2.svg",
+      "prefix": "馬",
+      "stage_key": "bronze",
+      "variant": "warring-2"
+    },
+    {
+      "file": "馬-bronze-warring-3.svg",
+      "prefix": "馬",
+      "stage_key": "bronze",
+      "variant": "warring-3"
+    },
+    {
+      "file": "馬-bronze-warring.svg",
+      "prefix": "馬",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "馬-bronze.svg",
+      "prefix": "馬",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "馬-clerical-han.svg",
+      "prefix": "馬",
+      "stage_key": "clerical",
+      "variant": "han"
+    },
+    {
+      "file": "馬-clerical.png",
+      "prefix": "馬",
+      "stage_key": "clerical",
+      "variant": "1"
+    },
+    {
+      "file": "馬-kaishu.png",
+      "prefix": "馬",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "馬-kaishu.svg",
+      "prefix": "馬",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "馬-mingti-kangxi.svg",
+      "prefix": "馬",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "馬-oracle-2.svg",
+      "prefix": "馬",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "馬-oracle-3.svg",
+      "prefix": "馬",
+      "stage_key": "oracle",
+      "variant": "3"
+    },
+    {
+      "file": "馬-oracle-4.svg",
+      "prefix": "馬",
+      "stage_key": "oracle",
+      "variant": "4"
+    },
+    {
+      "file": "馬-oracle-5.svg",
+      "prefix": "馬",
+      "stage_key": "oracle",
+      "variant": "5"
+    },
+    {
+      "file": "馬-oracle.svg",
+      "prefix": "馬",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "馬-seal.svg",
+      "prefix": "馬",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "馬-silk-2.svg",
+      "prefix": "馬",
+      "stage_key": "silk",
+      "variant": "2"
+    },
+    {
+      "file": "馬-silk-3.svg",
+      "prefix": "馬",
+      "stage_key": "silk",
+      "variant": "3"
+    },
+    {
+      "file": "馬-silk.svg",
+      "prefix": "馬",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "馬-slip.svg",
+      "prefix": "馬",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "羊": [
+    {
+      "file": "羊-bigseal.svg",
+      "prefix": "羊",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "羊-bronze-shang.svg",
+      "prefix": "羊",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "羊-bronze.svg",
+      "prefix": "羊",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "羊-kaishu.png",
+      "prefix": "羊",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "羊-mingti-kangxi.svg",
+      "prefix": "羊",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "羊-oracle.svg",
+      "prefix": "羊",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "羊-seal.svg",
+      "prefix": "羊",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "犬": [
+    {
+      "file": "犬-bigseal.svg",
+      "prefix": "犬",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "犬-bronze-shang.svg",
+      "prefix": "犬",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "犬-bronze.svg",
+      "prefix": "犬",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "犬-kaishu.png",
+      "prefix": "犬",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "犬-mingti-kangxi.svg",
+      "prefix": "犬",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "犬-oracle.svg",
+      "prefix": "犬",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "犬-seal.svg",
+      "prefix": "犬",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "犬-silk.svg",
+      "prefix": "犬",
+      "stage_key": "silk",
+      "variant": "1"
+    }
+  ],
+  "虎": [
+    {
+      "file": "虎-bronze-shang.svg",
+      "prefix": "虎",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "虎-bronze-spring.svg",
+      "prefix": "虎",
+      "stage_key": "bronze",
+      "variant": "spring"
+    },
+    {
+      "file": "虎-bronze.svg",
+      "prefix": "虎",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "虎-oracle.svg",
+      "prefix": "虎",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "虎-seal.svg",
+      "prefix": "虎",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "虎-silk.svg",
+      "prefix": "虎",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "虎-slip.svg",
+      "prefix": "虎",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "舟": [
+    {
+      "file": "舟-bigseal.svg",
+      "prefix": "舟",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "舟-bronze-shang.svg",
+      "prefix": "舟",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "舟-bronze.svg",
+      "prefix": "舟",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "舟-kaishu.png",
+      "prefix": "舟",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "舟-mingti-kangxi.svg",
+      "prefix": "舟",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "舟-oracle.svg",
+      "prefix": "舟",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "舟-seal.svg",
+      "prefix": "舟",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "车": [
+    {
+      "file": "車-bigseal.svg",
+      "prefix": "車",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "車-bronze-2.svg",
+      "prefix": "車",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "車-bronze-3.svg",
+      "prefix": "車",
+      "stage_key": "bronze",
+      "variant": "3"
+    },
+    {
+      "file": "車-bronze-4.svg",
+      "prefix": "車",
+      "stage_key": "bronze",
+      "variant": "4"
+    },
+    {
+      "file": "車-bronze-5.svg",
+      "prefix": "車",
+      "stage_key": "bronze",
+      "variant": "5"
+    },
+    {
+      "file": "車-bronze-shang.svg",
+      "prefix": "車",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "車-bronze-spring.svg",
+      "prefix": "車",
+      "stage_key": "bronze",
+      "variant": "spring"
+    },
+    {
+      "file": "車-bronze-warring.svg",
+      "prefix": "車",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "車-bronze.svg",
+      "prefix": "車",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "車-kaishu.png",
+      "prefix": "車",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "車-mingti-kangxi.svg",
+      "prefix": "車",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "車-oracle-2.svg",
+      "prefix": "車",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "車-oracle-3.svg",
+      "prefix": "車",
+      "stage_key": "oracle",
+      "variant": "3"
+    },
+    {
+      "file": "車-oracle-4.svg",
+      "prefix": "車",
+      "stage_key": "oracle",
+      "variant": "4"
+    },
+    {
+      "file": "車-oracle-5.svg",
+      "prefix": "車",
+      "stage_key": "oracle",
+      "variant": "5"
+    },
+    {
+      "file": "車-oracle-6.svg",
+      "prefix": "車",
+      "stage_key": "oracle",
+      "variant": "6"
+    },
+    {
+      "file": "車-oracle.svg",
+      "prefix": "車",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "車-seal.svg",
+      "prefix": "車",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "車-silk.svg",
+      "prefix": "車",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "車-slip.svg",
+      "prefix": "車",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "门": [
+    {
+      "file": "門-bigseal.svg",
+      "prefix": "門",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "門-bronze-shang.svg",
+      "prefix": "門",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "門-bronze.svg",
+      "prefix": "門",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "門-kaishu.png",
+      "prefix": "門",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "門-mingti-kangxi.svg",
+      "prefix": "門",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "門-oracle-2.svg",
+      "prefix": "門",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "門-oracle.svg",
+      "prefix": "門",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "門-seal.svg",
+      "prefix": "門",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "門-silk.svg",
+      "prefix": "門",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "門-slip.svg",
+      "prefix": "門",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "刀": [
+    {
+      "file": "刀-bigseal.svg",
+      "prefix": "刀",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "刀-bronze-shang.svg",
+      "prefix": "刀",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "刀-bronze.svg",
+      "prefix": "刀",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "刀-kaishu.png",
+      "prefix": "刀",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "刀-mingti-kangxi.svg",
+      "prefix": "刀",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "刀-oracle.svg",
+      "prefix": "刀",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "刀-seal.svg",
+      "prefix": "刀",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "刀-silk.svg",
+      "prefix": "刀",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "刀-slip.svg",
+      "prefix": "刀",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "弓": [
+    {
+      "file": "弓-bigseal.svg",
+      "prefix": "弓",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "弓-bronze.svg",
+      "prefix": "弓",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "弓-kaishu.png",
+      "prefix": "弓",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "弓-mingti-kangxi.svg",
+      "prefix": "弓",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "弓-oracle.svg",
+      "prefix": "弓",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "弓-seal.svg",
+      "prefix": "弓",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "弓-silk.svg",
+      "prefix": "弓",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "弓-slip.svg",
+      "prefix": "弓",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "鼎": [
+    {
+      "file": "鼎-bigseal.svg",
+      "prefix": "鼎",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "鼎-bronze.svg",
+      "prefix": "鼎",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "鼎-kaishu.png",
+      "prefix": "鼎",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "鼎-mingti-kangxi.svg",
+      "prefix": "鼎",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "鼎-oracle.svg",
+      "prefix": "鼎",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "鼎-seal.svg",
+      "prefix": "鼎",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "禾": [
+    {
+      "file": "禾-bigseal.svg",
+      "prefix": "禾",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "禾-bronze.svg",
+      "prefix": "禾",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "禾-kaishu.png",
+      "prefix": "禾",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "禾-mingti-kangxi.svg",
+      "prefix": "禾",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "禾-oracle.svg",
+      "prefix": "禾",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "禾-seal.svg",
+      "prefix": "禾",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "米": [
+    {
+      "file": "米-bigseal.svg",
+      "prefix": "米",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "米-bronze.svg",
+      "prefix": "米",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "米-kaishu.png",
+      "prefix": "米",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "米-mingti-kangxi.svg",
+      "prefix": "米",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "米-oracle.svg",
+      "prefix": "米",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "米-seal.svg",
+      "prefix": "米",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "米-silk.svg",
+      "prefix": "米",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "米-slip.svg",
+      "prefix": "米",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "桑": [
+    {
+      "file": "桑-bigseal.svg",
+      "prefix": "桑",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "桑-oracle.svg",
+      "prefix": "桑",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "桑-seal.svg",
+      "prefix": "桑",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "林": [
+    {
+      "file": "林-bigseal.svg",
+      "prefix": "林",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "林-bronze.svg",
+      "prefix": "林",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "林-oracle.svg",
+      "prefix": "林",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "林-seal.svg",
+      "prefix": "林",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "一": [
+    {
+      "file": "一-bigseal.svg",
+      "prefix": "一",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "一-bronze.svg",
+      "prefix": "一",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "一-clerical.svg",
+      "prefix": "一",
+      "stage_key": "clerical",
+      "variant": "1"
+    },
+    {
+      "file": "一-hanjian.svg",
+      "prefix": "一",
+      "stage_key": "hanjian",
+      "variant": "1"
+    },
+    {
+      "file": "一-kai-Kaicheng.svg",
+      "prefix": "一",
+      "stage_key": "kai",
+      "variant": "Kaicheng"
+    },
+    {
+      "file": "一-kaishu.png",
+      "prefix": "一",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "一-mingti-Kangxi.svg",
+      "prefix": "一",
+      "stage_key": "mingti",
+      "variant": "Kangxi"
+    },
+    {
+      "file": "一-mingti-kangxi.svg",
+      "prefix": "一",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "一-oracle-western.svg",
+      "prefix": "一",
+      "stage_key": "oracle",
+      "variant": "western"
+    },
+    {
+      "file": "一-oracle.svg",
+      "prefix": "一",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "一-seal.svg",
+      "prefix": "一",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "一-silk.svg",
+      "prefix": "一",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "一-slip.svg",
+      "prefix": "一",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "三": [
+    {
+      "file": "三-bigseal-2.svg",
+      "prefix": "三",
+      "stage_key": "bigseal",
+      "variant": "2"
+    },
+    {
+      "file": "三-bigseal.svg",
+      "prefix": "三",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "三-bronze.svg",
+      "prefix": "三",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "三-oracle.svg",
+      "prefix": "三",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "三-seal.svg",
+      "prefix": "三",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "三-silk.svg",
+      "prefix": "三",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "三-slip.svg",
+      "prefix": "三",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "四": [
+    {
+      "file": "四-bigseal-2.svg",
+      "prefix": "四",
+      "stage_key": "bigseal",
+      "variant": "2"
+    },
+    {
+      "file": "四-bigseal.svg",
+      "prefix": "四",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "四-bronze-shang.svg",
+      "prefix": "四",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "四-bronze-spring-2.svg",
+      "prefix": "四",
+      "stage_key": "bronze",
+      "variant": "spring-2"
+    },
+    {
+      "file": "四-bronze-spring.svg",
+      "prefix": "四",
+      "stage_key": "bronze",
+      "variant": "spring"
+    },
+    {
+      "file": "四-bronze-warring-2.svg",
+      "prefix": "四",
+      "stage_key": "bronze",
+      "variant": "warring-2"
+    },
+    {
+      "file": "四-bronze-warring.svg",
+      "prefix": "四",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "四-bronze.svg",
+      "prefix": "四",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "四-clerical.svg",
+      "prefix": "四",
+      "stage_key": "clerical",
+      "variant": "1"
+    },
+    {
+      "file": "四-oracle.svg",
+      "prefix": "四",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "四-seal.svg",
+      "prefix": "四",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "四-silk-2.svg",
+      "prefix": "四",
+      "stage_key": "silk",
+      "variant": "2"
+    },
+    {
+      "file": "四-silk-3.svg",
+      "prefix": "四",
+      "stage_key": "silk",
+      "variant": "3"
+    },
+    {
+      "file": "四-silk-4.svg",
+      "prefix": "四",
+      "stage_key": "silk",
+      "variant": "4"
+    },
+    {
+      "file": "四-silk-5.svg",
+      "prefix": "四",
+      "stage_key": "silk",
+      "variant": "5"
+    },
+    {
+      "file": "四-silk.svg",
+      "prefix": "四",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "四-slip.svg",
+      "prefix": "四",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "五": [
+    {
+      "file": "五-bigseal.svg",
+      "prefix": "五",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "五-bronze.svg",
+      "prefix": "五",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "五-oracle.svg",
+      "prefix": "五",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "五-seal.svg",
+      "prefix": "五",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "五-silk.svg",
+      "prefix": "五",
+      "stage_key": "silk",
+      "variant": "1"
+    }
+  ],
+  "十": [
+    {
+      "file": "十-bigseal.svg",
+      "prefix": "十",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "十-bronze-2.svg",
+      "prefix": "十",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "十-bronze-3.svg",
+      "prefix": "十",
+      "stage_key": "bronze",
+      "variant": "3"
+    },
+    {
+      "file": "十-bronze-4.svg",
+      "prefix": "十",
+      "stage_key": "bronze",
+      "variant": "4"
+    },
+    {
+      "file": "十-bronze-5.svg",
+      "prefix": "十",
+      "stage_key": "bronze",
+      "variant": "5"
+    },
+    {
+      "file": "十-bronze-shang.svg",
+      "prefix": "十",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "十-bronze-spring-2.svg",
+      "prefix": "十",
+      "stage_key": "bronze",
+      "variant": "spring-2"
+    },
+    {
+      "file": "十-bronze-spring.svg",
+      "prefix": "十",
+      "stage_key": "bronze",
+      "variant": "spring"
+    },
+    {
+      "file": "十-bronze-warring-2.svg",
+      "prefix": "十",
+      "stage_key": "bronze",
+      "variant": "warring-2"
+    },
+    {
+      "file": "十-bronze-warring.svg",
+      "prefix": "十",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "十-bronze.svg",
+      "prefix": "十",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "十-kaishu.png",
+      "prefix": "十",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "十-mingti-kangxi.svg",
+      "prefix": "十",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "十-oracle.svg",
+      "prefix": "十",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "十-seal.svg",
+      "prefix": "十",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "十-silk-2.svg",
+      "prefix": "十",
+      "stage_key": "silk",
+      "variant": "2"
+    },
+    {
+      "file": "十-silk-3.svg",
+      "prefix": "十",
+      "stage_key": "silk",
+      "variant": "3"
+    },
+    {
+      "file": "十-silk.svg",
+      "prefix": "十",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "十-slip.svg",
+      "prefix": "十",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "大": [
+    {
+      "file": "大-bigseal.svg",
+      "prefix": "大",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "大-bronze-2.svg",
+      "prefix": "大",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "大-bronze-3.svg",
+      "prefix": "大",
+      "stage_key": "bronze",
+      "variant": "3"
+    },
+    {
+      "file": "大-bronze-4.svg",
+      "prefix": "大",
+      "stage_key": "bronze",
+      "variant": "4"
+    },
+    {
+      "file": "大-bronze-shang-2.svg",
+      "prefix": "大",
+      "stage_key": "bronze",
+      "variant": "shang-2"
+    },
+    {
+      "file": "大-bronze-shang.svg",
+      "prefix": "大",
+      "stage_key": "bronze",
+      "variant": "shang"
+    },
+    {
+      "file": "大-bronze-spring-2.svg",
+      "prefix": "大",
+      "stage_key": "bronze",
+      "variant": "spring-2"
+    },
+    {
+      "file": "大-bronze-spring.svg",
+      "prefix": "大",
+      "stage_key": "bronze",
+      "variant": "spring"
+    },
+    {
+      "file": "大-bronze-warring-2.svg",
+      "prefix": "大",
+      "stage_key": "bronze",
+      "variant": "warring-2"
+    },
+    {
+      "file": "大-bronze-warring.svg",
+      "prefix": "大",
+      "stage_key": "bronze",
+      "variant": "warring"
+    },
+    {
+      "file": "大-bronze.svg",
+      "prefix": "大",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "大-clerical.svg",
+      "prefix": "大",
+      "stage_key": "clerical",
+      "variant": "1"
+    },
+    {
+      "file": "大-kaishu.png",
+      "prefix": "大",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "大-mingti-kangxi.svg",
+      "prefix": "大",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "大-oracle-2.svg",
+      "prefix": "大",
+      "stage_key": "oracle",
+      "variant": "2"
+    },
+    {
+      "file": "大-oracle-zhouyuan.svg",
+      "prefix": "大",
+      "stage_key": "oracle",
+      "variant": "zhouyuan"
+    },
+    {
+      "file": "大-oracle.svg",
+      "prefix": "大",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "大-seal.svg",
+      "prefix": "大",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "大-silk-2.svg",
+      "prefix": "大",
+      "stage_key": "silk",
+      "variant": "2"
+    },
+    {
+      "file": "大-silk.svg",
+      "prefix": "大",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "大-slip.svg",
+      "prefix": "大",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "女": [
+    {
+      "file": "女-bigseal.svg",
+      "prefix": "女",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "女-bronze.svg",
+      "prefix": "女",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "女-kaishu.png",
+      "prefix": "女",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "女-mingti-kangxi.svg",
+      "prefix": "女",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "女-oracle-J26001.svg",
+      "prefix": "女",
+      "stage_key": "oracle",
+      "variant": "J26001"
+    },
+    {
+      "file": "女-oracle.svg",
+      "prefix": "女",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "女-seal.svg",
+      "prefix": "女",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "女-silk.svg",
+      "prefix": "女",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "女-slip.svg",
+      "prefix": "女",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "子": [
+    {
+      "file": "子-bigseal.svg",
+      "prefix": "子",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "子-bronze-2.svg",
+      "prefix": "子",
+      "stage_key": "bronze",
+      "variant": "2"
+    },
+    {
+      "file": "子-bronze.jpg",
+      "prefix": "子",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "子-bronze.svg",
+      "prefix": "子",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "子-kaishu.png",
+      "prefix": "子",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "子-mingti-kangxi.svg",
+      "prefix": "子",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "子-oracle-zhouyuan.svg",
+      "prefix": "子",
+      "stage_key": "oracle",
+      "variant": "zhouyuan"
+    },
+    {
+      "file": "子-oracle.svg",
+      "prefix": "子",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "子-seal.svg",
+      "prefix": "子",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "子-silk.svg",
+      "prefix": "子",
+      "stage_key": "silk",
+      "variant": "1"
+    },
+    {
+      "file": "子-slip.png",
+      "prefix": "子",
+      "stage_key": "slip",
+      "variant": "1"
+    }
+  ],
+  "父": [
+    {
+      "file": "父-bigseal.svg",
+      "prefix": "父",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "父-bronze.svg",
+      "prefix": "父",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "父-kaishu.png",
+      "prefix": "父",
+      "stage_key": "kaishu",
+      "variant": "1"
+    },
+    {
+      "file": "父-mingti-kangxi.svg",
+      "prefix": "父",
+      "stage_key": "mingti",
+      "variant": "kangxi"
+    },
+    {
+      "file": "父-oracle.svg",
+      "prefix": "父",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "父-seal.svg",
+      "prefix": "父",
+      "stage_key": "seal",
+      "variant": "1"
+    },
+    {
+      "file": "父-silk.svg",
+      "prefix": "父",
+      "stage_key": "silk",
+      "variant": "1"
+    }
+  ],
+  "母": [
+    {
+      "file": "母-bigseal.svg",
+      "prefix": "母",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "母-bronze.svg",
+      "prefix": "母",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "母-oracle.svg",
+      "prefix": "母",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "母-seal.svg",
+      "prefix": "母",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ],
+  "家": [
+    {
+      "file": "家-bigseal.svg",
+      "prefix": "家",
+      "stage_key": "bigseal",
+      "variant": "1"
+    },
+    {
+      "file": "家-bronze.svg",
+      "prefix": "家",
+      "stage_key": "bronze",
+      "variant": "1"
+    },
+    {
+      "file": "家-oracle.svg",
+      "prefix": "家",
+      "stage_key": "oracle",
+      "variant": "1"
+    },
+    {
+      "file": "家-seal.svg",
+      "prefix": "家",
+      "stage_key": "seal",
+      "variant": "1"
+    }
+  ]
+}

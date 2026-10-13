@@ -1,0 +1,894 @@
+/* ==========================================================================
+   汉字字形演变 · 证据链时间轴  ——  assets/app.js
+   数据： docs/data/chain/index.json      字表 + 全局元数据（首屏只读这一个）
+         docs/data/chain/<字>.json       单字全量（选中该字时才读）
+   图片： docs/glyphs/**（Wikimedia Commons，公有领域摹写）
+         docs/glyphs_zdic/**（汉典 zdic.net，授权存疑摹写）
+   无依赖、无框架。
+   ========================================================================== */
+'use strict';
+
+const INDEX_URL = 'docs/data/chain/index.json';
+const charUrl  = c => 'docs/data/chain/' + encodeURIComponent(c) + '.json';
+
+/* ---- 七主期 ← 16 个阶段键（子期标签取自数据里的 stage_order）；yr 只用于主轴年代标注 ---- */
+const GROUPS = [
+  { id:'oracle',    name:'甲骨文',   yr:'商 前1300–1046', era:'商代·甲骨刻辞',       keys:['oracle'] },
+  { id:'bronze',    name:'金文',     yr:'商周 前1300–前300', era:'商周·青铜器铭文',   keys:['bronze'] },
+  { id:'zhanguo',   name:'战国文字', yr:'战国 前475–前221', era:'战国秦汉简牍／帛书',  keys:['slip','silk','chuwenzi','qinwenzi'] },
+  { id:'dazhuan',   name:'大篆',     yr:'春秋战国 前770–前221', era:'籀文／大篆',      keys:['bigseal','chuanchao'] },
+  { id:'xiaozhuan', name:'小篆',     yr:'秦 前221–前206', era:'《说文解字》小篆',     keys:['seal','shuowen'] },
+  { id:'lishu',     name:'隶书',     yr:'秦汉 前221–220', era:'秦汉隶书／汉简',       keys:['clerical','hanjian'] },
+  { id:'kaishu',    name:'楷书',     yr:'魏晋以后 220–', era:'魏晋以后楷书',         keys:['kaishu','kai','mingti','kangxi'] }
+];
+const GROUP_OF_KEY = {};
+GROUPS.forEach(g => g.keys.forEach(k => { GROUP_OF_KEY[k] = g.id; }));
+
+/* 繁体 / 异体字头 → 本数据集里的简体键 */
+const ALIASES = {
+  '學':'学','斅':'学','從':'从','𨑢':'从','華':'花','雲':'云','艸':'草','靁':'雷','𦷣':'草'
+};
+
+const CERT_RANK = { '确证':3, '存疑':2, '空白':1 };
+const ZDIC_CAT_LABEL = {};
+
+let DATA = null;                       // docs/data/chain/index.json（字表 + 全局元数据）
+const STAGE_INFO = {};                 // stage_key -> {stage, era, timeline_order}
+const CHAR_INDEX = {};                 // char -> 已加载的单字全量对象
+const CHAR_LOOKUP = new Set();         // 索引里有数据的字（不加载分片也能判存在）
+const CHAR_PENDING = {};               // char -> Promise，避免同一字并发重复请求
+const DUP_BY_FILE = {};                // local_file -> duplicate_files 条目
+const state = {
+  char: '人',
+  visible: new Set(GROUPS.map(g => g.id)),
+  compare: false,
+  compareChars: [],
+  expanded: new Set(),
+  chipsExpanded: false
+};
+
+/* ------------------------------------------------------------- 小工具 */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function subKeyOf(localFile){
+  const parts = String(localFile || '').split('/');
+  return parts.length >= 3 ? parts[2] : '';
+}
+function stageInfo(k){ return STAGE_INFO[k] || { stage:k, era:'', timeline_order:999 }; }
+function normChar(raw){
+  const t = String(raw || '').trim().replace(/\s+/g,'');
+  if (!t) return '';
+  const c = Array.from(t)[0];
+  return ALIASES[c] || c;
+}
+function charObj(c){ return CHAR_INDEX[c] || null; }
+
+/* 按需加载单字分片。同一个字的并发请求只发一次；失败不缓存失败态。 */
+function ensureChar(c){
+  if (CHAR_INDEX[c]) return Promise.resolve(CHAR_INDEX[c]);
+  if (!CHAR_LOOKUP.has(c)) return Promise.resolve(null);
+  if (CHAR_PENDING[c]) return CHAR_PENDING[c];
+  CHAR_PENDING[c] = fetch(charUrl(c), { cache:'no-cache' })
+    .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(json => {
+      const one = (json.chars || [])[0];
+      if (!one) throw new Error('分片里没有这个字');
+      CHAR_INDEX[c] = one;
+      // 分片自带全局元数据；索引若缺字段就用分片补齐（防以后加字段忘了同步）
+      if (DATA){
+        ['stage_order','certainty_levels','glyph_source','duplicate_files','known_conflicts',
+         'zdic_conflicts','legacy_svg_files','legacy_svg_note','unverified_summary_sources',
+         'zdic_source','generated_by','generated_from','companion_markdown','zdic_variant_map'
+        ].forEach(k => { if (DATA[k] == null && json[k] != null) DATA[k] = json[k]; });
+      }
+      return one;
+    })
+    .catch(err => { delete CHAR_PENDING[c]; throw err; });
+  return CHAR_PENDING[c];
+}
+
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+}
+
+/* 「无图。」这类不构成原因的空话：缺环时必须另找说明 */
+const BOILER_NOTE = [
+  /^无图[，,。]?$/, /^无图无出处[。]?$/, /^无出处[。]?$/,
+  /^Commons\s*无[\s\S]{0,40}图。?$/,
+  /^有《说文》著录但 Commons 无摹写图。?$/
+];
+function isBoilerNote(n){
+  const t = String(n == null ? '' : n).trim();
+  if (!t || t.length <= 3) return true;
+  return BOILER_NOTE.some(r => r.test(t));
+}
+
+/* ------------------------------------------------- 数据装配：七主期模型 */
+function buildModel(c){
+  const zdicByKey = {};
+  (c.zdic_glyphs || []).forEach(z => {
+    (zdicByKey[z.stage_key] = zdicByKey[z.stage_key] || []).push(z);
+  });
+
+  const groups = GROUPS.map(g => {
+    const inGroup = c.stages.filter(s => (s.stage_keys || [s.stage_key]).some(k => g.keys.includes(k)));
+
+    const commons = [];
+    inGroup.forEach(s => (s.glyph_images || []).forEach(im => {
+      const sk = subKeyOf(im.local_file) || s.stage_key;
+      commons.push(Object.assign({}, im, { stage_key:sk, kind:'commons' }));
+    }));
+
+    const zdic = [];
+    g.keys.forEach(k => (zdicByKey[k] || []).forEach(z =>
+      zdic.push(Object.assign({}, z, { kind:'zdic' }))));
+
+    const evidence = [];
+    inGroup.forEach(s => (s.evidence || []).forEach(e => evidence.push(e)));
+    const rawNotes = inGroup.map(s => (s.note || '').trim()).filter(Boolean);
+    const informative = rawNotes.filter(n => !isBoilerNote(n));
+    const isGap = (commons.length + zdic.length) === 0;
+    let notes = informative.length ? informative : rawNotes;
+    /* 缺环但只有「无图。」这类空话时，退回该期的著录文字当说明——缺环必须给出原因 */
+    if (isGap && !informative.length){
+      const cites = evidence.map(e => (e.citation || '').trim()).filter(c => c && !isBoilerNote(c));
+      if (cites.length) notes = cites.slice().sort((a,b) => b.length - a.length);
+    }
+
+    let cert = '';
+    if (evidence.some(e => e.certainty === '确证')) cert = '确证';
+    else if (evidence.some(e => e.certainty === '存疑')) cert = '存疑';
+    else if (evidence.length) cert = '空白';
+
+    /* 子期标签：按数据里的 timeline_order 排序 */
+    const subKeys = [];
+    commons.forEach(x => { if (!subKeys.includes(x.stage_key)) subKeys.push(x.stage_key); });
+    zdic.forEach(x => { if (!subKeys.includes(x.stage_key)) subKeys.push(x.stage_key); });
+    subKeys.sort((a,b) => (stageInfo(a).timeline_order || 999) - (stageInfo(b).timeline_order || 999));
+
+    const subs = subKeys.map(k => {
+      const cs = commons.filter(x => x.stage_key === k);
+      const zs = zdic.filter(x => x.stage_key === k);
+      return { key:k, label:stageInfo(k).stage, era:stageInfo(k).era, commons:cs, zdic:zs, items:cs.concat(zs) };
+    });
+
+    const imgCount = commons.length + zdic.length;
+    const gap = imgCount === 0;
+    return {
+      id:g.id, name:g.name, era:g.era, keys:g.keys,
+      commons, zdic, evidence, notes, cert, subs, imgCount, gap,
+      certLabel: gap ? '缺环' : (cert || '—')
+    };
+  });
+
+  const filled = groups.filter(g => !g.gap);
+  return {
+    char:c.char,
+    variants:(c.variants || []).slice(),
+    raw:c, groups,
+    totalImgs: groups.reduce((n,g) => n + g.imgCount, 0),
+    commonCnt: groups.reduce((n,g) => n + g.commons.length, 0),
+    zdicCnt: groups.reduce((n,g) => n + g.zdic.length, 0),
+    gapCount: groups.filter(g => g.gap).length,
+    firstStage: filled.length ? filled[0] : null,
+    firstCert: filled.length ? (filled[0].cert || '—') : '—',
+    lastStage: filled.length ? filled[filled.length - 1] : null
+  };
+}
+
+/* 与某字相关的口径矛盾 */
+function conflictsFor(char, variants){
+  const names = [char].concat(variants || []);
+  const hit = [];
+  (DATA.known_conflicts || []).forEach(k => {
+    if (names.some(n => (k.topic || '').includes(n))) hit.push({ topic:k.topic, detail:k.detail, sources:k.sources });
+  });
+  (DATA.zdic_conflicts || []).forEach(k => {
+    if (names.some(n => (k.topic || '').includes(n))) hit.push({ topic:k.topic, detail:k.note, sources:null });
+  });
+  return hit;
+}
+
+/* --------------------------------------------------------------- 渲染 */
+function renderHero(model){
+  const host = $('#hero');
+  const c = model.raw;
+  const gapped = model.groups.filter(g => g.gap);
+  const first = model.firstStage;
+  const variants = model.variants.filter(v => v !== model.char);
+
+  const evTotal = model.groups.reduce((n,g) => n + g.evidence.length, 0);
+  const certs = model.groups.filter(g => !g.gap).map(g => g.certLabel);
+  const okCnt = certs.filter(x => x === '确证').length;
+
+  const conflicts = conflictsFor(model.char, model.variants);
+
+  host.innerHTML =
+    '<div class="hero-main">' +
+      '<div class="hero-glyph">' + esc(model.char) + '</div>' +
+      '<div class="hero-meta">' +
+        '<div class="hero-title">' +
+          '<h1>' + esc(model.char) + '</h1>' +
+          '<span class="pinyin">' + GROUPS.length + ' 期时间轴 · 共 ' + model.totalImgs + ' 张摹写字形</span>' +
+        '</div>' +
+        '<div class="hero-sub">' +
+          '<span><span class="k">最早字形：</span>' + (first ? first.name + '（' + (first.cert || '—') + '）' : '无') + '</span>' +
+          '<span><span class="k">最新字形：</span>' + (model.lastStage ? model.lastStage.name : '无') + '</span>' +
+          '<span><span class="k">缺环期数：</span>' + model.gapCount + ' / ' + GROUPS.length + '</span>' +
+        '</div>' +
+        (variants.length
+          ? '<div class="hero-variants"><span class="k" style="font-size:11.5px;color:var(--muted);align-self:center">数据集内异体／繁体字头：</span>' +
+            variants.map(v => '<span class="v">' + esc(v) + '</span>').join('') + '</div>'
+          : '') +
+        '<div class="hero-stats">' +
+          '<div class="st"><div class="n">' + model.commonCnt + '</div><div class="l">公有领域摹写</div></div>' +
+          '<div class="st"><div class="n">' + model.zdicCnt + '</div><div class="l">汉典补充（授权存疑）</div></div>' +
+          '<div class="st"><div class="n">' + evTotal + '</div><div class="l">实物著录条目</div></div>' +
+          '<div class="st"><div class="n">' + okCnt + ' / ' + (GROUPS.length - model.gapCount) + '</div><div class="l">有图期中确证数</div></div>' +
+        '</div>' +
+        '<div class="hero-note">' +
+          '所有字形图都是依《說文解字》《六書通》《金文编》《續甲骨文编》等字编<b>重绘的摹写</b>，' +
+          '<b>不是文物照片或拓片</b>；图片本身不带片号／器名。实物出处挂在「期」一级，卡片上标注为「本期代表著录（非此图专属）」。' +
+        '</div>' +
+        (gapped.length
+          ? '<div class="hero-note warn"><b>缺环：</b>' +
+            gapped.map(g => g.name + '（' + esc((g.notes[0] || '该期无字形实例').slice(0, 46)) + '…）').join('；') + '</div>'
+          : '') +
+        (conflicts.length
+          ? '<div class="hero-note warn"><b>本字存在 ' + conflicts.length + ' 条各家口径矛盾</b>，已在对应期标出 ⚠，点开卡片可看原文。</div>'
+          : '') +
+      '</div>' +
+    '</div>';
+}
+
+function renderChips(){
+  const host = $('#chips');
+  host.innerHTML = DATA.chars.map(c => {
+    return '<button class="chip' + (c.char === state.char ? ' on' : '') + '" data-char="' + esc(c.char) + '">' +
+      '<span class="g">' + esc(c.char) + '</span>' +
+      '<span class="c">' + (c.total || 0) + ' 形</span>' +
+    '</button>';
+  }).join('');
+  // 第二批 40 字接入后共 53 字，默认收成一条可横向滚动的字表，可展开成多行
+  const tg = $('#chipsToggle');
+  if (!tg) return;
+  tg.hidden = DATA.chars.length <= 16;
+  tg.textContent = state.chipsExpanded ? '收起字表' : ('展开全部 ' + DATA.chars.length + ' 字');
+  host.classList.toggle('expanded', !!state.chipsExpanded);
+  const on = host.querySelector('.chip.on');
+  if (on && !state.chipsExpanded) host.scrollLeft = Math.max(0, on.offsetLeft - host.clientWidth / 2 + on.offsetWidth / 2);
+}
+
+function renderToolbar(model){
+  const host = $('#toolbar');
+  const maxByGroup = {};
+  model.groups.forEach(g => { maxByGroup[g.id] = g.imgCount; });
+
+  host.innerHTML =
+    '<span class="tl">只看某期</span>' +
+    '<div class="pillbar">' +
+      model.groups.map(g =>
+        '<button class="pill ' + (state.visible.has(g.id) ? 'on' : 'off') + '" data-cert="' + g.certLabel + '" data-group="' + g.id + '">' +
+          '<span class="dot"></span>' + esc(g.name) +
+          '<span style="font-variant-numeric:tabular-nums;opacity:.72">' + (g.gap ? '缺环' : g.imgCount) + '</span>' +
+        '</button>').join('') +
+      '<button class="pill" id="pillAll">全选</button>' +
+    '</div>' +
+    '<span class="sp"></span>' +
+    '<div class="legend">' +
+      '<i><span class="sq" style="background:var(--ok)"></span>确证</i>' +
+      '<i><span class="sq" style="background:var(--doubt)"></span>存疑</i>' +
+      '<i><span class="sq" style="background:var(--blank)"></span>出处空白</i>' +
+      '<i><span class="sq" style="border:1px dashed var(--gapc)"></span>缺环</i>' +
+      '<i><span class="sq" style="border:1px dashed #d8c49c;background:#fdf9f0"></span>汉典·授权存疑</i>' +
+    '</div>';
+}
+
+function cardHTML(model, group, item, provText, certLabel){
+  const isZ = item.kind === 'zdic';
+  const title = model.char + ' · ' + group.name + ' · ' + stageInfo(item.stage_key).stage;
+  const src = isZ ? '汉典 zdic' : (item.license || 'Public domain');
+  const dup = DUP_BY_FILE[item.local_file];
+
+  return '<button class="card' + (isZ ? ' zdic' : '') + '" ' +
+      'data-act="card" data-group="' + group.id + '" data-file="' + esc(item.local_file) + '" ' +
+      'data-sub="' + esc(item.stage_key) + '" title="' + esc(title) + '">' +
+      '<span class="cert cert-' + certLabel + '">本期' + certLabel + '</span>' +
+      '<div class="thumb"><img loading="lazy" src="' + esc(item.local_file) + '" alt="' + esc(title) + '"></div>' +
+      '<div class="bd">' +
+        '<span class="src">' + esc(src) + (dup ? ' · 同图重复' : '') + '</span>' +
+        (isZ
+          ? (item.has_catalogue_number ? '<div class="prov"><span class="tag">带著录号</span></div>' : '')
+          : '<div class="prov"><span class="tag">本期代表著录（非此图专属）：</span>' + esc(provText) + '</div>') +
+      '</div>' +
+    '</button>';
+}
+
+/* 主轴：把七期串成一条线。节点集合与栏位集合完全一致（都由 state.visible 决定），
+   所以节点永远对齐它下面那一栏；缺环期的节点是虚线圈，但线照样穿过它，不断线。 */
+function renderAxis(model){
+  const host = $('#axis');
+  const visible = model.groups.filter(g => state.visible.has(g.id));
+  const inner = $('#tlInner');
+  if (inner) inner.style.setProperty('--tl-n', String(Math.max(1, visible.length)));
+  if (!visible.length){ host.innerHTML = ''; return; }
+
+  host.innerHTML = visible.map(g => {
+    const gap = !!g.gap;
+    const title = g.name + '（' + g.era + '　' + (g.yr || '') + '）\n' +
+      (gap ? '本期无任何字形实例 —— 缺环' : '本期 ' + g.imgCount + ' 张字形 · 状态 ' + g.certLabel) +
+      '\n点击只看／隐藏本期';
+    return '<button class="node' + (gap ? ' gap' : '') + '" type="button" role="listitem"' +
+        ' data-group="' + g.id + '" title="' + esc(title) + '">' +
+      '<span class="dot">' + (gap ? '缺' : g.imgCount) + '</span>' +
+      '<span class="nm">' + esc(g.name) + '</span>' +
+      '<span class="yr">' + esc(g.yr || '') + '</span>' +
+      '<span class="ct">' + (gap ? '缺环' : g.imgCount + ' 张 · ' + esc(g.certLabel)) + '</span>' +
+    '</button>';
+  }).join('');
+}
+
+function renderTimeline(model){
+  const host = $('#timeline');
+  const visible = model.groups.filter(g => state.visible.has(g.id));
+  const maxImg = Math.max(1, ...visible.map(g => g.imgCount));
+
+  host.className = 'timeline';
+
+  if (!visible.length){ host.innerHTML = '<p style="color:var(--muted)">七期都被筛掉了，点工具条上的期名恢复。</p>'; return; }
+
+  host.innerHTML = visible.map(g => {
+    const cert = g.certLabel;
+    const pct = g.gap ? 0 : Math.round(g.imgCount / maxImg * 100);
+    const provText = g.evidence.length ? g.evidence[0].citation : '';
+    const conflicts = conflictsFor(model.char, model.variants)
+      .filter(k => k.topic && (k.topic.includes(g.name) || g.keys.some(x => k.topic.includes(stageInfo(x).stage))));
+
+    let body = '';
+    if (g.gap){
+      body += '<div class="gap">' +
+        '<div class="g1">缺 环</div>' +
+        '<div class="g2">' + esc(g.name) + ' · 无字形实例</div>' +
+        '<div class="g3">' + esc(g.notes[0] || '该期无字形，且来源未给出原因。') + '</div>' +
+      '</div>';
+    } else {
+      body += g.subs.map(sub => {
+        const key = model.char + '|' + g.id + '|' + sub.key;
+        const cap = 8;
+        const expanded = state.expanded.has(key);
+        const list = expanded ? sub.items : sub.items.slice(0, cap);
+        const more = sub.items.length - list.length;
+        return '<div class="subgroup">' +
+          '<div class="sh">' + esc(sub.label) + (sub.era ? ' · ' + esc(sub.era) : '') +
+            '<span style="opacity:.7">' + sub.items.length + '</span></div>' +
+          '<div class="cards">' +
+            list.map(it => cardHTML(model, g, it, provText, cert)).join('') +
+          '</div>' +
+          (more > 0 || (expanded && sub.items.length > cap)
+            ? '<button class="pill" data-act="more" data-key="' + esc(key) + '">' +
+                (expanded ? '收起' : '展开全部 ' + sub.items.length + ' 张') + '</button>'
+            : '') +
+        '</div>';
+      }).join('');
+    }
+
+    const evbox = g.evidence.length
+      ? '<div class="evbox">' +
+          '<div class="eh"><span>本期著录 ' + g.evidence.length + ' 条</span><span>状态：' + cert + '</span></div>' +
+          g.evidence.map(e =>
+            '<div class="ei"><b>［' + esc(e.type || '著录') + '·' + esc(e.certainty || '') + '］</b> ' + esc(e.citation || '') +
+            '<div class="ee">来源：' + esc(e.source || '—') + '</div></div>').join('') +
+        '</div>'
+      : '';
+
+    return '<article class="col" data-cert="' + cert + '">' +
+      '<div class="col-head">' +
+        '<div class="h1"><span class="nm">' + esc(g.name) + '</span>' +
+          '<span class="cnt">' + (g.gap ? '0 形' : g.imgCount + ' 形') + '</span></div>' +
+        '<div class="era">' + esc(g.era) + '</div>' +
+        '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
+      '</div>' +
+      '<div class="col-body">' + body + evbox +
+        (conflicts.length ? '<div class="conf"><div class="ct">⚠ 各家口径不一</div>' +
+          conflicts.map(k => '<div class="cd">' + esc(k.topic) + '：' + esc((k.detail || '').slice(0, 120)) + '…</div>').join('') +
+          '<div class="cs">点开该期卡片可看矛盾全文</div></div>' : '') +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+
+async function renderCompare(){
+  const host = $('#compareWrap');
+  if (!state.compare){ host.hidden = true; host.innerHTML = ''; return; }
+  host.hidden = false;
+
+  if (!state.compareChars.length){
+    host.innerHTML = '<div class="toolbar"><span class="tl">选 2–4 个字做同期对比</span><div class="pillbar">' +
+      DATA.chars.map(c => '<button class="pill" data-cmp="' + esc(c.char) + '">' + esc(c.char) + '</button>').join('') +
+      '</div></div>';
+    return;
+  }
+
+  await Promise.all(state.compareChars.map(ch => ensureChar(ch).catch(() => null)));
+  const models = state.compareChars.map(ch => charObj(ch)).filter(Boolean).map(buildModel);
+  const head = '<thead><tr><th>时代</th>' +
+    models.map(m => '<th><div class="cg">' + esc(m.char) + '</div><div class="cl">' +
+      m.totalImgs + ' 形 · 缺环 ' + m.gapCount + '</div></th>').join('') + '</tr></thead>';
+
+  const rows = GROUPS.map(g => {
+    const cells = models.map(m => {
+      const grp = m.groups.find(x => x.id === g.id);
+      if (!grp || grp.gap) return '<td><span class="cmp-gap">缺环</span></td>';
+      const items = grp.subs.flatMap(s => s.items);
+      const show = items.slice(0, 3);
+      return '<td><div class="cmp-cell" data-act="cmpcell" data-char="' + esc(m.char) + '" data-group="' + g.id + '">' +
+        show.map(it => '<span class="mini' + (it.kind === 'zdic' ? ' zdic' : '') + '">' +
+          '<img loading="lazy" src="' + esc(it.local_file) + '" alt=""></span>').join('') +
+        (items.length > show.length ? '<span class="more">+' + (items.length - show.length) + '</span>' : '') +
+        (grp.cert ? '<span class="more">' + esc(grp.certLabel) + '</span>' : '') +
+      '</div></td>';
+    }).join('');
+    return '<tr><th>' + esc(g.name) + '<span class="era">' + esc(g.era) + '</span></th>' + cells + '</tr>';
+  }).join('');
+
+  host.innerHTML =
+    '<div class="toolbar"><span class="tl">对比中（最多 4 个字，点掉可换）</span><div class="pillbar">' +
+      DATA.chars.map(c => '<button class="pill ' + (state.compareChars.includes(c.char) ? 'on' : '') + '" data-cmp="' + esc(c.char) + '">' +
+        esc(c.char) + '</button>').join('') +
+    '</div></div>' +
+    '<table class="cmp-table">' + head + '<tbody>' + rows + '</tbody></table>';
+}
+
+function renderFooter(){
+  const gs = DATA.glyph_source || {}, zs = DATA.zdic_source || {}, cl = DATA.certainty_levels || {};
+  const files = (DATA.generated_from || []).map(f => '<li><code>' + esc(f) + '</code></li>').join('');
+  const certRows = Object.keys(cl).map(k => '<li><b>' + esc(k) + '</b>：' + esc(cl[k]) + '</li>').join('');
+  const unv = DATA.unverified_summary_sources || {};
+  const unvList = Object.keys(unv).map(k => '<li><code>' + esc(k) + '</code>：' + unv[k].length + ' 项待核实</li>').join('');
+
+  $('#footer').innerHTML =
+  '<div class="footer-card">' +
+    '<div class="footer-grid">' +
+      '<div>' +
+        '<h4>数 据 来 源</h4>' +
+        '<p>本站的数据入口是字表 <code>' + esc(INDEX_URL) + '</code> ＋ 单字分片 <code>docs/data/chain/&lt;字&gt;.json</code>（首屏只读字表，选中某字时才读该字分片）。它们由下列文档汇总而成；本站不复制、不修改这些文件。</p>' +
+        '<ul>' + files + '</ul>' +
+        '<p style="margin-top:9px">配套全文核对表：<code>' + esc(DATA.companion_markdown || '') + '</code></p>' +
+      '</div>' +
+      '<div>' +
+        '<h4>图 源 一 · 公 有 领 域</h4>' +
+        '<p><b>' + esc(gs.name || '') + '</b>（清单 <code>' + esc(gs.manifest || '') + '</code>）</p>' +
+        '<p>授权：<code>Public domain</code>，<code>AttributionRequired = false</code>。</p>' +
+        '<p class="danger">' + esc(gs.warning || '') + '</p>' +
+        '<p>底层字编：' + esc(gs.trace_source || '') + '</p>' +
+      '</div>' +
+      '<div>' +
+        '<h4>图 源 二 · 授 权 存 疑</h4>' +
+        '<p><b>' + esc(zs.name || '') + '</b>（清单 <code>' + esc(zs.manifest || '') + '</code>）</p>' +
+        '<p>授权状态：<code>' + esc(zs.license_status || '') + '</code>；本地目录 <code>' + esc(zs.local_dir || '') + '</code>。</p>' +
+        '<p class="danger">' + esc(zs.license_note || '') + '</p>' +
+      '</div>' +
+      '<div>' +
+        '<h4>核 对 状 态 三 档</h4>' +
+        '<ul>' + certRows + '</ul>' +
+        '<p style="margin-top:9px">本站把「<b>缺环</b>」（该期没有任何字形图）与「<b>出处空白／存疑</b>」（有图但著录不可核实或口径不一）分开显示。</p>' +
+      '</div>' +
+      '<div>' +
+        '<h4>未 能 核 实 清 单</h4>' +
+        '<ul>' + (unvList || '<li>无</li>') + '</ul>' +
+        (DATA.legacy_svg_files && DATA.legacy_svg_files.length
+          ? '<p style="margin-top:9px">另有 ' + DATA.legacy_svg_files.length + ' 个遗留矢量原件未纳入清单：' +
+            DATA.legacy_svg_files.map(f => '<code>' + esc(f) + '</code>').join('、') + '</p>'
+          : '') +
+        ((DATA.duplicate_files || []).length
+          ? '<p style="margin-top:9px">同图重复：' + DATA.duplicate_files.map(d =>
+              '<code>' + esc(d.local_file) + '</code>（实际授权 <b>' + esc(d.effective_license || '') + '</b>）').join('；') + '</p>'
+          : '') +
+      '</div>' +
+    '</div>' +
+    '<div class="footer-bottom">' +
+      '<span>汉字字形演变 · 证据链时间轴　|　七期：' + GROUPS.map(g => g.name).join(' / ') + '　|　' +
+        DATA.chars.length + ' 字 · 共 ' + DATA.chars.reduce((n,c) => n + (c.total || 0), 0) + ' 张字形</span>' +
+      '<span>摹写 ≠ 实物　|　数据整理：' + esc(DATA.generated_by || '') + '</span>' +
+    '</div>' +
+  '</div>';
+}
+
+/* --------------------------------------------------------------- 抽屉 */
+function findItem(c, localFile){
+  for (const s of c.stages){
+    for (const im of (s.glyph_images || [])) if (im.local_file === localFile) return { item:im, kind:'commons', stage:s };
+  }
+  for (const z of (c.zdic_glyphs || [])) if (z.local_file === localFile) return { item:z, kind:'zdic', stage:null };
+  return null;
+}
+
+function openDrawer(charName, groupId, localFile, subKey){
+  const c = charObj(charName);
+  if (!c) return;
+  const model = buildModel(c);
+  const group = model.groups.find(g => g.id === groupId);
+  const found = localFile ? findItem(c, localFile) : null;
+  const item = found ? found.item : null;
+  const kind = found ? found.kind : null;
+  const conflicts = conflictsFor(model.char, model.variants);
+
+  const p = [];
+  p.push('<div class="drawer-head"><div>' +
+    '<h2>' + esc(model.char) + '　·　' + esc(group.name) + (item ? '　·　' + esc(stageInfo(item.stage_key).stage) : '') + '</h2>' +
+    '<div class="sub">' + esc(group.era) + '　|　本期核对状态：<b>' + esc(group.certLabel) + '</b>　|　字形 ' + group.imgCount + ' 张</div>' +
+    '</div><button class="x-btn" data-act="close" title="关闭">✕</button></div><div class="drawer-body">');
+
+  if (item){
+    p.push('<div class="dsec"><div class="dbign"><img src="' + esc(item.local_file) + '" alt="' + esc(model.char) + ' 字形"></div></div>');
+    const rows = [];
+    rows.push(['图源', kind === 'zdic' ? '汉典 zdic.net「字源字形」（授权存疑）' : 'Wikimedia Commons ACC 系列（公有领域）']);
+    if (kind === 'commons'){
+      rows.push(['Commons 文件名', item.commons_title || '—']);
+      rows.push(['声明授权', (item.license || '—') + (DUP_BY_FILE[item.local_file] ? '　⚠ 该文件与另一条记录实为同图，实际授权为 ' + (DUP_BY_FILE[item.local_file].effective_license || '') : '')]);
+      if (item.direct_url) rows.push(['原图直链', item.direct_url]);
+    } else {
+      if (item.image_url) rows.push(['汉典原图', item.image_url]);
+      if (item.source_page) rows.push(['来源页面', item.source_page]);
+      rows.push(['是否带著录号', item.has_catalogue_number ? '是' : '否']);
+      rows.push(['图片分类', (item.zdic_cat || '') + (ZDIC_CAT_LABEL[item.zdic_cat] ? '（' + ZDIC_CAT_LABEL[item.zdic_cat] + '）' : '')]);
+    }
+    rows.push(['是否摹写', item.is_tracing_not_artifact ? '是 —— 依字编重绘，不是文物照片或拓片' : '—']);
+    rows.push(['本地路径', item.local_file]);
+    if (item.license_note) rows.push(['授权说明', item.license_note]);
+    p.push('<div class="dsec"><h3>图 源 与 授 权</h3><div class="dkv">' +
+      rows.map(r => '<div class="row"><div class="k">' + esc(r[0]) + '</div><div class="v' +
+        (r[0] === '本地路径' ? ' mono' : '') + '">' + esc(r[1]) + '</div></div>').join('') +
+      '</div></div>');
+  }
+
+  p.push('<div class="dsec"><h3>本 期 着 录（' + group.evidence.length + ' 条）</h3>');
+  if (group.evidence.length){
+    group.evidence.forEach(e => {
+      p.push('<div class="eitem"><div class="et">' +
+        '<span class="ty">' + esc(e.type || '著录') + '</span>' +
+        '<span class="ty" style="background:#fff;border-color:#dfd9d1;color:var(--muted)">' + esc(e.certainty || '') + '</span>' +
+        '<span class="tagline">' + (e.specific_to_glyph ? '此图专属' : '本期代表著录 · 非此图专属') + '</span>' +
+        '</div><div class="cite">' + esc(e.citation || '') + '</div>' +
+        '<div class="sr">来源：' + esc(e.source || '—') + '</div></div>');
+    });
+  } else {
+    p.push('<div class="note">该期没有任何著录条目。</div>');
+  }
+  p.push('</div>');
+
+  if (group.notes.length){
+    p.push('<div class="dsec"><h3>本 期 说 明</h3>' +
+      group.notes.map(n => '<div class="note" style="margin-bottom:9px">' + esc(n) + '</div>').join('') + '</div>');
+  }
+
+  if (conflicts.length){
+    p.push('<div class="dsec"><h3>口 径 矛 盾</h3>' +
+      conflicts.map(k => '<div class="conf"><div class="ct">' + esc(k.topic) + '</div>' +
+        '<div class="cd">' + esc(k.detail || '') + '</div>' +
+        (k.sources ? '<div class="cs">来源：' + k.sources.map(esc).join('、') + '</div>' : '<div class="cs">来源：汉典 zdic 补充图源核对</div>') +
+        '</div>').join('') + '</div>');
+  }
+
+  const srcs = Array.from(new Set(group.evidence.map(e => e.source).filter(Boolean)));
+  if (srcs.length){
+    p.push('<div class="dsec"><h3>原 始 文 档</h3><div class="dkv">' +
+      srcs.map(s => '<div class="row"><div class="k">来源</div><div class="v">' + esc(s) + '</div></div>').join('') +
+      '</div><p class="tagline" style="margin-top:8px">完整文档：<code>' +
+      (DATA.generated_from || []).map(esc).join('</code>、<code>') + '</code></p></div>');
+  }
+
+  p.push('<div class="dsec btn-row">' +
+    (item ? '<a class="line-btn" href="' + esc(item.local_file) + '" target="_blank" rel="noopener">在新窗口打开原图</a>' : '') +
+    '<button class="line-btn" data-act="close">关闭</button></div>');
+
+  p.push('</div>');
+  $('#drawer').innerHTML = p.join('');
+  $('#drawer').hidden = false;
+  $('#drawerMask').hidden = false;
+  $('#drawer').scrollTop = 0;
+}
+function closeDrawer(){ $('#drawer').hidden = true; $('#drawerMask').hidden = true; $('#drawer').innerHTML = ''; }
+
+/* ---------------------------------------------------- 导出 / 打印 */
+const IMG_CACHE = new Map();
+function loadImg(src){
+  if (IMG_CACHE.has(src)) return IMG_CACHE.get(src);
+  const pr = new Promise(res => {
+    const im = new Image();
+    im.onload = () => res(im);
+    im.onerror = () => res(null);
+    im.src = src;
+  });
+  IMG_CACHE.set(src, pr);
+  return pr;
+}
+function roundRect(g, x, y, w, h, r){
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+function drawContain(g, img, x, y, w, h){
+  if (!img || !img.naturalWidth) return;
+  const r = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+  const dw = img.naturalWidth * r, dh = img.naturalHeight * r;
+  g.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+
+async function exportPng(){
+  const c = charObj(state.char);
+  if (!c) return;
+  const model = buildModel(c);
+  const groups = model.groups.filter(g => state.visible.has(g.id) && g.imgCount > 0);
+  if (!groups.length){ toast('当前筛选下没有可导出的字形'); return; }
+
+  const PAD = 46, LABEL = 250, CELL = 240, GAPX = 18, COLS = 4;
+  const W = PAD * 2 + LABEL + COLS * CELL + (COLS - 1) * GAPX;
+  const HEAD = 190, ROWH = CELL + 44, FOOT = 150;
+  const H = HEAD + groups.length * ROWH + FOOT;
+  const S = 2;
+
+  const cv = document.createElement('canvas');
+  cv.width = W * S; cv.height = H * S;
+  const g = cv.getContext('2d');
+  g.scale(S, S);
+
+  const SANS = '-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';
+  const SERIF = '"Songti SC","STSong","SimSun",serif';
+  const KAI = '"Kaiti SC","KaiTi","STKaiti",serif';
+
+  g.fillStyle = '#f7f5f2'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#1f1d1a'; g.font = '600 34px ' + SERIF;
+  g.fillText('汉字字形演变 · 证据链时间轴', PAD, 72);
+  g.font = '400 15px ' + SANS; g.fillStyle = '#8c8680';
+  g.fillText('七期共 ' + model.totalImgs + ' 张摹写字形　·　公有领域 ' + model.commonCnt + ' + 汉典补充 ' + model.zdicCnt +
+             '　·　缺环 ' + model.gapCount + ' 期', PAD, 100);
+  g.fillStyle = '#1f1d1a'; g.font = '400 62px ' + KAI;
+  g.fillText(model.char, PAD, 168);
+  g.font = '400 14px ' + SANS; g.fillStyle = '#8c8680';
+  g.fillText('字形图均为依字编重绘的摹写，不是文物照片或拓片　|　实物著录挂在期一级，非单图专属', PAD + 92, 168);
+
+  let y = HEAD;
+  for (const grp of groups){
+    roundRect(g, PAD, y, W - PAD * 2, ROWH - 16, 12);
+    g.fillStyle = '#ffffff'; g.fill();
+    g.strokeStyle = '#e6e1d9'; g.lineWidth = 1; g.stroke();
+
+    g.fillStyle = '#1f1d1a'; g.font = '600 20px ' + SERIF;
+    g.fillText(grp.name, PAD + 20, y + 40);
+    g.fillStyle = '#8c8680'; g.font = '400 12px ' + SANS;
+    g.fillText(grp.era, PAD + 20, y + 62);
+    g.fillText(grp.imgCount + ' 形　·　本期 ' + grp.certLabel, PAD + 20, y + 84);
+    const ev0 = grp.evidence[0];
+    if (ev0) g.fillText('代表著录：' + String(ev0.citation || '').slice(0, 26) + '…', PAD + 20, y + 108);
+
+    const items = grp.subs.flatMap(s => s.items).slice(0, COLS);
+    for (let i = 0; i < items.length; i++){
+      const x = PAD + LABEL + i * (CELL + GAPX), ty = y + 16, box = CELL - 34;
+      roundRect(g, x, ty, box, box, 8);
+      g.fillStyle = '#fbfaf8'; g.fill();
+      g.strokeStyle = items[i].kind === 'zdic' ? '#d8c49c' : '#eee9e2';
+      if (items[i].kind === 'zdic'){ g.setLineDash([4, 3]); }
+      g.stroke(); g.setLineDash([]);
+      const im = await loadImg(items[i].local_file);
+      drawContain(g, im, x + 10, ty + 10, box - 20, box - 20);
+      g.fillStyle = items[i].kind === 'zdic' ? '#8a6c37' : '#8c8680';
+      g.font = '400 11px ' + SANS;
+      g.fillText(items[i].kind === 'zdic' ? '汉典·授权存疑' : '公有领域', x + 4, ty + box + 4);
+    }
+    if (grp.imgCount > items.length){
+      g.fillStyle = '#8c8680'; g.font = '400 12px ' + SANS;
+      g.fillText('+ ' + (grp.imgCount - items.length) + ' 形（站内展开）',
+        PAD + LABEL + items.length * (CELL + GAPX), y + ROWH / 2);
+    }
+    y += ROWH;
+  }
+
+  g.fillStyle = '#8c8680'; g.font = '400 12px ' + SANS;
+  g.fillText('图源一 Wikimedia Commons ACC（Public domain，摹写；底层《說文解字》《六書通》《金文编》《續甲骨文编》）' +
+             '　|　图源二 汉典 zdic.net（授权存疑，仅作研究备份）', PAD, H - 66);
+  g.fillText('数据来源 docs/data/chain/index.json（字表）＋ docs/data/chain/<字>.json（单字，按需加载）　|　本站把「缺环」与「有图无著录」分开显示　|　生成时间 ' +
+             new Date().toLocaleString('zh-CN'), PAD, H - 44);
+  g.fillText('http://localhost:8000/　汉字字形演变 · 证据链时间轴', PAD, H - 22);
+
+  cv.toBlob(b => {
+    if (!b){ toast('导出失败，请改用「打印 → 另存为 PDF」'); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = '汉字字形证据链_' + model.char + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('已导出 PNG（每期最多 4 形；完整清单请在站内查看）');
+  }, 'image/png');
+}
+
+/* --------------------------------------------------------------- 事件 */
+function hashChar(){
+  try { return decodeURIComponent((location.hash || '').replace(/^#/, '')).trim(); }
+  catch (e) { return ''; }
+}
+function syncHash(ch){
+  const want = '#' + encodeURIComponent(ch);
+  if (location.hash === want) return;
+  try { history.replaceState(null, '', want); } catch (e) { location.hash = ch; }
+}
+
+function switchChar(ch, opts){
+  const nc = normChar(ch);
+  if (!CHAR_LOOKUP.has(nc)){
+    toast('数据集里没有「' + nc + '」。可查：' + DATA.chars.map(c => c.char).join(' '));
+    return Promise.resolve(false);
+  }
+  return ensureChar(nc).then(() => {
+    state.char = nc;
+    state.expanded.clear();
+    renderChips(); renderAll();
+    syncHash(nc);
+    if (!(opts && opts.silent)) window.scrollTo({ top:0, behavior:'smooth' });
+    return true;
+  }).catch(err => {
+    toast('读取「' + nc + '」的数据失败：' + err);
+    return false;
+  });
+}
+
+function renderAll(){
+  const c = charObj(state.char);
+  if (!c) return;
+  const model = buildModel(c);
+  renderHero(model);
+  renderChips();
+  renderToolbar(model);
+  renderAxis(model);
+  renderTimeline(model);
+  renderCompare();
+}
+
+function wire(){
+  window.addEventListener('hashchange', () => {
+    const t = hashChar();
+    if (t && t !== state.char && CHAR_LOOKUP.has(t)) switchChar(t, { silent:true });
+  });
+  const tgl = $('#chipsToggle');
+  if (tgl) tgl.addEventListener('click', () => {
+    state.chipsExpanded = !state.chipsExpanded;
+    renderChips();
+  });
+  $('#searchForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#searchInput').value;
+    if (!v.trim()) return;
+    const nc = normChar(v);
+    if (!CHAR_LOOKUP.has(nc)){
+      toast('「' + nc + '」暂无数据。可查：' + DATA.chars.map(c => c.char).join(' '));
+      return;
+    }
+    $('#searchInput').value = '';
+    switchChar(nc);
+  });
+
+  document.addEventListener('click', e => {
+    const more = e.target.closest('[data-act="more"]');
+    if (more){
+      const k = more.dataset.key;
+      state.expanded.has(k) ? state.expanded.delete(k) : state.expanded.add(k);
+      renderAll();
+      return;
+    }
+    const close = e.target.closest('[data-act="close"]');
+    if (close){ closeDrawer(); return; }
+
+    const cmp = e.target.closest('[data-cmp]');
+    if (cmp){
+      const ch = cmp.dataset.cmp;
+      const i = state.compareChars.indexOf(ch);
+      if (i >= 0) state.compareChars.splice(i, 1);
+      else if (state.compareChars.length >= 4){ toast('最多对比 4 个字'); }
+      else state.compareChars.push(ch);
+      renderCompare();
+      return;
+    }
+    const cell = e.target.closest('[data-act="cmpcell"]');
+    if (cell){ openDrawer(cell.dataset.char, cell.dataset.group, null, null); return; }
+
+    const card = e.target.closest('[data-act="card"]');
+    if (card){
+      openDrawer(state.char, card.dataset.group, card.dataset.file, card.dataset.sub);
+      return;
+    }
+    const chip = e.target.closest('[data-char]');
+    if (chip){ switchChar(chip.dataset.char); return; }
+
+    const pill = e.target.closest('[data-group]');
+    if (pill){
+      const id = pill.dataset.group;
+      state.visible.has(id) ? state.visible.delete(id) : state.visible.add(id);
+      renderAll();
+      return;
+    }
+    if (e.target.closest('#pillAll')){
+      state.visible = new Set(GROUPS.map(g => g.id));
+      renderAll();
+      return;
+    }
+  });
+
+  $('#drawerMask').addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+  $('#btnCompare').addEventListener('click', async () => {
+    state.compare = !state.compare;
+    $('#btnCompare').classList.toggle('on', state.compare);
+    if (state.compare && !state.compareChars.length){
+      state.compareChars = [state.char];
+      const other = DATA.chars.map(c => c.char).find(x => x !== state.char);
+      if (other) state.compareChars.push(other);
+    }
+    await renderCompare();
+    if (state.compare) $('#compareWrap').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  $('#btnPrint').addEventListener('click', () => {
+    if (confirm('「确定」＝打印 / 另存为 PDF（版式最佳）\n「取消」＝导出 PNG 图片')) {
+      window.print();
+    } else {
+      exportPng();
+    }
+  });
+}
+
+/* --------------------------------------------------------------- 启动 */
+(async function init(){
+  try{
+    const res = await fetch(INDEX_URL, { cache:'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    DATA = await res.json();
+  } catch (err){
+    $('#loading').innerHTML = '<div style="max-width:520px;text-align:center;line-height:1.9">' +
+      '<b style="color:#7d5a24">读取证据链索引失败</b><br>' +
+      esc(String(err)) + '<br><br>' +
+      '请用本地服务器打开本页（直接双击 index.html 会因浏览器同源策略读不到 JSON）：<br>' +
+      '<code style="background:#fff;padding:2px 8px;border-radius:5px;border:1px solid #e6e1d9">双击 serve.bat</code> 或 ' +
+      '<code style="background:#fff;padding:2px 8px;border-radius:5px;border:1px solid #e6e1d9">python -m http.server 8000</code><br>' +
+      '然后访问 http://localhost:8000/</div>';
+    return;
+  }
+
+  (DATA.stage_order || []).forEach(s => { STAGE_INFO[s.stage_key] = s; });
+  (DATA.chars || []).forEach(c => { CHAR_LOOKUP.add(c.char); });
+  (DATA.duplicate_files || []).forEach(d => { DUP_BY_FILE[d.local_file] = d; });
+  if (DATA.glyph_source && DATA.glyph_source.zdic_cat_labels)
+    Object.assign(ZDIC_CAT_LABEL, DATA.glyph_source.zdic_cat_labels);
+
+  const fromHash = hashChar();
+  if (fromHash && CHAR_LOOKUP.has(fromHash)) state.char = fromHash;
+  if (!CHAR_LOOKUP.has(state.char)) state.char = DATA.chars[0].char;
+
+  const total = DATA.chars.reduce((n,c) => n + (c.total || 0), 0);
+  renderFooter();
+  try {
+    await ensureChar(state.char);
+    renderAll();
+  } catch (err){
+    toast('读取「' + state.char + '」失败：' + err);
+  }
+  wire();
+
+  $('#loading').hidden = true;
+  toast('已载入 ' + DATA.chars.length + ' 字 · 共 ' + total + ' 张字形（单字数据按需加载）');
+})();

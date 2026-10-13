@@ -1,0 +1,242 @@
+==================== 女 ====================
+  小篆(康熙圖)                                                                 kangxiArchaic.php?hash=5080607dd2eecaef6f6fdd8ebe78fb7f
+  雚母觶[商代] | (CHANT:6150)                                                  bronze.php?id=81603
+  女射鑑[商代] | (CHANT:10286)                                                 bronze.php?id=101530
+  彭女甗[商代] | (CHANT:856)                                                   bronze.php?id=16236
+  亞女子鼎[商代] | (CHANT:1909)                                                 bronze.php?id=18761
+  乍厥母辛鬲[西周早期] | (CHANT:688)                                               bronze.php?id=14723
+  彭女彝鼎[西周早期] | (CHANT:1907)                                               bronze.php?id=18753
+  師酉[西周中期] | (CHANT:4288)                                                 bronze.php?id=56602
+  逆鐘[西周晚期] | (CHANT:61)                                                   bronze.php?id=639
+  元年師兌[西周晚期] | (CHANT:4275)                                               bronze.php?id=55040
+  噩君車節[戰國] | (CHANT:12112)                                                bronze.php?id=111066
+  者鐘＊[戰國早期] | (CHANT:132)                                                 bronze.php?id=2528
+  中山王鼎[戰國晚期] | (CHANT:2840)                                               bronze.php?id=34305
+  甲骨文合集 | (CHANT:0422)                                                    oracle.php?code=E20D
+  英國所藏甲骨集(CHANT:Y1756)                                                    /Lexis/lexi-mf/oracle/5973-1245293153.jpg
+  上博竹書二．魯邦大旱．2                                                            /Lexis/lexi-mf/silk/5973-1252655142.jpg
+  郭店簡．唐虞之道．29                                                             /Lexis/lexi-mf/silk/5973-1252655339.jpg
+  睡虎地秦簡．秦律十八種．110                                                         silk.php?hash=dd932d1e4b6d74d05f79ff53cdf75c56
+  睡虎地秦簡．法律答問．167                                                          silk.php?hash=0f4696e00bc04db7fad3d17cd63966a1
+  睡虎地秦簡．為吏之道．18-5                                                         silk.php?hash=e8c687e199ed876f319b8f89b6325afe
+  睡虎地秦簡．日書甲種．120正-2                                                       silk.php?hash=566b69bed805eb091fdc0fef694b3475
+  睡虎地秦簡．日書乙種．108                                                          silk.php?hash=965b783dd655cdf93e9689884f898a4e
+  馬王堆．五十二病方．105                                                           silk.php?hash=1759f51d629a9dfd4d7e0e45a0687926
+  馬王堆．養生方．192                                                             silk.php?hash=e84c6c66a8cbdf0a21db22c731ef188f
+  馬王堆．雜療方．28                                                              silk.php?hash=8f511591115ff6d3b6540be17def2a0d
+  馬王堆．胎產書．18                                                              silk.php?hash=dc508f5c69b1a1cd4583113be62b3503
+  馬王堆．合陰陽．110                                                             silk.php?hash=6388d161f4f4412c463767943ed74e2d
+  馬王堆．雜禁方．9                                                               silk.php?hash=db6ede6aec2d0333c308aa72408b5761
+  馬王堆．天下至道談．41                                                            silk.php?hash=11809ae06eb9592d9735297f92d83355
+  馬王堆．老子甲本．115                                                            silk.php?hash=2f9a321f99d156ccbbaf8b6f835dbe49
+  馬王堆．老子甲本卷後古佚書．212                                                       silk.php?hash=0696c474aafc1742dbc271e0f59926df
+  馬王堆．春秋事語．45                                                             silk.php?hash=3d3df5727219fa42e987968a172b2f58
+  馬王堆．戰國縱橫家書．151                                                          silk.php?hash=bc48ecf1c5078bc62067bf297bc48639
+  馬王堆．老子乙本卷前古佚書．11                                                        silk.php?hash=7ad83255a0237426ccbb8dff10a2325d
+  馬王堆．老子乙本．228                                                            silk.php?hash=1303373014b535c1439a97a3ce00f465
+  馬王堆．老子乙本．231                                                            silk.php?hash=f934284741fe24315b4c11524d0868f8
+  馬王堆．老子乙本卷前古佚書．11                                                        silk.php?hash=0e8f44e6b05e35ddd4f108522306e32b
+
+==================== 子 ====================
+  小篆(康熙圖)                                                                 kangxiArchaic.php?hash=893685078966f9c947aac3db02845afe
+  子商甗[商代] | (CHANT:866)                                                   bronze.php?id=16271
+  戍鼎[商代] | (CHANT:2694)                                                   bronze.php?id=25563
+  子蝠斝[商代] | (CHANT:9172)                                                  bronze.php?id=87834
+  小子鼎[商代] | (CHANT:2648)                                                  bronze.php?id=24576
+  子鼎[西周] | (CHANT:1046)                                                   bronze.php?id=17201
+  子車鑾鈴[西周] | (CHANT:12009)                                                bronze.php?id=110242
+  大盂鼎[西周早期] | (CHANT:2837)                                                bronze.php?id=33430
+  子父戊盉[西周早期] | (CHANT:9391)                                               bronze.php?id=88719
+  子申父己鼎[西周早期] | (CHANT:1873)                                              bronze.php?id=18646
+  子刀父辛鼎[西周早期] | (CHANT:1881)                                              bronze.php?id=18677
+  子旅鼎[西周早期] | (CHANT:2503)                                                bronze.php?id=22252
+  利[西周早期（武王）] | (CHANT:4131)                                              bronze.php?id=45777
+  追[西周中期] | (CHANT:4224)                                                  bronze.php?id=50579
+  曾子仲鼎[春秋早期] | (CHANT:2620)                                               bronze.php?id=24052
+  鎛（齊鎛）[春秋中晚期] | (CHANT:271)                                              bronze.php?id=9341
+  國子鼎[戰國早期] | (CHANT:1348)                                                bronze.php?id=17485
+  中山王方壺[戰國早期] | (CHANT:9735)                                              bronze.php?id=94267
+  不白缶[戰國早期] | (CHANT:10007)                                               bronze.php?id=97158
+  壺[戰國晚期] | (CHANT:9734)                                                  bronze.php?id=94103
+  甲骨文合集 | (CHANT:0580)                                                    oracle.php?code=E2DD
+  甲骨文合集 | (CHANT:0590A)                                                   oracle.php?code=E2DE
+  甲骨文篇 | (CHANT:0000)                                                     oracle.php?code=F482
+  甲骨文篇 | (CHANT:0000A)                                                    oracle.php?code=F483
+  甲骨文篇 | (CHANT:0000B)                                                    oracle.php?code=F484
+  甲骨文篇 | (CHANT:0000C)                                                    oracle.php?code=F485
+  甲骨文篇 | (CHANT:0000D)                                                    oracle.php?code=F486
+  甲骨文篇 | (CHANT:0000E)                                                    oracle.php?code=F487
+  甲骨文篇 | (CHANT:0000F)                                                    oracle.php?code=F488
+  甲骨文篇 | (CHANT:0000G)                                                    oracle.php?code=F489
+  甲骨文篇 | (CHANT:0000H)                                                    oracle.php?code=F48A
+  甲骨文篇 | (CHANT:0000I)                                                    oracle.php?code=F48B
+  甲骨文篇 | (CHANT:0000J)                                                    oracle.php?code=F48C
+  甲骨文篇 | (CHANT:0000K)                                                    oracle.php?code=F48D
+  甲骨文篇 | (CHANT:0000L)                                                    oracle.php?code=F48E
+  甲骨文篇 | (CHANT:0000M)                                                    oracle.php?code=F48F
+  甲骨文篇 | (CHANT:0000N)                                                    oracle.php?code=F490
+  甲骨文篇 | (CHANT:0000O)                                                    oracle.php?code=F491
+  甲骨文篇 | (CHANT:0000P)                                                    oracle.php?code=F492
+  上博竹書一．緇衣．1                                                              /Lexis/lexi-mf/silk/5b50-1317889432.jpg
+  上博竹書二．民之父母．5                                                            /Lexis/lexi-mf/silk/5b50-1317889451.jpg
+  上博竹書四．采風曲目．4                                                            /Lexis/lexi-mf/silk/5b50-1317889471.jpg
+  清華簡一．保訓．1                                                               /Lexis/lexi-mf/silk/5b50-1317889490.jpg
+  清華簡一．楚居．1                                                               /Lexis/lexi-mf/silk/5b50-1317889503.jpg
+  郭店簡．老子甲．33                                                              /Lexis/lexi-mf/silk/5b50-1317889578.jpg
+  郭店簡．老子丙．6                                                               /Lexis/lexi-mf/silk/5b50-1317889645.jpg
+  郭店簡．緇衣．4                                                                /Lexis/lexi-mf/silk/5b50-1317889781.jpg
+  睡虎地秦簡．秦律十八種．133                                                         silk.php?hash=3bfeb9f99c771c89f1bfe736f97bcdeb
+  睡虎地秦簡．秦律雜抄．6                                                            silk.php?hash=6f387acf4946d68c400ecc544c4dc3bf
+  馬王堆．五十二病方．105                                                           silk.php?hash=cbf7e5007780d54f814d9b76ee18f082
+  馬王堆．胎產書．20                                                              silk.php?hash=8fea0fe0d0740a5ee4a1f16728ed7b28
+  馬王堆．十問．82                                                               silk.php?hash=7ebac6cf085d99f7e84776823c9ae26c
+  馬王堆．老子甲本．143                                                            silk.php?hash=ce16807cb2b1176f114660e3141cd2a1
+  馬王堆．老子甲本卷後古佚書．176                                                       silk.php?hash=0ad44d74567d1d739523fe9ce0413455
+  馬王堆．戰國縱橫家書．115                                                          silk.php?hash=a2a14069cb070e338e9a8582904e31fb
+  馬王堆．老子乙本卷前古佚書．101                                                       silk.php?hash=6a16300ef58281e7b96a1174f529fa74
+  馬王堆．老子乙本．189                                                            silk.php?hash=bdb656ab105b039d3d70c1676dedbe6b
+  說文籀文(康熙圖)                                                               kangxiArchaic.php?hash=23d4fbf689db9253809dad7e64f38c6f
+  說文古文(康熙圖)                                                               kangxiArchaic.php?hash=3a80b963291691cb4c281f93844297fb
+
+==================== 父 ====================
+  小篆(康熙圖)                                                                 kangxiArchaic.php?hash=c5316482e182fe44c8206483fe403be6
+  戊寅乍父丁方鼎[商代] | (CHANT:2594)                                              bronze.php?id=23598
+  邐方鼎（尹光方鼎）[商代] | (CHANT:2709)                                            bronze.php?id=25915
+  父辛鼎[商代] | (CHANT:1267)                                                  bronze.php?id=17350
+  父癸方鼎[商代] | (CHANT:1275)                                                 bronze.php?id=17366
+  父甲鼎[商代] | (CHANT:1522)                                                  bronze.php?id=17736
+  父乙鼎[商代] | (CHANT:1533)                                                  bronze.php?id=17761
+  父乙鼎[商代] | (CHANT:1548)                                                  bronze.php?id=17795
+  父己鼎[商代] | (CHANT:1613)                                                  bronze.php?id=17956
+  父辛鼎[商代] | (CHANT:1644)                                                  bronze.php?id=18036
+  木父壬鼎[商代] | (CHANT:1665)                                                 bronze.php?id=18090
+  父癸鼎[商代] | (CHANT:1681)                                                  bronze.php?id=18127
+  亞父丙方鼎[商代] | (CHANT:1837)                                                bronze.php?id=18530
+  天父癸鼎[商代] | (CHANT:1896)                                                 bronze.php?id=18723
+  父乙爵[商代] | (CHANT:7888)                                                  bronze.php?id=84737
+  父癸爵[商代] | (CHANT:8681)                                                  bronze.php?id=86281
+  父癸卣[商代] | (CHANT:4992)                                                  bronze.php?id=72180
+  子父丁卣[商代] | (CHANT:5070)                                                 bronze.php?id=72503
+  咸父甲鼎[西周早期] | (CHANT:1520)                                               bronze.php?id=17731
+  父辛鼎[西周早期] | (CHANT:1655)                                                bronze.php?id=18063
+  卣[西周早期] | (CHANT:5391)                                                  bronze.php?id=75408
+  效父[西周早期] | (CHANT:3823)                                                 bronze.php?id=38964
+  乃子乍父辛甗[西周早期] | (CHANT:924)                                              bronze.php?id=16583
+  師父鼎[西周中期] | (CHANT:2813)                                                bronze.php?id=30347
+  孟父鼎[西周晚期] | (CHANT:2213)                                                bronze.php?id=20037
+  史盄父鼎[西周晚期] | (CHANT:2196)                                               bronze.php?id=19952
+  白夏父鬲[西周晚期] | (CHANT:728)                                                bronze.php?id=15336
+  甲骨文合集 | (CHANT:3650)                                                    oracle.php?code=E49D
+  甲骨文合集 | (CHANT:3650A)                                                   oracle.php?code=E49E
+  上博竹書一．孔子詩論．9                                                            /Lexis/lexi-mf/silk/7236-1331180765.jpg
+  上博竹書二．民之父母．1                                                            /Lexis/lexi-mf/silk/7236-1331180785.jpg
+  上博竹書二．子羔．9                                                              /Lexis/lexi-mf/silk/7236-1331180804.jpg
+  上博竹書二．容成氏．13                                                            /Lexis/lexi-mf/silk/7236-1331180824.jpg
+  上博竹書三．周易．18                                                             /Lexis/lexi-mf/silk/7236-1331180978.jpg
+  上博竹書三．彭祖．5                                                              /Lexis/lexi-mf/silk/7236-1331181159.jpg
+  上博竹書四．內禮．2                                                              /Lexis/lexi-mf/silk/7236-1331181860.jpg
+  上博竹書四．曹沫之陳．22                                                           /Lexis/lexi-mf/silk/7236-1331181842.jpg
+  上博竹書五．弟子問．8                                                             /Lexis/lexi-mf/silk/7236-1331182123.jpg
+  上博竹書五．季庚子問於孔子．15                                                        /Lexis/lexi-mf/silk/7236-1331182766.jpg
+  上博竹書五．姑成家父．3                                                            /Lexis/lexi-mf/silk/7236-1331182791.jpg
+  上博竹書七．武王踐阼．1                                                            /Lexis/lexi-mf/silk/7236-1331182946.jpg
+  上博竹書六．平王與王子木．1                                                          /Lexis/lexi-mf/silk/7236-1331182996.jpg
+  上博竹書七．吴命．6                                                              /Lexis/lexi-mf/silk/7236-1331183141.jpg
+  上博竹書八．志書乃言．5                                                            /Lexis/lexi-mf/silk/7236-1331183343.jpg
+  郭店簡．五行．33                                                               /Lexis/lexi-mf/silk/7236-1331183660.jpg
+  郭店簡．成之聞之．31                                                             /Lexis/lexi-mf/silk/7236-1331183703.jpg
+  郭店簡．性自命出．61                                                             /Lexis/lexi-mf/silk/7236-1331183723.jpg
+  郭店簡．六德．3                                                                /Lexis/lexi-mf/silk/7236-1331183739.jpg
+  郭店簡．語叢一．69                                                              /Lexis/lexi-mf/silk/7236-1331183852.jpg
+  郭店簡．語叢三．1                                                               /Lexis/lexi-mf/silk/7236-1331183866.jpg
+  清華簡一．皇門．12                                                              /Lexis/lexi-mf/silk/7236-1331189150.jpg
+  清華簡一．祭公．3                                                               /Lexis/lexi-mf/silk/7236-1331189523.jpg
+  清華簡二．繫年．63                                                              /Lexis/lexi-mf/silk/7236-1331189709.jpg
+  睡虎地秦簡．秦律十八種．155                                                         silk.php?hash=db9590fd3c6c744d5a87d2f744a8222d
+  睡虎地秦簡．法律答問．106                                                          silk.php?hash=35e9ef0d8eab34ba036fb443c0a126fe
+  睡虎地秦簡．為吏之道．19-5                                                         silk.php?hash=98b7c5decb44c16e82b1ca3ac466dca4
+  睡虎地秦簡．日書甲種．4背-2                                                         silk.php?hash=0076748f1cdb3cf1f6f5e0883d4d0848
+  睡虎地秦簡．日書乙種．158                                                          silk.php?hash=c473b5d0a0ad92f4d6b3b2cfd88514c7
+  馬王堆．五十二病方．199                                                           silk.php?hash=63120366341f75f35f8bb2d7ac4a4aee
+  馬王堆．雜療方．4                                                               silk.php?hash=15c0a3e406a1cf88a371e1c9bc42aa05
+  馬王堆．老子甲本．14                                                             silk.php?hash=3fe5c022691e8176db430fcb5740b718
+  馬王堆．老子甲本卷後古佚書．192                                                       silk.php?hash=f485112e2e1688a66029c0a4a9f35c98
+  馬王堆．春秋事語．87                                                             silk.php?hash=599acea8aebd91a1b96c2e3236504723
+  馬王堆．戰國縱橫家書．295                                                          silk.php?hash=2e9935487762e24c0e177fc490638fa9
+  馬王堆．老子乙本卷前古佚書．23                                                        silk.php?hash=32d378ed335cb3e584acbe7a24a389c9
+  馬王堆．老子乙本．237                                                            silk.php?hash=4e5d8e5baa462768e45f8cfba3474d56
+  漢印文字徵．單父令印                                                              /Lexis/lexi-mf/archaic/7236-1331192104.jpg
+  漢印文字徵．祝父盧                                                               /Lexis/lexi-mf/archaic/7236-1331192298.jpg
+  漢印文字徵．靡父樂陽                                                              /Lexis/lexi-mf/archaic/7236-1331192343.jpg
+  漢印文字徵．主父宮印                                                              /Lexis/lexi-mf/archaic/7236-1331192438.jpg
+  漢印文字徵．宮父□印                                                              /Lexis/lexi-mf/archaic/7236-1331192613.jpg
+  詛楚文．湫淵                                                                  /Lexis/lexi-mf/archaic/7236-1331192859.jpg
+
+==================== 母 ====================
+  小篆(康熙圖)                                                                 kangxiArchaic.php?hash=b9e8af32296b869b9f8b98d2e76c3cf3
+  亞乍母癸鼎[商代] | (CHANT:2262)                                                bronze.php?id=20259
+  母癸甗[商代] | (CHANT:826)                                                   bronze.php?id=16149
+  小子卣[商代] | (CHANT:5417)                                                  bronze.php?id=76637
+  父乍姜懿母鼎[西周中期] | (CHANT:2332)                                             bronze.php?id=20672
+  縣妃（稽白彝、縣白彝、娼妃彝）[西周中期] | (CHANT:4269)                                    bronze.php?id=54421
+  [西周晚期] | (CHANT:3840)                                                   bronze.php?id=39192
+  敶白元匜[春秋] | (CHANT:10267)                                                bronze.php?id=100971
+  邿[春秋早期] | (CHANT:4040)                                                  bronze.php?id=43121
+  中山王鼎[戰國晚期] | (CHANT:2840)                                               bronze.php?id=34384
+  甲骨文合集 | (CHANT:0423)                                                    oracle.php?code=E20E
+  上博竹書二．子羔．13                                                             /Lexis/lexi-mf/silk/6bcd-1252480096.jpg
+  郭店簡．語叢四．6                                                               /Lexis/lexi-mf/silk/6bcd-1252480223.jpg
+  睡虎地秦簡．秦律十八種．151                                                         silk.php?hash=658e37c948782ba524c46e8d78d3721a
+  睡虎地秦簡．法律答問．103                                                          silk.php?hash=2d7e0b401acacb03511d705b7067b9c1
+  睡虎地秦簡．封診式．92                                                            silk.php?hash=275ec09ba953acfa57bc6edb7b641388
+  睡虎地秦簡．日書甲種．102正-2                                                       silk.php?hash=904731552c30ce749ba36655453499c6
+  睡虎地秦簡．日書乙種．117                                                          silk.php?hash=79bbdabc36bee99a93be43d56cebc3ee
+  馬王堆．五十二病方．199                                                           silk.php?hash=6f97e662450296f8a5e22bc02ef60129
+  馬王堆．養生方．152                                                             silk.php?hash=273513e7179ea55c9b79b3ca88f36ddf
+  馬王堆．胎產書．20                                                              silk.php?hash=273ba46294bd3bfdf065ce700f6e8d41
+  馬王堆．天下至道談．66                                                            silk.php?hash=1bd2d485a1c58fb36c1419109de36f5f
+  馬王堆．老子甲本．124                                                            silk.php?hash=c9fa784a86fa359fc799c03bc4bd63be
+  馬王堆．老子甲本卷後古佚書．341                                                       silk.php?hash=fd9323e3dc44a2055cb5cdb35cfc1c87
+  馬王堆．戰國縱橫家書．115                                                          silk.php?hash=e9361021f13713cb98608acf264931db
+  馬王堆．老子乙本卷前古佚書．21                                                        silk.php?hash=a3af3fe4f3aad23708a41665a5cdaa61
+  馬王堆．老子乙本．188                                                            silk.php?hash=b56c54cbf6c47f4e863af0f9a7094b1a
+
+==================== 家 ====================
+  小篆(康熙圖)                                                                 kangxiArchaic.php?hash=d5d5f7939521eb831d61ccfaa376ee54
+  家戈爵[商代] | (CHANT:8235)                                                  bronze.php?id=85281
+  小臣方鼎[商代] | (CHANT:2653)                                                 bronze.php?id=24701
+  家戈父庚卣[商代] | (CHANT:5082)                                                bronze.php?id=72570
+  辛鼎[西周早期] | (CHANT:2660)                                                 bronze.php?id=24837
+  家鬲[西周中期] | (CHANT:633)                                                  bronze.php?id=14057
+  白家父鬲[西周晚期] | (CHANT:682)                                                bronze.php?id=14643
+  [西周晚期] | (CHANT:4215)                                                   bronze.php?id=50002
+  [西周晚期（厲王）] | (CHANT:4317)                                               bronze.php?id=60079
+  中山王鼎[戰國晚期] | (CHANT:2840)                                               bronze.php?id=34554
+  甲骨文合集．3522正                                                             /Lexis/lexi-mf/oracle/5bb6-1243408809.jpg
+  馬王堆．老子甲本．35                                                             silk.php?hash=698a016447e6cf86606b13ef1cd6fdad
+  睡虎地秦簡．為吏之道．23-2                                                         silk.php?hash=970ee2d73a62d9bba1a6f7952c45fe13
+  睡虎地秦簡．日書甲種．116正-3                                                       silk.php?hash=737e4405f9d57ff0d1f14ec4c248c40b
+  睡虎地秦簡．日書甲種．6正-2                                                         silk.php?hash=8ead35671da1074005d6181f4ac8f485
+  睡虎地秦簡．日書甲種．8背-1                                                         silk.php?hash=ca8796fa63ec273ccc72f79af7963389
+  睡虎地秦簡．日書乙種．118                                                          silk.php?hash=debf8f4e6de9cebf546f0600d69ec673
+  睡虎地秦簡．日書乙種．125                                                          silk.php?hash=2b6206aeb256c236d174ddb4f658b4ac
+  睡虎地秦簡．日書乙種．131                                                          silk.php?hash=cf12876419f982f57c83d3082781df97
+  睡虎地秦簡．日書乙種．246                                                          silk.php?hash=631e4a2df4603a56d6b6a8d8ac8315f7
+  馬王堆．五十二病方．444                                                           silk.php?hash=abb88def862440b01f70c2c71da25c99
+  馬王堆．十問．73                                                               silk.php?hash=8c644318c42b4c75bcdf24c67420e668
+  馬王堆．老子甲本．126                                                            silk.php?hash=cf79c54eddf2a97257b1f7d138cf41e9
+  馬王堆．老子甲本．35                                                             silk.php?hash=63294d378fc4c318093761d87aa015b2
+  睡虎地秦簡．封診式．92                                                            silk.php?hash=584a7fca778ff899ae83bf8bc18db3b1
+  馬王堆．老子甲本卷後古佚書．200                                                       silk.php?hash=79b66849e9e77875a871b82211fca074
+  馬王堆．老子甲本卷後古佚書．287                                                       silk.php?hash=d3c5b1a2a5f369e5237f448bfdb4cbb2
+  馬王堆．老子甲本卷後古佚書．411                                                       silk.php?hash=24c84522b43272c33f30221502739029
+  馬王堆．春秋事語．16                                                             silk.php?hash=a89eea42c3b880bf9a10b951d01ce04e
+  馬王堆．戰國縱橫家書．286                                                          silk.php?hash=f53fea338bf5703e63d35a8ba0c185b1
+  馬王堆．老子乙本卷前古佚書．110                                                       silk.php?hash=39845e6c113f5171050c9c3547831406
+  馬王堆．老子乙本卷前古佚書．118                                                       silk.php?hash=c47babf9d62ceaac8a079ca3f343f8f9
+  馬王堆．老子乙本卷前古佚書．118                                                       silk.php?hash=8957ff0884891c67a1e88912d1719697
+  馬王堆．老子乙本卷前古佚書．119                                                       silk.php?hash=6284c165fa195a69ab75419f40f57f28
+  馬王堆．老子乙本卷前古佚書．91                                                        silk.php?hash=3106186990dde0a8d991e165731f2f1a
+  馬王堆．老子乙本．190                                                            silk.php?hash=c47727850982e2cb9d7c6d8717dffe1f
+  馬王堆．老子乙本．190                                                            silk.php?hash=d485e381d6370640928763c214cd19aa
+  說文古文(康熙圖)                                                               kangxiArchaic.php?hash=5760b518162c112f8166e77a0dac0a62

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汉字字形演变 · 证据链时间轴</title>
+<meta name="description" content="汉字字形演变证据链：输入一个字，按甲骨文→金文→战国文字→大篆→小篆→隶书→楷书七期展示各期字形，同期的多种字形并列，每形挂实物著录与核对状态，某期无实例则显式标出缺环。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- 顶栏 -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark">漢</span>
+      <span class="brand-text">
+        <b>汉字字形演变</b>
+        <i>证据链时间轴</i>
+      </span>
+    </a>
+
+    <form class="search" id="searchForm" autocomplete="off" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="searchInput" type="text" maxlength="4" spellcheck="false"
+             placeholder="输入一个字">
+      <button type="submit">查 字</button>
+    </form>
+
+    <div class="topbar-actions">
+      <button class="ghost-btn" id="btnCompare" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16"/><rect x="14" y="4" width="7" height="16"/></svg>
+        多字对比
+      </button>
+      <button class="ghost-btn" id="btnPrint" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
+        导出 / 打印
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 字头区 -->
+  <section class="hero" id="hero" aria-live="polite"></section>
+
+  <!-- 可查询的字 -->
+  <div class="chips-wrap">
+    <nav class="chips" id="chips" aria-label="可查询的字"></nav>
+    <button class="chips-toggle" id="chipsToggle" type="button" hidden></button>
+  </div>
+
+  <!-- 工具条：只看某期 / 对比选择 / 统计 -->
+  <section class="toolbar" id="toolbar"></section>
+
+  <!-- 单字时间轴：一条主轴 + 七期栏位（同一个横向滚动容器，保证节点与栏位永远对齐） -->
+  <section class="timeline-wrap">
+    <div class="tl-scroller" id="tlScroller">
+      <div class="tl-inner" id="tlInner">
+        <div class="axis" id="axis" role="list" aria-label="七期时间轴"></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 多字对比 -->
+  <section class="compare-wrap" id="compareWrap" hidden></section>
+
+</main>
+
+<footer class="footer" id="footer"></footer>
+
+<!-- 详情抽屉 -->
+<div class="drawer-mask" id="drawerMask" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="字形与出处详情"></aside>
+
+<div class="toast" id="toast" hidden></div>
+<div class="loading" id="loading"><span></span>正在读取证据链数据…</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

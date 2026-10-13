@@ -1,0 +1,29 @@
+# 统一行尾：仓库内一律 LF，避免 Windows 下 autocrlf 造成 clone 后全文件改动
+* text=auto eol=lf
+
+# 图片等二进制资源，禁止任何转换与 diff
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.ttf  binary
+*.woff binary
+*.woff2 binary
+*.7z   binary
+*.zip  binary
+
+# 文本类明确按文本处理
+*.svg  text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css  text eol=lf
+*.js   text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.bat  text eol=crlf
+
+# 语言统计：文档与数据不被当作「网站代码」
+docs/** linguist-documentation
+research/** linguist-documentation
