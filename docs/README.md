@@ -31,6 +31,22 @@
 `乙903 合34165` 之类的著录号，那只是命名/分类残留，**不构成实物出处**。
 真正的实物出处来自 `provenance/` 里的文字性调研，逐条带来源与可靠度。
 
+### 唯一的例外：`artifacts/` 里是真正的实物照片
+
+`docs/artifacts/<bronze|stele>/<id>-<n>.<ext>` 与清单 `docs/data/artifacts.json` 是**真正的文物及其拓片照片**
+（青铜器 16 件 ＋ 历代碑刻 11 通），全部取自 Wikimedia Commons，逐张记录 `credit`（作者/摄影者）、
+`license`／`license_url`（原文声明）、`commons_title`、`description_url`、`image_kind`（拓片 / 原件照片）。
+由 `scripts/collect_artifacts.py` 按器物名、碑名检索后下载 `Special:FilePath?width=900` 缩略图得到。
+
+网上的口径已经拆清楚，别混：
+
+- **字形卡片**里的「本期著录」是**文字证据**（片号／器名＋集成号／简号／碑名／《说文》卷次），不是图；
+- **抽屉**里的「实 物 对 照」才是 `artifacts/` 的照片，且明写「**它不是这张摹写图的底本**」——
+  器物/碑刻照片只作「这个字确实出现在这件东西上」的旁证，不能因为同页显示就当成该字形的图像来源。
+
+补采：改 `scripts/collect_artifacts.py` 的 `ARTIFACTS` 列表后重跑（已下载的会跳过），
+再重跑 `scripts/build_deploy_zip.py` 才会把新图打进部署包。
+
 ---
 
 ## 二、目录结构

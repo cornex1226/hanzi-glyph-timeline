@@ -1,0 +1,927 @@
+{
+  "generated_by": "scripts/refine_artifacts.py（在 collect_artifacts.py 之后做标题核对）",
+  "source": "Wikimedia Commons",
+  "note": "实物对照图：真正的文物原件照片或拓片，不是字形摹写。字形卡片里的「本期著录」是文字证据（片号/器名+集成号/简号/碑名），两者不是一回事；这些照片也不是摹写图的底本。",
+  "width_requested": 900,
+  "count": {
+    "artifacts": 19,
+    "images": 27,
+    "not_found": 8
+  },
+  "images": [
+    {
+      "file": "docs/artifacts/bronze/da-yu-ding-1.jpg",
+      "bytes": 307136,
+      "image_kind": "rubbing",
+      "credit": "User:Mountain",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:Da Yu ding inscription.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Da_Yu_ding_inscription.jpg",
+      "width": 2200,
+      "height": 2300
+    },
+    {
+      "file": "docs/artifacts/bronze/da-yu-ding-2.png",
+      "bytes": 1654408,
+      "image_kind": "object",
+      "credit": "陳寅恪",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:大盂鼎2.png",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%9B%82%E9%BC%8E2.png",
+      "width": 2560,
+      "height": 1920
+    },
+    {
+      "file": "docs/artifacts/bronze/mao-gong-ding-1.png",
+      "bytes": 444555,
+      "image_kind": "rubbing",
+      "credit": "陈介祺或其门人",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:Mao Gong ding inscription.png",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Mao_Gong_ding_inscription.png",
+      "width": 4200,
+      "height": 3000
+    },
+    {
+      "file": "docs/artifacts/bronze/mao-gong-ding-2.jpg",
+      "bytes": 103153,
+      "image_kind": "object",
+      "credit": "Gary Todd",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "commons_title": "File:Bronze Mao Gong Ding, Late Western Zhou.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Bronze_Mao_Gong_Ding,_Late_Western_Zhou.jpg",
+      "width": 5184,
+      "height": 3456
+    },
+    {
+      "file": "docs/artifacts/bronze/san-shi-pan-1.jpg",
+      "bytes": 591927,
+      "image_kind": "rubbing",
+      "credit": "anonymous",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:San Shi pan inscription.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:San_Shi_pan_inscription.jpg",
+      "width": 1960,
+      "height": 2160
+    },
+    {
+      "file": "docs/artifacts/bronze/da-ke-ding-1.jpg",
+      "bytes": 292934,
+      "image_kind": "rubbing",
+      "credit": "originally by Dake, an official who lived in ~900BC",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:Da Ke ding inscription.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Da_Ke_ding_inscription.jpg",
+      "width": 2822,
+      "height": 1504
+    },
+    {
+      "file": "docs/artifacts/bronze/da-ke-ding-2.jpg",
+      "bytes": 209804,
+      "image_kind": "object",
+      "credit": "x li",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "commons_title": "File:Big Ke Ding (4004385989).jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Big_Ke_Ding_(4004385989).jpg",
+      "width": 1728,
+      "height": 1296
+    },
+    {
+      "file": "docs/artifacts/bronze/li-gui-1.jpg",
+      "bytes": 343347,
+      "image_kind": "rubbing",
+      "credit": "陇右甘南",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:Li gui inscription.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Li_gui_inscription.jpg",
+      "width": 560,
+      "height": 1004
+    },
+    {
+      "file": "docs/artifacts/bronze/li-gui-2.jpg",
+      "bytes": 198382,
+      "image_kind": "object",
+      "credit": "Gary Todd",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "commons_title": "File:Western Zhou \"Li\" Bronze Gui.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Western_Zhou_%22Li%22_Bronze_Gui.jpg",
+      "width": 3316,
+      "height": 3160
+    },
+    {
+      "file": "docs/artifacts/bronze/shi-qiang-pan-1.jpg",
+      "bytes": 486747,
+      "image_kind": "rubbing",
+      "credit": "originally by Qiang, an official who lived in ~917/15 to 900 BC",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "commons_title": "File:Shi Qiang pan inscription.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Shi_Qiang_pan_inscription.jpg",
+      "width": 2100,
+      "height": 2300
+    },
+    {
+      "file": "docs/artifacts/bronze/shi-qiang-pan-2.jpg",
+      "bytes": 184482,
+      "image_kind": "object",
+      "credit": "Kcx36",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons_title": "File:陕西宝鸡扶风县庄白村-史墙盘-西周-宝鸡周原博物院 02.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E9%99%95%E8%A5%BF%E5%AE%9D%E9%B8%A1%E6%89%B6%E9%A3%8E%E5%8E%BF%E5%BA%84%E7%99%BD%E6%9D%91-%E5%8F%B2%E5%A2%99%E7%9B%98-%E8%A5%BF%E5%91%A8-%E5%AE%9D%E9%B8%A1%E5%91%A8%E5%8E%9F%E5%8D%9A%E7%89%A9%E9%99%A2_02.jpg",
+      "width": 3634,
+      "height": 2728
+    },
+    {
+      "file": "docs/artifacts/bronze/hu-ding-1.jpg",
+      "bytes": 300182,
+      "image_kind": "rubbing",
+      "credit": "沈树镛（1832年－1873年）",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:沈韵初旧藏曶鼎铭拓片.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B2%88%E9%9F%B5%E5%88%9D%E6%97%A7%E8%97%8F%E6%9B%B6%E9%BC%8E%E9%93%AD%E6%8B%93%E7%89%87.jpg",
+      "width": 906,
+      "height": 1600
+    },
+    {
+      "file": "docs/artifacts/bronze/duo-you-ding-1.jpg",
+      "bytes": 263717,
+      "image_kind": "rubbing",
+      "credit": "9th century BCE inscription",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:Duo You ding inscription, with transcription 多友鼎铭文拓片.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Duo_You_ding_inscription,_with_transcription_%E5%A4%9A%E5%8F%8B%E9%BC%8E%E9%93%AD%E6%96%87%E6%8B%93%E7%89%87.jpg",
+      "width": 1498,
+      "height": 1080
+    },
+    {
+      "file": "docs/artifacts/bronze/e-jun-qi-jie-2.jpg",
+      "bytes": 457162,
+      "image_kind": "object",
+      "credit": "Cangminzho",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons_title": "File:错金“鄂君启”青铜节03699.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E9%94%99%E9%87%91%E2%80%9C%E9%84%82%E5%90%9B%E5%90%AF%E2%80%9D%E9%9D%92%E9%93%9C%E8%8A%8203699.jpg",
+      "width": 4000,
+      "height": 6000
+    },
+    {
+      "file": "docs/artifacts/bronze/bao-you-1.jpg",
+      "bytes": 132074,
+      "image_kind": "object",
+      "credit": "Windmemories",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons_title": "File:20260527 Bao You 02.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:20260527_Bao_You_02.jpg",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "file": "docs/artifacts/stele/kai-cheng-shi-jing-1.jpg",
+      "bytes": 147472,
+      "image_kind": "photo",
+      "credit": "Own work",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "commons_title": "File:Yijing stele Beilin.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Yijing_stele_Beilin.jpg",
+      "width": 2048,
+      "height": 1536
+    },
+    {
+      "file": "docs/artifacts/stele/kai-cheng-shi-jing-2.jpg",
+      "bytes": 31366,
+      "image_kind": "photo",
+      "credit": "http://www.culture.gouv.fr/public/mistral/joconde_fr?ACTION=RETROUVER&amp;FIELD_98=AUTR&amp;VALUE_98=CHAVANNES%20Edouard&amp;NUMBER=65&amp;GRP=3&amp;REQ=%28%28CHAVANNES%20Edouard%29%20%3aAUTR%20%29&amp;USRNAME=nobody&amp;USRPWD=4%24%2534P&amp;SPEC=3&amp;SYN=1&amp;IMLY=&amp;MAX1=1&amp;MAX2=1&amp;MAX3=100&amp;DOM=All",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:Classiques sur pierre.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Classiques_sur_pierre.jpg",
+      "width": 393,
+      "height": 512
+    },
+    {
+      "file": "docs/artifacts/stele/xi-ping-shi-jing-1.jpg",
+      "bytes": 479990,
+      "image_kind": "object",
+      "credit": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00160755",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:熹平石经周易残石 1.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E7%86%B9%E5%B9%B3%E7%9F%B3%E7%BB%8F%E5%91%A8%E6%98%93%E6%AE%8B%E7%9F%B3_1.jpg",
+      "width": 2080,
+      "height": 3083
+    },
+    {
+      "file": "docs/artifacts/stele/li-qi-bei-1.jpg",
+      "bytes": 476894,
+      "image_kind": "rubbing",
+      "credit": "國立故宮博物院",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:漢禮器碑墨拓-國立故宮博物院館藏.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E6%BC%A2%E7%A6%AE%E5%99%A8%E7%A2%91%E5%A2%A8%E6%8B%93-%E5%9C%8B%E7%AB%8B%E6%95%85%E5%AE%AE%E5%8D%9A%E7%89%A9%E9%99%A2%E9%A4%A8%E8%97%8F.jpg",
+      "width": 800,
+      "height": 1196
+    },
+    {
+      "file": "docs/artifacts/stele/shi-chen-bei-1.jpg",
+      "bytes": 156824,
+      "image_kind": "rubbing",
+      "credit": "Unknown authorUnknown author",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "commons_title": "File:清拓 《史晨碑》 冊 十九世紀拓本-Stele for Shi Chen MET 267812.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85%E6%8B%93_%E3%80%8A%E5%8F%B2%E6%99%A8%E7%A2%91%E3%80%8B_%E5%86%8A_%E5%8D%81%E4%B9%9D%E4%B8%96%E7%B4%80%E6%8B%93%E6%9C%AC-Stele_for_Shi_Chen_MET_267812.jpg",
+      "width": 1716,
+      "height": 1200
+    },
+    {
+      "file": "docs/artifacts/stele/shi-chen-bei-2.jpg",
+      "bytes": 196433,
+      "image_kind": "object",
+      "credit": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00020523",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:明 史晨碑册 1.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E6%98%8E_%E5%8F%B2%E6%99%A8%E7%A2%91%E5%86%8C_1.jpg",
+      "width": 2621,
+      "height": 2440
+    },
+    {
+      "file": "docs/artifacts/stele/jiu-cheng-gong-1.jpg",
+      "bytes": 814080,
+      "image_kind": "rubbing",
+      "credit": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00159316",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:宋拓九成宫醴泉铭册 2.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E5%AE%8B%E6%8B%93%E4%B9%9D%E6%88%90%E5%AE%AB%E9%86%B4%E6%B3%89%E9%93%AD%E5%86%8C_2.jpg",
+      "width": 1918,
+      "height": 1641
+    },
+    {
+      "file": "docs/artifacts/stele/duo-bao-ta-bei-1.jpg",
+      "bytes": 1054085,
+      "image_kind": "rubbing",
+      "credit": "Yan Zhenqing",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:多宝塔碑.唐.颜真卿.书.清中晚期拓片.东京国立博物馆藏.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E5%A4%9A%E5%AE%9D%E5%A1%94%E7%A2%91.%E5%94%90.%E9%A2%9C%E7%9C%9F%E5%8D%BF.%E4%B9%A6.%E6%B8%85%E4%B8%AD%E6%99%9A%E6%9C%9F%E6%8B%93%E7%89%87.%E4%B8%9C%E4%BA%AC%E5%9B%BD%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F.jpg",
+      "width": 2540,
+      "height": 6200
+    },
+    {
+      "file": "docs/artifacts/stele/xuan-mi-ta-bei-1.jpg",
+      "bytes": 345459,
+      "image_kind": "object",
+      "credit": "柳公権（778年 - 865年、中国唐代の政治家、書家）",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:Xuan mi ta bei by Liu Gongquan.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Xuan_mi_ta_bei_by_Liu_Gongquan.jpg",
+      "width": 966,
+      "height": 1732
+    },
+    {
+      "file": "docs/artifacts/stele/yan-qin-li-bei-1.jpg",
+      "bytes": 37834,
+      "image_kind": "object",
+      "credit": "",
+      "license": "Public domain",
+      "license_url": "",
+      "commons_title": "File:Yan Qinli Stele.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Yan_Qinli_Stele.jpg",
+      "width": 384,
+      "height": 654
+    },
+    {
+      "file": "docs/artifacts/stele/san-ti-shi-jing-1.jpg",
+      "bytes": 247588,
+      "image_kind": "rubbing",
+      "credit": "三猎",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons_title": "File:三体石经拓片.JPG",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%BD%93%E7%9F%B3%E7%BB%8F%E6%8B%93%E7%89%87.JPG",
+      "width": 3840,
+      "height": 2112
+    },
+    {
+      "file": "docs/artifacts/stele/san-ti-shi-jing-2.jpg",
+      "bytes": 323181,
+      "image_kind": "object",
+      "credit": "Siyuwj",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "commons_title": "File:Zhengshi Stone Book, Luoyang, 2015-09-23.jpg",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Zhengshi_Stone_Book,_Luoyang,_2015-09-23.jpg",
+      "width": 2422,
+      "height": 3753
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "da-yu-ding",
+      "kind": "bronze",
+      "names": [
+        "大盂鼎"
+      ],
+      "museum": "中国国家博物馆",
+      "integrated_no": "2837",
+      "images": [
+        {
+          "file": "docs/artifacts/bronze/da-yu-ding-1.jpg",
+          "bytes": 307136,
+          "image_kind": "rubbing",
+          "credit": "User:Mountain",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:Da Yu ding inscription.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Da_Yu_ding_inscription.jpg",
+          "width": 2200,
+          "height": 2300
+        },
+        {
+          "file": "docs/artifacts/bronze/da-yu-ding-2.png",
+          "bytes": 1654408,
+          "image_kind": "object",
+          "credit": "陳寅恪",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:大盂鼎2.png",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%9B%82%E9%BC%8E2.png",
+          "width": 2560,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "mao-gong-ding",
+      "kind": "bronze",
+      "names": [
+        "毛公鼎"
+      ],
+      "museum": "台北故宫博物院",
+      "integrated_no": "2841",
+      "images": [
+        {
+          "file": "docs/artifacts/bronze/mao-gong-ding-1.png",
+          "bytes": 444555,
+          "image_kind": "rubbing",
+          "credit": "陈介祺或其门人",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:Mao Gong ding inscription.png",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Mao_Gong_ding_inscription.png",
+          "width": 4200,
+          "height": 3000
+        },
+        {
+          "file": "docs/artifacts/bronze/mao-gong-ding-2.jpg",
+          "bytes": 103153,
+          "image_kind": "object",
+          "credit": "Gary Todd",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "commons_title": "File:Bronze Mao Gong Ding, Late Western Zhou.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Bronze_Mao_Gong_Ding,_Late_Western_Zhou.jpg",
+          "width": 5184,
+          "height": 3456
+        }
+      ]
+    },
+    {
+      "id": "san-shi-pan",
+      "kind": "bronze",
+      "names": [
+        "散氏盤",
+        "散氏盘",
+        "散盤"
+      ],
+      "museum": "台北故宫博物院",
+      "integrated_no": "10176",
+      "images": [
+        {
+          "file": "docs/artifacts/bronze/san-shi-pan-1.jpg",
+          "bytes": 591927,
+          "image_kind": "rubbing",
+          "credit": "anonymous",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:San Shi pan inscription.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:San_Shi_pan_inscription.jpg",
+          "width": 1960,
+          "height": 2160
+        }
+      ]
+    },
+    {
+      "id": "da-ke-ding",
+      "kind": "bronze",
+      "names": [
+        "大克鼎"
+      ],
+      "museum": "上海博物馆",
+      "integrated_no": "2836",
+      "images": [
+        {
+          "file": "docs/artifacts/bronze/da-ke-ding-1.jpg",
+          "bytes": 292934,
+          "image_kind": "rubbing",
+          "credit": "originally by Dake, an official who lived in ~900BC",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:Da Ke ding inscription.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Da_Ke_ding_inscription.jpg",
+          "width": 2822,
+          "height": 1504
+        },
+        {
+          "file": "docs/artifacts/bronze/da-ke-ding-2.jpg",
+          "bytes": 209804,
+          "image_kind": "object",
+          "credit": "x li",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "commons_title": "File:Big Ke Ding (4004385989).jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Big_Ke_Ding_(4004385989).jpg",
+          "width": 1728,
+          "height": 1296
+        }
+      ]
+    },
+    {
+      "id": "li-gui",
+      "kind": "bronze",
+      "names": [
+        "利簋"
+      ],
+      "museum": "中国国家博物馆",
+      "integrated_no": "4131",
+      "images": [
+        {
+          "file": "docs/artifacts/bronze/li-gui-1.jpg",
+          "bytes": 343347,
+          "image_kind": "rubbing",
+          "credit": "陇右甘南",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:Li gui inscription.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Li_gui_inscription.jpg",
+          "width": 560,
+          "height": 1004
+        },
+        {
+          "file": "docs/artifacts/bronze/li-gui-2.jpg",
+          "bytes": 198382,
+          "image_kind": "object",
+          "credit": "Gary Todd",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "commons_title": "File:Western Zhou \"Li\" Bronze Gui.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Western_Zhou_%22Li%22_Bronze_Gui.jpg",
+          "width": 3316,
+          "height": 3160
+        }
+      ]
+    },
+    {
+      "id": "shi-qiang-pan",
+      "kind": "bronze",
+      "names": [
+        "史牆盤",
+        "史墙盘",
+        "牆盤"
+      ],
+      "museum": "宝鸡青铜器博物院",
+      "integrated_no": "10175",
+      "images": [
+        {
+          "file": "docs/artifacts/bronze/shi-qiang-pan-1.jpg",
+          "bytes": 486747,
+          "image_kind": "rubbing",
+          "credit": "originally by Qiang, an official who lived in ~917/15 to 900 BC",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "commons_title": "File:Shi Qiang pan inscription.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Shi_Qiang_pan_inscription.jpg",
+          "width": 2100,
+          "height": 2300
+        },
+        {
+          "file": "docs/artifacts/bronze/shi-qiang-pan-2.jpg",
+          "bytes": 184482,
+          "image_kind": "object",
+          "credit": "Kcx36",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "commons_title": "File:陕西宝鸡扶风县庄白村-史墙盘-西周-宝鸡周原博物院 02.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E9%99%95%E8%A5%BF%E5%AE%9D%E9%B8%A1%E6%89%B6%E9%A3%8E%E5%8E%BF%E5%BA%84%E7%99%BD%E6%9D%91-%E5%8F%B2%E5%A2%99%E7%9B%98-%E8%A5%BF%E5%91%A8-%E5%AE%9D%E9%B8%A1%E5%91%A8%E5%8E%9F%E5%8D%9A%E7%89%A9%E9%99%A2_02.jpg",
+          "width": 3634,
+          "height": 2728
+        }
+      ]
+    },
+    {
+      "id": "hu-ding",
+      "kind": "bronze",
+      "names": [
+        "曶鼎"
+      ],
+      "museum": "原器已佚（仅存拓片）",
+      "integrated_no": "2838",
+      "images": [
+        {
+          "file": "docs/artifacts/bronze/hu-ding-1.jpg",
+          "bytes": 300182,
+          "image_kind": "rubbing",
+          "credit": "沈树镛（1832年－1873年）",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:沈韵初旧藏曶鼎铭拓片.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B2%88%E9%9F%B5%E5%88%9D%E6%97%A7%E8%97%8F%E6%9B%B6%E9%BC%8E%E9%93%AD%E6%8B%93%E7%89%87.jpg",
+          "width": 906,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "id": "duo-you-ding",
+      "kind": "bronze",
+      "names": [
+        "多友鼎"
+      ],
+      "museum": "陕西历史博物馆",
+      "integrated_no": "2835",
+      "images": [
+        {
+          "file": "docs/artifacts/bronze/duo-you-ding-1.jpg",
+          "bytes": 263717,
+          "image_kind": "rubbing",
+          "credit": "9th century BCE inscription",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:Duo You ding inscription, with transcription 多友鼎铭文拓片.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Duo_You_ding_inscription,_with_transcription_%E5%A4%9A%E5%8F%8B%E9%BC%8E%E9%93%AD%E6%96%87%E6%8B%93%E7%89%87.jpg",
+          "width": 1498,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "id": "e-jun-qi-jie",
+      "kind": "bronze",
+      "names": [
+        "鄂君啟舟節",
+        "鄂君启舟节",
+        "鄂君啟節"
+      ],
+      "museum": "安徽博物院",
+      "integrated_no": "12113",
+      "images": [
+        {
+          "file": "docs/artifacts/bronze/e-jun-qi-jie-2.jpg",
+          "bytes": 457162,
+          "image_kind": "object",
+          "credit": "Cangminzho",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "commons_title": "File:错金“鄂君启”青铜节03699.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E9%94%99%E9%87%91%E2%80%9C%E9%84%82%E5%90%9B%E5%90%AF%E2%80%9D%E9%9D%92%E9%93%9C%E8%8A%8203699.jpg",
+          "width": 4000,
+          "height": 6000
+        }
+      ]
+    },
+    {
+      "id": "bao-you",
+      "kind": "bronze",
+      "names": [
+        "保卣"
+      ],
+      "museum": "",
+      "integrated_no": "",
+      "images": [
+        {
+          "file": "docs/artifacts/bronze/bao-you-1.jpg",
+          "bytes": 132074,
+          "image_kind": "object",
+          "credit": "Windmemories",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "commons_title": "File:20260527 Bao You 02.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:20260527_Bao_You_02.jpg",
+          "width": 1800,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "id": "kai-cheng-shi-jing",
+      "kind": "stele",
+      "names": [
+        "开成石经",
+        "開成石經"
+      ],
+      "museum": "西安碑林博物馆",
+      "integrated_no": "",
+      "images": [
+        {
+          "file": "docs/artifacts/stele/kai-cheng-shi-jing-1.jpg",
+          "bytes": 147472,
+          "image_kind": "photo",
+          "credit": "Own work",
+          "license": "CC BY-SA 3.0",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "commons_title": "File:Yijing stele Beilin.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Yijing_stele_Beilin.jpg",
+          "width": 2048,
+          "height": 1536
+        },
+        {
+          "file": "docs/artifacts/stele/kai-cheng-shi-jing-2.jpg",
+          "bytes": 31366,
+          "image_kind": "photo",
+          "credit": "http://www.culture.gouv.fr/public/mistral/joconde_fr?ACTION=RETROUVER&amp;FIELD_98=AUTR&amp;VALUE_98=CHAVANNES%20Edouard&amp;NUMBER=65&amp;GRP=3&amp;REQ=%28%28CHAVANNES%20Edouard%29%20%3aAUTR%20%29&amp;USRNAME=nobody&amp;USRPWD=4%24%2534P&amp;SPEC=3&amp;SYN=1&amp;IMLY=&amp;MAX1=1&amp;MAX2=1&amp;MAX3=100&amp;DOM=All",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:Classiques sur pierre.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Classiques_sur_pierre.jpg",
+          "width": 393,
+          "height": 512
+        }
+      ]
+    },
+    {
+      "id": "xi-ping-shi-jing",
+      "kind": "stele",
+      "names": [
+        "熹平石经",
+        "熹平石經"
+      ],
+      "museum": "（残石分藏多家）",
+      "integrated_no": "",
+      "images": [
+        {
+          "file": "docs/artifacts/stele/xi-ping-shi-jing-1.jpg",
+          "bytes": 479990,
+          "image_kind": "object",
+          "credit": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00160755",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:熹平石经周易残石 1.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E7%86%B9%E5%B9%B3%E7%9F%B3%E7%BB%8F%E5%91%A8%E6%98%93%E6%AE%8B%E7%9F%B3_1.jpg",
+          "width": 2080,
+          "height": 3083
+        }
+      ]
+    },
+    {
+      "id": "li-qi-bei",
+      "kind": "stele",
+      "names": [
+        "礼器碑",
+        "禮器碑"
+      ],
+      "museum": "曲阜汉魏碑刻陈列馆",
+      "integrated_no": "",
+      "images": [
+        {
+          "file": "docs/artifacts/stele/li-qi-bei-1.jpg",
+          "bytes": 476894,
+          "image_kind": "rubbing",
+          "credit": "國立故宮博物院",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:漢禮器碑墨拓-國立故宮博物院館藏.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E6%BC%A2%E7%A6%AE%E5%99%A8%E7%A2%91%E5%A2%A8%E6%8B%93-%E5%9C%8B%E7%AB%8B%E6%95%85%E5%AE%AE%E5%8D%9A%E7%89%A9%E9%99%A2%E9%A4%A8%E8%97%8F.jpg",
+          "width": 800,
+          "height": 1196
+        }
+      ]
+    },
+    {
+      "id": "shi-chen-bei",
+      "kind": "stele",
+      "names": [
+        "史晨碑"
+      ],
+      "museum": "曲阜汉魏碑刻陈列馆",
+      "integrated_no": "",
+      "images": [
+        {
+          "file": "docs/artifacts/stele/shi-chen-bei-1.jpg",
+          "bytes": 156824,
+          "image_kind": "rubbing",
+          "credit": "Unknown authorUnknown author",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "commons_title": "File:清拓 《史晨碑》 冊 十九世紀拓本-Stele for Shi Chen MET 267812.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B8%85%E6%8B%93_%E3%80%8A%E5%8F%B2%E6%99%A8%E7%A2%91%E3%80%8B_%E5%86%8A_%E5%8D%81%E4%B9%9D%E4%B8%96%E7%B4%80%E6%8B%93%E6%9C%AC-Stele_for_Shi_Chen_MET_267812.jpg",
+          "width": 1716,
+          "height": 1200
+        },
+        {
+          "file": "docs/artifacts/stele/shi-chen-bei-2.jpg",
+          "bytes": 196433,
+          "image_kind": "object",
+          "credit": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00020523",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:明 史晨碑册 1.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E6%98%8E_%E5%8F%B2%E6%99%A8%E7%A2%91%E5%86%8C_1.jpg",
+          "width": 2621,
+          "height": 2440
+        }
+      ]
+    },
+    {
+      "id": "jiu-cheng-gong",
+      "kind": "stele",
+      "names": [
+        "九成宫醴泉铭",
+        "九成宮醴泉銘"
+      ],
+      "museum": "（原石在麟游，拓本多家）",
+      "integrated_no": "",
+      "images": [
+        {
+          "file": "docs/artifacts/stele/jiu-cheng-gong-1.jpg",
+          "bytes": 814080,
+          "image_kind": "rubbing",
+          "credit": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/CI00159316",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:宋拓九成宫醴泉铭册 2.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E5%AE%8B%E6%8B%93%E4%B9%9D%E6%88%90%E5%AE%AB%E9%86%B4%E6%B3%89%E9%93%AD%E5%86%8C_2.jpg",
+          "width": 1918,
+          "height": 1641
+        }
+      ]
+    },
+    {
+      "id": "duo-bao-ta-bei",
+      "kind": "stele",
+      "names": [
+        "多宝塔碑",
+        "多寶塔碑"
+      ],
+      "museum": "西安碑林博物馆",
+      "integrated_no": "",
+      "images": [
+        {
+          "file": "docs/artifacts/stele/duo-bao-ta-bei-1.jpg",
+          "bytes": 1054085,
+          "image_kind": "rubbing",
+          "credit": "Yan Zhenqing",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:多宝塔碑.唐.颜真卿.书.清中晚期拓片.东京国立博物馆藏.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E5%A4%9A%E5%AE%9D%E5%A1%94%E7%A2%91.%E5%94%90.%E9%A2%9C%E7%9C%9F%E5%8D%BF.%E4%B9%A6.%E6%B8%85%E4%B8%AD%E6%99%9A%E6%9C%9F%E6%8B%93%E7%89%87.%E4%B8%9C%E4%BA%AC%E5%9B%BD%E7%AB%8B%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F.jpg",
+          "width": 2540,
+          "height": 6200
+        }
+      ]
+    },
+    {
+      "id": "xuan-mi-ta-bei",
+      "kind": "stele",
+      "names": [
+        "玄秘塔碑"
+      ],
+      "museum": "西安碑林博物馆",
+      "integrated_no": "",
+      "images": [
+        {
+          "file": "docs/artifacts/stele/xuan-mi-ta-bei-1.jpg",
+          "bytes": 345459,
+          "image_kind": "object",
+          "credit": "柳公権（778年 - 865年、中国唐代の政治家、書家）",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:Xuan mi ta bei by Liu Gongquan.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Xuan_mi_ta_bei_by_Liu_Gongquan.jpg",
+          "width": 966,
+          "height": 1732
+        }
+      ]
+    },
+    {
+      "id": "yan-qin-li-bei",
+      "kind": "stele",
+      "names": [
+        "颜勤礼碑",
+        "顏勤禮碑"
+      ],
+      "museum": "西安碑林博物馆",
+      "integrated_no": "",
+      "images": [
+        {
+          "file": "docs/artifacts/stele/yan-qin-li-bei-1.jpg",
+          "bytes": 37834,
+          "image_kind": "object",
+          "credit": "",
+          "license": "Public domain",
+          "license_url": "",
+          "commons_title": "File:Yan Qinli Stele.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Yan_Qinli_Stele.jpg",
+          "width": 384,
+          "height": 654
+        }
+      ]
+    },
+    {
+      "id": "san-ti-shi-jing",
+      "kind": "stele",
+      "names": [
+        "三体石经",
+        "三體石經"
+      ],
+      "museum": "（残石分藏多家）",
+      "integrated_no": "",
+      "images": [
+        {
+          "file": "docs/artifacts/stele/san-ti-shi-jing-1.jpg",
+          "bytes": 247588,
+          "image_kind": "rubbing",
+          "credit": "三猎",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "commons_title": "File:三体石经拓片.JPG",
+          "description_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%BD%93%E7%9F%B3%E7%BB%8F%E6%8B%93%E7%89%87.JPG",
+          "width": 3840,
+          "height": 2112
+        },
+        {
+          "file": "docs/artifacts/stele/san-ti-shi-jing-2.jpg",
+          "bytes": 323181,
+          "image_kind": "object",
+          "credit": "Siyuwj",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "commons_title": "File:Zhengshi Stone Book, Luoyang, 2015-09-23.jpg",
+          "description_url": "https://commons.wikimedia.org/wiki/File:Zhengshi_Stone_Book,_Luoyang,_2015-09-23.jpg",
+          "width": 2422,
+          "height": 3753
+        }
+      ]
+    }
+  ],
+  "not_found": [
+    {
+      "id": "ban-gui",
+      "name": "班簋",
+      "reason": "本次在 Wikimedia Commons 未检索到可确认是该实物的照片或拓片"
+    },
+    {
+      "id": "jing-you",
+      "name": "靜卣",
+      "reason": "本次在 Wikimedia Commons 未检索到可确认是该实物的照片或拓片"
+    },
+    {
+      "id": "wo-fang-ding",
+      "name": "我方鼎",
+      "reason": "本次在 Wikimedia Commons 未检索到可确认是该实物的照片或拓片"
+    },
+    {
+      "id": "shi-shou-ding",
+      "name": "史獸鼎",
+      "reason": "本次在 Wikimedia Commons 未检索到可确认是该实物的照片或拓片"
+    },
+    {
+      "id": "tong-gui-gai",
+      "name": "同簋蓋",
+      "reason": "本次在 Wikimedia Commons 未检索到可确认是该实物的照片或拓片"
+    },
+    {
+      "id": "peng-sheng-gui",
+      "name": "倗生簋",
+      "reason": "本次在 Wikimedia Commons 未检索到可确认是该实物的照片或拓片"
+    },
+    {
+      "id": "zhang-qian-bei",
+      "name": "張遷碑",
+      "reason": "本次在 Wikimedia Commons 未检索到可确认是该实物的照片或拓片"
+    },
+    {
+      "id": "heng-fang-bei",
+      "name": "衡方碑",
+      "reason": "本次在 Wikimedia Commons 未检索到可确认是该实物的照片或拓片"
+    }
+  ]
+}

@@ -38,6 +38,51 @@ const CHAR_INDEX = {};                 // char -> 已加载的单字全量对象
 const CHAR_LOOKUP = new Set();         // 索引里有数据的字（不加载分片也能判存在）
 const CHAR_PENDING = {};               // char -> Promise，避免同一字并发重复请求
 const DUP_BY_FILE = {};                // local_file -> duplicate_files 条目
+
+/* ---------------------------------------------- 实物对照（docs/data/artifacts.json）
+   只收「有图」的实物；前端按 evidence 的 citation 文本去命中 names，
+   所以不必重新生成 chain/ 下的 53 个分片。 */
+const ART = { ready:false, list:[] };
+const ART_URL = 'docs/data/artifacts.json';
+const PROV_ORDER = ['甲骨片号','青铜器名+集成号','碑名+录文','碑名','简号+篇名',
+                    '简牍篇名+简号','简帛批次','出土实物','实物出处'];
+
+/* 挑一条最能代表本期「实物」的著录：先看确证，再看是不是实物类 */
+function pickProv(evidence){
+  const list = evidence || [];
+  if (!list.length) return null;
+  const rank = e => {
+    const c = e.certainty === '确证' ? 0 : (e.certainty === '存疑' ? 1 : 2);
+    const ti = PROV_ORDER.indexOf(e.type || '');
+    return c * 100 + (ti < 0 ? 50 : ti);
+  };
+  let best = list[0], bs = rank(best);
+  for (const e of list){ const s = rank(e); if (s < bs){ best = e; bs = s; } }
+  return best;
+}
+
+/* 本期著录里提到、且我们手上真有实物图的那些实物 */
+function artifactsFor(evidence){
+  if (!ART.ready || !ART.list.length) return [];
+  const blob = (evidence || []).map(e => e.citation || '').join(' ');
+  const hit = [];
+  for (const a of ART.list){
+    if (hit.indexOf(a) >= 0) continue;
+    if ((a.names || []).some(nm => nm && blob.indexOf(nm) >= 0)) hit.push(a);
+  }
+  return hit;
+}
+
+function loadArtifacts(){
+  return fetch(ART_URL, { cache:'no-cache' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(j => {
+      if (!j || !Array.isArray(j.artifacts)) return;
+      ART.list = j.artifacts.filter(a => (a.images || []).length);
+      ART.ready = true;
+    })
+    .catch(() => { /* 没有实物图也能正常用 */ });
+}
 const state = {
   char: '人',
   visible: new Set(GROUPS.map(g => g.id)),
@@ -295,7 +340,7 @@ function renderToolbar(model){
     '</div>';
 }
 
-function cardHTML(model, group, item, provText, certLabel){
+function cardHTML(model, group, item, provText, certLabel, provType, arts){
   const isZ = item.kind === 'zdic';
   const title = model.char + ' · ' + group.name + ' · ' + stageInfo(item.stage_key).stage;
   const src = isZ ? '汉典 zdic' : (item.license || 'Public domain');
@@ -305,14 +350,44 @@ function cardHTML(model, group, item, provText, certLabel){
       'data-act="card" data-group="' + group.id + '" data-file="' + esc(item.local_file) + '" ' +
       'data-sub="' + esc(item.stage_key) + '" title="' + esc(title) + '">' +
       '<span class="cert cert-' + certLabel + '">本期' + certLabel + '</span>' +
+      (arts && arts.length ? '<span class="artbadge" title="本期有实物对照图，点开卡片可看">实物</span>' : '') +
       '<div class="thumb"><img loading="lazy" src="' + esc(item.local_file) + '" alt="' + esc(title) + '"></div>' +
       '<div class="bd">' +
         '<span class="src">' + esc(src) + (dup ? ' · 同图重复' : '') + '</span>' +
-        (isZ
-          ? (item.has_catalogue_number ? '<div class="prov"><span class="tag">带著录号</span></div>' : '')
-          : '<div class="prov"><span class="tag">本期代表著录（非此图专属）：</span>' + esc(provText) + '</div>') +
+        '<div class="prov">' +
+          '<span class="tag">' + (provType ? esc(provType) + ' · ' : '') + '本期著录·非此图专属</span>' +
+          '<span class="pvt">' + esc(provText || '本期无著录') + '</span>' +
+        '</div>' +
       '</div>' +
     '</button>';
+}
+
+/* 抽屉里的「实物对照」：文物原件照片 / 拓片。必须逐张署名，这是 CC BY-SA 的强制义务。 */
+function artBlockHTML(arts){
+  if (!arts || !arts.length) return '';
+  return '<div class="dsec"><h3>实 物 对 照（' + arts.length + '）</h3>' +
+    '<p class="tagline" style="margin-bottom:10px">下面是本期著录所指向的实物原件照片或拓片，' +
+      '用来和上面的摹写字形对照。<b>它不是这张摹写图的底本</b>——摹写依据的是《說文解字》《六書通》《金文編》等字编，' +
+      '与具体文物没有逐一对应关系；但用它可以看出这个字在这一期「长什么样」。</p>' +
+    arts.map(a => '<div class="art">' +
+      '<div class="art-h"><b>' + esc(a.names[0]) + '</b>' +
+        (a.museum ? '<span class="mu">' + esc(a.museum) + '</span>' : '') +
+        (a.integrated_no ? '<span class="in">集成 ' + esc(a.integrated_no) + '</span>' : '') +
+      '</div>' +
+      (a.images || []).map(im => '<figure class="art-f">' +
+        (im.file ? '<img loading="lazy" src="' + esc(im.file) + '" alt="' + esc(a.names[0]) + '">' : '') +
+        '<figcaption>' +
+          '<span class="ak">' + (im.image_kind === 'rubbing' ? '拓片' : '原器照片') + '</span>' +
+          '　' + esc(a.names[0]) +
+          (im.credit ? '　·　作者/摄影：' + esc(im.credit) : '') +
+          (im.license ? '　·　许可：<b>' + esc(im.license) + '</b>' : '') +
+          (im.description_url
+            ? '　·　<a href="' + esc(im.description_url) + '" target="_blank" rel="noopener">Wikimedia Commons</a>'
+            : '') +
+        '</figcaption>' +
+      '</figure>').join('') +
+    '</div>').join('') +
+  '</div>';
 }
 
 /* 主轴：把七期串成一条线。节点集合与栏位集合完全一致（都由 state.visible 决定），
@@ -351,7 +426,10 @@ function renderTimeline(model){
   host.innerHTML = visible.map(g => {
     const cert = g.certLabel;
     const pct = g.gap ? 0 : Math.round(g.imgCount / maxImg * 100);
-    const provText = g.evidence.length ? g.evidence[0].citation : '';
+    const pv = pickProv(g.evidence);
+    const provText = pv ? (pv.citation || '') : '';
+    const provType = pv ? (pv.type || '') : '';
+    const groupArts = artifactsFor(g.evidence);
     const conflicts = conflictsFor(model.char, model.variants)
       .filter(k => k.topic && (k.topic.includes(g.name) || g.keys.some(x => k.topic.includes(stageInfo(x).stage))));
 
@@ -373,7 +451,7 @@ function renderTimeline(model){
           '<div class="sh">' + esc(sub.label) + (sub.era ? ' · ' + esc(sub.era) : '') +
             '<span style="opacity:.7">' + sub.items.length + '</span></div>' +
           '<div class="cards">' +
-            list.map(it => cardHTML(model, g, it, provText, cert)).join('') +
+            list.map(it => cardHTML(model, g, it, provText, cert, provType, groupArts)).join('') +
           '</div>' +
           (more > 0 || (expanded && sub.items.length > cap)
             ? '<button class="pill" data-act="more" data-key="' + esc(key) + '">' +
@@ -457,6 +535,13 @@ function renderFooter(){
   const unv = DATA.unverified_summary_sources || {};
   const unvList = Object.keys(unv).map(k => '<li><code>' + esc(k) + '</code>：' + unv[k].length + ' 项待核实</li>').join('');
 
+  const counts = gs.counts || {};
+  const totalImgs = DATA.chars.reduce((n,c) => n + (c.total || 0), 0);
+  const ls = counts.license_summary || {};
+  const licText = Object.keys(ls).length
+    ? Object.keys(ls).map(k => esc(k) + ' ' + ls[k] + ' 条').join('、')
+    : '按原声明标注';
+
   $('#footer').innerHTML =
   '<div class="footer-card">' +
     '<div class="footer-grid">' +
@@ -497,6 +582,18 @@ function renderFooter(){
           : '') +
       '</div>' +
     '</div>' +
+    '<div class="footer-legal">' +
+      '<h4>免 责 声 明</h4>' +
+      '<ol>' +
+        '<li><b>用途</b>：本站为个人学习、教学与研究用途的非商业项目，不提供任何商业授权；站内内容不构成鉴定意见或学术定论。</li>' +
+        '<li><b>字形图的性质</b>：站内 ' + totalImgs + ' 张字形图全部是依据《說文解字》（徐鉉本）、《六書通》、《金文編》、《續甲骨文編》等字编<b>重绘的摹写</b>，不是文物照片、拓片或摹本原件，笔画细节可能与文物原貌有出入。' + esc(gs.warning || '') + '</li>' +
+        '<li><b>授权状况</b>：Wikimedia Commons 部分 ' + (counts.records || '') + ' 条 —— ' + licText + '，均按原声明标注；汉典 zdic 部分 ' + (zs.record_count || '') + ' 张<b>授权存疑</b>：该站条款页 §四自述奉行 CC0，但其字源字形图重摹自《甲骨文编》《金文编》《战国古文字典》等仍有版权的现代字编，CC0 难以覆盖该衍生图，故本站仅作学习参考，权利状态以原站为准。</li>' +
+        '<li><b>实物对照图</b>：文物原件照片与拓片均取自 Wikimedia Commons，逐张标注了作者／摄影者、许可与原始页面；著作权归原作者，本站仅作对照展示，转载或再利用请以 Commons 原始页面为准。</li>' +
+        '<li><b>准确性</b>：实物著录（甲骨片号、青铜器名及《殷周金文集成》号、简号、碑名、《说文》卷次）取自公开学术来源，可能存在转述错误或各家口径不一；一切以原始报告与底本为准，本站不对引用准确性作担保。</li>' +
+        '<li><b>侵权处理</b>：若权利人认为本站内容侵犯其合法权益，请联系站点维护者，经核实后将立即删除或替换相关内容。</li>' +
+      '</ol>' +
+      '<p class="lg-foot">数据入口：<code>' + esc(INDEX_URL) + '</code>　|　实物对照：<code>' + esc(ART_URL) + '</code>　|　数据整理：' + esc(DATA.generated_by || '') + '</p>' +
+    '</div>' +
     '<div class="footer-bottom">' +
       '<span>汉字字形演变 · 证据链时间轴　|　七期：' + GROUPS.map(g => g.name).join(' / ') + '　|　' +
         DATA.chars.length + ' 字 · 共 ' + DATA.chars.reduce((n,c) => n + (c.total || 0), 0) + ' 张字形</span>' +
@@ -525,6 +622,9 @@ function openDrawer(charName, groupId, localFile, subKey){
   const conflicts = conflictsFor(model.char, model.variants);
 
   const p = [];
+  const techRows = [];                       // 收进抽屉底部「技术核验信息」，默认不显示
+  const groupArts = artifactsFor(group.evidence);
+  let licText = '—';
   p.push('<div class="drawer-head"><div>' +
     '<h2>' + esc(model.char) + '　·　' + esc(group.name) + (item ? '　·　' + esc(stageInfo(item.stage_key).stage) : '') + '</h2>' +
     '<div class="sub">' + esc(group.era) + '　|　本期核对状态：<b>' + esc(group.certLabel) + '</b>　|　字形 ' + group.imgCount + ' 张</div>' +
@@ -532,25 +632,19 @@ function openDrawer(charName, groupId, localFile, subKey){
 
   if (item){
     p.push('<div class="dsec"><div class="dbign"><img src="' + esc(item.local_file) + '" alt="' + esc(model.char) + ' 字形"></div></div>');
-    const rows = [];
-    rows.push(['图源', kind === 'zdic' ? '汉典 zdic.net「字源字形」（授权存疑）' : 'Wikimedia Commons ACC 系列（公有领域）']);
+    licText = (item.license || '—') + (DUP_BY_FILE[item.local_file] ? '　⚠ 该文件与另一条记录实为同图，实际授权为 ' + (DUP_BY_FILE[item.local_file].effective_license || '') : '');
+    techRows.push(['声明授权', licText]);
     if (kind === 'commons'){
-      rows.push(['Commons 文件名', item.commons_title || '—']);
-      rows.push(['声明授权', (item.license || '—') + (DUP_BY_FILE[item.local_file] ? '　⚠ 该文件与另一条记录实为同图，实际授权为 ' + (DUP_BY_FILE[item.local_file].effective_license || '') : '')]);
-      if (item.direct_url) rows.push(['原图直链', item.direct_url]);
+      techRows.push(['Commons 文件名', item.commons_title || '—']);
+      if (item.direct_url) techRows.push(['原图直链', item.direct_url]);
     } else {
-      if (item.image_url) rows.push(['汉典原图', item.image_url]);
-      if (item.source_page) rows.push(['来源页面', item.source_page]);
-      rows.push(['是否带著录号', item.has_catalogue_number ? '是' : '否']);
-      rows.push(['图片分类', (item.zdic_cat || '') + (ZDIC_CAT_LABEL[item.zdic_cat] ? '（' + ZDIC_CAT_LABEL[item.zdic_cat] + '）' : '')]);
+      if (item.image_url) techRows.push(['汉典原图', item.image_url]);
+      if (item.source_page) techRows.push(['来源页面', item.source_page]);
+      techRows.push(['汉典图片分类', (item.zdic_cat || '') + (ZDIC_CAT_LABEL[item.zdic_cat] ? '（' + ZDIC_CAT_LABEL[item.zdic_cat] + '）' : '')]);
     }
-    rows.push(['是否摹写', item.is_tracing_not_artifact ? '是 —— 依字编重绘，不是文物照片或拓片' : '—']);
-    rows.push(['本地路径', item.local_file]);
-    if (item.license_note) rows.push(['授权说明', item.license_note]);
-    p.push('<div class="dsec"><h3>图 源 与 授 权</h3><div class="dkv">' +
-      rows.map(r => '<div class="row"><div class="k">' + esc(r[0]) + '</div><div class="v' +
-        (r[0] === '本地路径' ? ' mono' : '') + '">' + esc(r[1]) + '</div></div>').join('') +
-      '</div></div>');
+    techRows.push(['本地路径', item.local_file]);
+    if (item.license_note) techRows.push(['授权说明', item.license_note]);
+    techRows.push(['是否带著录号', item.has_catalogue_number ? '是' : '否']);
   }
 
   p.push('<div class="dsec"><h3>本 期 着 录（' + group.evidence.length + ' 条）</h3>');
@@ -568,6 +662,17 @@ function openDrawer(charName, groupId, localFile, subKey){
   }
   p.push('</div>');
 
+  p.push(artBlockHTML(groupArts));
+
+  if (item){
+    p.push('<div class="dsec"><h3>图 源 与 授 权</h3><div class="dkv">' +
+      [['图源', kind === 'zdic' ? '汉典 zdic.net「字源字形」（授权存疑）' : 'Wikimedia Commons ACC 系列（公有领域）'],
+       ['声明授权', licText],
+       ['是否摹写', item.is_tracing_not_artifact ? '是 —— 依字编重绘，不是文物照片或拓片' : '—']
+      ].map(r => '<div class="row"><div class="k">' + esc(r[0]) + '</div><div class="v">' + esc(r[1]) + '</div></div>').join('') +
+      '</div><p class="tagline" style="margin-top:8px">文件名、直链、图片分类、本地路径与著录来源文档，都收在下面的「技术核验信息」里。</p></div>');
+  }
+
   if (group.notes.length){
     p.push('<div class="dsec"><h3>本 期 说 明</h3>' +
       group.notes.map(n => '<div class="note" style="margin-bottom:9px">' + esc(n) + '</div>').join('') + '</div>');
@@ -582,11 +687,17 @@ function openDrawer(charName, groupId, localFile, subKey){
   }
 
   const srcs = Array.from(new Set(group.evidence.map(e => e.source).filter(Boolean)));
-  if (srcs.length){
-    p.push('<div class="dsec"><h3>原 始 文 档</h3><div class="dkv">' +
-      srcs.map(s => '<div class="row"><div class="k">来源</div><div class="v">' + esc(s) + '</div></div>').join('') +
-      '</div><p class="tagline" style="margin-top:8px">完整文档：<code>' +
-      (DATA.generated_from || []).map(esc).join('</code>、<code>') + '</code></p></div>');
+  srcs.forEach(s => techRows.push(['著录来源文档', s]));
+  if (techRows.length){
+    p.push('<details class="dsec tech"><summary>技 术 核 验 信 息</summary><div class="dkv">' +
+      techRows.map(r => '<div class="row"><div class="k">' + esc(r[0]) + '</div><div class="v' +
+        (r[0] === '本地路径' ? ' mono' : '') + '">' + esc(r[1]) + '</div></div>').join('') +
+      '</div>' +
+      ((DATA.generated_from || []).length
+        ? '<p class="tagline" style="margin-top:8px">数据由以下文档汇总：<code>' +
+          (DATA.generated_from || []).map(esc).join('</code>、<code>') + '</code></p>'
+        : '') +
+      '</details>');
   }
 
   p.push('<div class="dsec btn-row">' +
@@ -874,6 +985,8 @@ function wire(){
   (DATA.duplicate_files || []).forEach(d => { DUP_BY_FILE[d.local_file] = d; });
   if (DATA.glyph_source && DATA.glyph_source.zdic_cat_labels)
     Object.assign(ZDIC_CAT_LABEL, DATA.glyph_source.zdic_cat_labels);
+
+  await loadArtifacts();
 
   const fromHash = hashChar();
   if (fromHash && CHAR_LOOKUP.has(fromHash)) state.char = fromHash;
