@@ -23,6 +23,7 @@
 *.py   text eol=lf
 *.md   text eol=lf
 *.bat  text eol=crlf
+*.ps1  text eol=crlf
 
 # 语言统计：文档与数据不被当作「网站代码」
 docs/** linguist-documentation
