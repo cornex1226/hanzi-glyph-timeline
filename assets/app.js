@@ -29,6 +29,39 @@ const ALIASES = {
   '學':'学','斅':'学','從':'从','𨑢':'从','華':'花','雲':'云','艸':'草','靁':'雷','𦷣':'草'
 };
 
+/* ---- 拼音 → 同音字（只收本站已收录的字；表由 scripts/build_pinyin.py 从 Unihan 生成） ---- */
+const PY_URL = 'docs/data/pinyin.json';
+const PY = { ready:false, pending:null, syl:{} };
+const SUG = { items:[], active:-1 };
+
+/* ---- 内部文件 → 出处网站名。页面上只显示站名；原始文件名收进折叠的「技术核验信息」。 ---- */
+const SOURCE_SITES = [
+  [/01-甲骨文\.md|02-金文\.md|03-战国文字与小篆\.md/i, ['漢語多功能字庫（香港中文大學）']],
+  [/04-隶书与楷书\.md/i, ['漢語多功能字庫（香港中文大學）', '汉语国学', '维基文库']],
+  [/附录-汉语国学字源载体清单\.md/i, ['汉语国学']],
+  [/附录-唐代碑刻逐字核实\.md/i, ['维基文库']],
+  [/05-图片资源与授权调研\.md/i, ['Wikimedia Commons']],
+  [/commons_glyphs\.json|commons_inventory\.json|commons_files_raw\.json|acc_enumeration\.json/i, ['Wikimedia Commons']],
+  [/zdic_glyphs\.json|glyphs_zdic/i, ['漢典 zdic.net']],
+  [/chain_new40_part\d*\.json/i, ['漢語多功能字庫（香港中文大學）', '汉语国学']]
+];
+/* 把 "03-战国文字与小篆.md；04-隶书与楷书.md" 这类内部值翻成 "漢語多功能字庫 · 汉语国学 · 维基文库" */
+function siteNames(raw){
+  const parts = String(raw || '').split(/[;；、]/).map(s => s.trim()).filter(Boolean);
+  const out = [];
+  const push = s => { if (s && out.indexOf(s) < 0) out.push(s); };
+  parts.forEach(p => {
+    let mapped = null;
+    for (let i = 0; i < SOURCE_SITES.length; i++){
+      if (SOURCE_SITES[i][0].test(p)){ mapped = SOURCE_SITES[i][1]; break; }
+    }
+    if (mapped){ mapped.forEach(push); return; }
+    if (/[\/\\]|\.(json|md|py|txt|xml)$/i.test(p)){ push('本站整理'); return; }
+    push(p.replace(/（[^）]*）/g, '').trim() || '本站整理');
+  });
+  return out.length ? out.join(' · ') : '—';
+}
+
 const CERT_RANK = { '确证':3, '存疑':2, '空白':1 };
 const ZDIC_CAT_LABEL = {};
 
@@ -113,6 +146,101 @@ function normChar(raw){
   return ALIASES[c] || c;
 }
 function charObj(c){ return CHAR_INDEX[c] || null; }
+
+/* ============================ 搜索框：拼音提示 / 未收录内联提示 ============================ */
+function pyNorm(raw){
+  return String(raw || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/ü/g, 'v').replace(/[^a-z]/g, '');
+}
+function loadPinyin(){
+  if (PY.ready) return Promise.resolve(PY);
+  if (PY.pending) return PY.pending;
+  PY.pending = fetch(PY_URL, { cache:'no-cache' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { PY.syl = j.syl || {}; PY.ready = true; return PY; })
+    .catch(err => { PY.pending = null; console.warn('[拼音表读取失败]', err); return PY; });
+  return PY.pending;
+}
+function hideSug(){
+  const b = $('#sug');
+  if (b){ b.hidden = true; b.innerHTML = ''; }
+  SUG.items = []; SUG.active = -1;
+}
+function hideHint(){
+  const h = $('#searchHint');
+  if (h){ h.hidden = true; h.innerHTML = ''; }
+}
+function showHint(html){
+  const h = $('#searchHint');
+  hideSug();
+  if (!h) return;
+  h.innerHTML = html;
+  h.hidden = false;
+}
+function allChipsHTML(){
+  return '<div class="hi-chips">' + DATA.chars.map(c =>
+    '<button type="button" data-jump="' + esc(c.char) + '">' + esc(c.char) + '</button>').join('') + '</div>';
+}
+function renderSug(key, list){
+  const b = $('#sug');
+  if (!b) return;
+  const nBase = list.filter(e => e[3]).length;
+  const head = list.length > 1 && nBase !== list.length
+    ? '含 ' + (list.length - nBase) + ' 个异体／繁体字头'
+    : '按 Enter 进入';
+  b.innerHTML =
+    '<div class="sh"><span>拼音 <b>' + esc(list[0][1]) + '</b>' +
+      (pyNorm(list[0][1]) !== key ? '（' + esc(key) + '）' : '') +
+      ' → ' + list.length + ' 个已收录字</span><span>↑↓ 选择 · ' + head + ' · Esc 关闭</span></div>' +
+    '<div class="grid">' + list.map(e =>
+      '<button type="button" class="sug-i" role="option" data-py="' + esc(e[0]) + '" data-mv="' + esc(e[2]) + '">' +
+        '<b>' + esc(e[0]) + '</b><i>' + esc(e[1]) + '</i></button>').join('') + '</div>';
+  b.hidden = false;
+  SUG.items = list; SUG.active = -1;
+}
+function updateSearchUI(){
+  const inp = $('#searchInput');
+  if (!inp) return;
+  const t = String(inp.value || '').trim();
+  if (!t){ hideSug(); hideHint(); return; }
+
+  /* 拉丁字母（可带声调符号）→ 当拼音处理 */
+  if (/^[a-z\u00c0-\u024f\u0300-\u036f' ]+$/i.test(t)){
+    const key = pyNorm(t);
+    if (!key){ hideSug(); hideHint(); return; }
+    if (!PY.ready){
+      loadPinyin().then(() => { if (String(inp.value || '').trim() === t) updateSearchUI(); });
+      return;
+    }
+    const list = PY.syl[key] || [];
+    if (list.length){ renderSug(key, list); hideHint(); }
+    else {
+      showHint('没有找到拼音 <b>' + esc(t) + '</b> 对应的已收录字。<br>本站只收 ' + DATA.chars.length +
+        ' 个字，可以试试：<b>jin</b> · <b>mu</b> · <b>shui</b> · <b>ren</b> · <b>xue</b>');
+    }
+    return;
+  }
+
+  /* 汉字 → 判断是否已收录 */
+  const nc = normChar(t);
+  if (CHAR_LOOKUP.has(nc)){
+    showHint('<span class="ok">「' + esc(Array.from(t)[0]) + '」' + (nc !== Array.from(t)[0] ? '（' + esc(nc) + '）' : '') +
+      '已收录</span>　按 Enter 查看');
+  } else {
+    showHint('「<b>' + esc(Array.from(t)[0]) + '</b>」尚未收录。<br>本站现收录 <b>' + DATA.chars.length +
+      '</b> 个字，点选即可查看：' + allChipsHTML());
+  }
+}
+function pickChar(ch){
+  const nc = normChar(ch);
+  const inp = $('#searchInput');
+  if (inp) inp.value = '';
+  hideSug(); hideHint();
+  if (!CHAR_LOOKUP.has(nc)){ showHint('「' + esc(nc) + '」尚未收录。'); return; }
+  if (inp) inp.blur();
+  switchChar(nc);
+}
 
 /* 按需加载单字分片。同一个字的并发请求只发一次；失败不缓存失败态。 */
 function ensureChar(c){
@@ -368,7 +496,9 @@ function artBlockHTML(arts){
   return '<div class="dsec"><h3>实 物 对 照（' + arts.length + '）</h3>' +
     '<p class="tagline" style="margin-bottom:10px">下面是本期著录所指向的实物原件照片或拓片，' +
       '用来和上面的摹写字形对照。<b>它不是这张摹写图的底本</b>——摹写依据的是《說文解字》《六書通》《金文編》等字编，' +
-      '与具体文物没有逐一对应关系；但用它可以看出这个字在这一期「长什么样」。</p>' +
+      '与具体文物没有逐一对应关系；但用它可以看出这个字在这一期「长什么样」。' +
+      '<br><b>注意</b>：这里是整器／整碑的照片或拓片，<b>并非该字在这件器物上的局部</b>；' +
+      '要在铭文里找到这个字，需要另按著录号查原拓或原器。</p>' +
     arts.map(a => '<div class="art">' +
       '<div class="art-h"><b>' + esc(a.names[0]) + '</b>' +
         (a.museum ? '<span class="mu">' + esc(a.museum) + '</span>' : '') +
@@ -466,7 +596,7 @@ function renderTimeline(model){
           '<div class="eh"><span>本期著录 ' + g.evidence.length + ' 条</span><span>状态：' + cert + '</span></div>' +
           g.evidence.map(e =>
             '<div class="ei"><b>［' + esc(e.type || '著录') + '·' + esc(e.certainty || '') + '］</b> ' + esc(e.citation || '') +
-            '<div class="ee">来源：' + esc(e.source || '—') + '</div></div>').join('') +
+            '<div class="ee">来源：' + esc(siteNames(e.source)) + '</div></div>').join('') +
         '</div>'
       : '';
 
@@ -531,9 +661,20 @@ async function renderCompare(){
 function renderFooter(){
   const gs = DATA.glyph_source || {}, zs = DATA.zdic_source || {}, cl = DATA.certainty_levels || {};
   const files = (DATA.generated_from || []).map(f => '<li><code>' + esc(f) + '</code></li>').join('');
+  /* 原始文件名与路径统一收进折叠区：正文只出现「出处网站名」 */
+  const techBlock =
+    '<details class="ftech"><summary>技 术 核 验 信 息</summary>' +
+      '<p>下列是本站内部的文件名与路径，仅供复核与二次分发时定位，日常浏览无需理会。</p>' +
+      '<ul>' + files + '</ul>' +
+      '<p>配套全文核对表：<code>' + esc(DATA.companion_markdown || '') + '</code></p>' +
+      '<p>数据入口：字表 <code>' + esc(INDEX_URL) + '</code> ＋ 单字分片 <code>docs/data/chain/&lt;字&gt;.json</code>' +
+        '（首屏只读字表，选中某字时才读该字分片；本站不复制、不修改这些文件）。</p>' +
+      '<p>图源清单：<code>' + esc(gs.manifest || '') + '</code>　实物清单：<code>' + esc(ART_URL) + '</code>' +
+        '　补充图源清单：<code>' + esc(zs.manifest || '') + '</code>（本地目录 <code>' + esc(zs.local_dir || '') + '</code>）</p>' +
+    '</details>';
   const certRows = Object.keys(cl).map(k => '<li><b>' + esc(k) + '</b>：' + esc(cl[k]) + '</li>').join('');
   const unv = DATA.unverified_summary_sources || {};
-  const unvList = Object.keys(unv).map(k => '<li><code>' + esc(k) + '</code>：' + unv[k].length + ' 项待核实</li>').join('');
+  const unvList = Object.keys(unv).map(k => '<li>' + esc(siteNames(k)) + '：' + unv[k].length + ' 项待核实</li>').join('');
 
   const counts = gs.counts || {};
   const totalImgs = DATA.chars.reduce((n,c) => n + (c.total || 0), 0);
@@ -547,21 +688,27 @@ function renderFooter(){
     '<div class="footer-grid">' +
       '<div>' +
         '<h4>数 据 来 源</h4>' +
-        '<p>本站的数据入口是字表 <code>' + esc(INDEX_URL) + '</code> ＋ 单字分片 <code>docs/data/chain/&lt;字&gt;.json</code>（首屏只读字表，选中某字时才读该字分片）。它们由下列文档汇总而成；本站不复制、不修改这些文件。</p>' +
-        '<ul>' + files + '</ul>' +
-        '<p style="margin-top:9px">配套全文核对表：<code>' + esc(DATA.companion_markdown || '') + '</code></p>' +
+        '<p>本站不生产著录，只把下列公开来源整理成「字 × 期」的证据链；每条著录都可回溯到原站。</p>' +
+        '<ul class="srclist">' +
+          '<li><b>漢語多功能字庫</b>（香港中文大學 · <a href="https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/" target="_blank" rel="noopener">humanum.arts.cuhk.edu.hk</a>）——甲骨片号、金文器名与《殷周金文集成》号、简牍篇名＋简号、《说文》卷次与构形理据</li>' +
+          '<li><b>汉语国学</b>（<a href="https://www.hanyuguoxue.com/zidian/" target="_blank" rel="noopener">hanyuguoxue.com</a>）——甲骨组类、金文时代、简帛／石经／传抄古文的载体清单</li>' +
+          '<li><b>维基文库</b>（<a href="https://zh.wikisource.org/" target="_blank" rel="noopener">zh.wikisource.org</a>）——汉碑与唐碑录文，用于逐字核实</li>' +
+          '<li><b>Wikimedia Commons</b>（<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">commons.wikimedia.org</a>）——字形摹写图（ACC 系列）与实物照片／拓片</li>' +
+          '<li><b>漢典 zdic.net</b>（<a href="https://zdic.net/" target="_blank" rel="noopener">zdic.net</a>）——补充字形图（授权存疑，单独标注）</li>' +
+        '</ul>' +
+        techBlock +
       '</div>' +
       '<div>' +
         '<h4>图 源 一 · 公 有 领 域</h4>' +
-        '<p><b>' + esc(gs.name || '') + '</b>（清单 <code>' + esc(gs.manifest || '') + '</code>）</p>' +
+        '<p><b>' + esc(gs.name || '') + '</b></p>' +
         '<p>授权：<code>Public domain</code>，<code>AttributionRequired = false</code>。</p>' +
         '<p class="danger">' + esc(gs.warning || '') + '</p>' +
         '<p>底层字编：' + esc(gs.trace_source || '') + '</p>' +
       '</div>' +
       '<div>' +
         '<h4>图 源 二 · 授 权 存 疑</h4>' +
-        '<p><b>' + esc(zs.name || '') + '</b>（清单 <code>' + esc(zs.manifest || '') + '</code>）</p>' +
-        '<p>授权状态：<code>' + esc(zs.license_status || '') + '</code>；本地目录 <code>' + esc(zs.local_dir || '') + '</code>。</p>' +
+        '<p><b>' + esc(zs.name || '') + '</b></p>' +
+        '<p>授权状态：<code>' + esc(zs.license_status || '') + '</code>。</p>' +
         '<p class="danger">' + esc(zs.license_note || '') + '</p>' +
       '</div>' +
       '<div>' +
@@ -573,12 +720,11 @@ function renderFooter(){
         '<h4>未 能 核 实 清 单</h4>' +
         '<ul>' + (unvList || '<li>无</li>') + '</ul>' +
         (DATA.legacy_svg_files && DATA.legacy_svg_files.length
-          ? '<p style="margin-top:9px">另有 ' + DATA.legacy_svg_files.length + ' 个遗留矢量原件未纳入清单：' +
-            DATA.legacy_svg_files.map(f => '<code>' + esc(f) + '</code>').join('、') + '</p>'
+          ? '<p style="margin-top:9px">另有 ' + DATA.legacy_svg_files.length + ' 个遗留矢量原件未纳入主清单，仅在「技术核验信息」里列出。</p>'
           : '') +
         ((DATA.duplicate_files || []).length
-          ? '<p style="margin-top:9px">同图重复：' + DATA.duplicate_files.map(d =>
-              '<code>' + esc(d.local_file) + '</code>（实际授权 <b>' + esc(d.effective_license || '') + '</b>）').join('；') + '</p>'
+          ? '<p style="margin-top:9px">另有 ' + DATA.duplicate_files.length + ' 组简繁字头共用同一张图，实际授权为 <b>' +
+            esc((DATA.duplicate_files[0] || {}).effective_license || '') + '</b>。</p>'
           : '') +
       '</div>' +
     '</div>' +
@@ -592,7 +738,7 @@ function renderFooter(){
         '<li><b>准确性</b>：实物著录（甲骨片号、青铜器名及《殷周金文集成》号、简号、碑名、《说文》卷次）取自公开学术来源，可能存在转述错误或各家口径不一；一切以原始报告与底本为准，本站不对引用准确性作担保。</li>' +
         '<li><b>侵权处理</b>：若权利人认为本站内容侵犯其合法权益，请联系站点维护者，经核实后将立即删除或替换相关内容。</li>' +
       '</ol>' +
-      '<p class="lg-foot">数据入口：<code>' + esc(INDEX_URL) + '</code>　|　实物对照：<code>' + esc(ART_URL) + '</code>　|　数据整理：' + esc(DATA.generated_by || '') + '</p>' +
+      '<p class="lg-foot">数据整理：' + esc(DATA.generated_by || '') + '　|　字形图与实物图均标注到原站　|　技术文件路径见上方「技术核验信息」</p>' +
     '</div>' +
     '<div class="footer-bottom">' +
       '<span>汉字字形演变 · 证据链时间轴　|　七期：' + GROUPS.map(g => g.name).join(' / ') + '　|　' +
@@ -655,7 +801,7 @@ function openDrawer(charName, groupId, localFile, subKey){
         '<span class="ty" style="background:#fff;border-color:#dfd9d1;color:var(--muted)">' + esc(e.certainty || '') + '</span>' +
         '<span class="tagline">' + (e.specific_to_glyph ? '此图专属' : '本期代表著录 · 非此图专属') + '</span>' +
         '</div><div class="cite">' + esc(e.citation || '') + '</div>' +
-        '<div class="sr">来源：' + esc(e.source || '—') + '</div></div>');
+        '<div class="sr">来源：' + esc(siteNames(e.source)) + '</div></div>');
     });
   } else {
     p.push('<div class="note">该期没有任何著录条目。</div>');
@@ -682,7 +828,7 @@ function openDrawer(charName, groupId, localFile, subKey){
     p.push('<div class="dsec"><h3>口 径 矛 盾</h3>' +
       conflicts.map(k => '<div class="conf"><div class="ct">' + esc(k.topic) + '</div>' +
         '<div class="cd">' + esc(k.detail || '') + '</div>' +
-        (k.sources ? '<div class="cs">来源：' + k.sources.map(esc).join('、') + '</div>' : '<div class="cs">来源：汉典 zdic 补充图源核对</div>') +
+        (k.sources ? '<div class="cs">来源：' + k.sources.map(s => esc(siteNames(s))).join('、') + '</div>' : '<div class="cs">来源：汉典 zdic 补充图源核对</div>') +
         '</div>').join('') + '</div>');
   }
 
@@ -880,13 +1026,55 @@ function wire(){
     state.chipsExpanded = !state.chipsExpanded;
     renderChips();
   });
+  const sInput = $('#searchInput');
+  if (sInput){
+    sInput.addEventListener('input', () => {
+      clearTimeout(sInput._t);
+      sInput._t = setTimeout(updateSearchUI, 110);
+    });
+    sInput.addEventListener('focus', () => {
+      loadPinyin();
+      if (String(sInput.value || '').trim()) updateSearchUI();
+      else showHint('可直接输入汉字；也可以输入拼音（如 <b>mu</b>、<b>xue</b>），再从弹出的同音字里选。');
+    });
+    sInput.addEventListener('keydown', e => {
+      const box = $('#sug');
+      const open = box && !box.hidden;
+      if (e.key === 'Escape'){ hideSug(); hideHint(); return; }
+      if (!open) return;
+      const items = Array.from(box.querySelectorAll('.sug-i'));
+      if (!items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+        e.preventDefault();
+        SUG.active = (SUG.active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle('on', i === SUG.active));
+        if (items[SUG.active]) items[SUG.active].scrollIntoView({ block:'nearest' });
+      } else if (e.key === 'Enter' && SUG.active >= 0){
+        e.preventDefault();
+        pickChar(items[SUG.active].dataset.mv || items[SUG.active].dataset.py);
+      }
+    });
+  }
   $('#searchForm').addEventListener('submit', e => {
     e.preventDefault();
-    const v = $('#searchInput').value;
-    if (!v.trim()) return;
-    const nc = normChar(v);
+    const raw = $('#searchInput').value;
+    if (!raw.trim()) return;
+    /* 拼音提交：直接进第一个同音字 */
+    if (/^[a-z\u00c0-\u024f\u0300-\u036f' ]+$/i.test(raw.trim())){
+      const key = pyNorm(raw);
+      loadPinyin().then(() => {
+        const list = PY.syl[key] || [];
+        if (!list.length){
+          showHint('没有找到拼音 <b>' + esc(raw.trim()) + '</b> 对应的已收录字。');
+          return;
+        }
+        pickChar(list[0][2]);
+      });
+      return;
+    }
+    const nc = normChar(raw);
     if (!CHAR_LOOKUP.has(nc)){
-      toast('「' + nc + '」暂无数据。可查：' + DATA.chars.map(c => c.char).join(' '));
+      updateSearchUI();                 /* 直接给「未收录」内联提示，不再弹黑框 */
       return;
     }
     $('#searchInput').value = '';
@@ -894,6 +1082,12 @@ function wire(){
   });
 
   document.addEventListener('click', e => {
+    const sugHit = e.target.closest('[data-py]');
+    if (sugHit){ pickChar(sugHit.dataset.mv || sugHit.dataset.py); return; }
+    const jumpHit = e.target.closest('[data-jump]');
+    if (jumpHit){ pickChar(jumpHit.dataset.jump); return; }
+    if (!e.target.closest('#searchWrap')){ hideSug(); hideHint(); }
+
     const more = e.target.closest('[data-act="more"]');
     if (more){
       const k = more.dataset.key;

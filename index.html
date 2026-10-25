@@ -20,12 +20,17 @@
       </span>
     </a>
 
-    <form class="search" id="searchForm" autocomplete="off" role="search">
-      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
-      <input id="searchInput" type="text" maxlength="4" spellcheck="false"
-             placeholder="输入一个字">
-      <button type="submit">查 字</button>
-    </form>
+    <div class="search-wrap" id="searchWrap">
+      <form class="search" id="searchForm" autocomplete="off" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+        <input id="searchInput" type="text" maxlength="12" spellcheck="false"
+               placeholder="输入一个字" aria-autocomplete="list" aria-controls="sug"
+               aria-describedby="searchHint" title="可直接输入汉字；也可输入拼音，再从同音字里选">
+        <button type="submit">查 字</button>
+      </form>
+      <div class="sug" id="sug" hidden role="listbox" aria-label="拼音同音字"></div>
+      <div class="sug-hint" id="searchHint" hidden role="status" aria-live="polite"></div>
+    </div>
 
     <div class="topbar-actions">
       <button class="ghost-btn" id="btnCompare" type="button">
