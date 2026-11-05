@@ -109,6 +109,15 @@ const METRICS = `(() => {
   r.techHasCat = tech ? tech.innerHTML.indexOf('图片分类') >= 0 : null;
   r.techHasRawDoc = tech ? tech.innerHTML.indexOf('原始文档') >= 0 : null;
   r.evBoxCount = document.querySelectorAll('.evbox').length;
+  // 逐字字形图（CUHK）——替换整器照后新增的验收点
+  r.cgBlocks = document.querySelectorAll('#drawer .cg-grid').length;
+  r.cgItems = document.querySelectorAll('#drawer .cg-grid .cg').length;
+  r.cgImgs = document.querySelectorAll('#drawer .cg-grid .cg img').length;
+  r.cgImgsOk = Array.from(document.querySelectorAll('#drawer .cg-grid .cg img'))
+      .filter(i => i.complete && i.naturalWidth > 0).length;
+  r.cgCaptions = Array.from(document.querySelectorAll('#drawer .cg-grid .cg figcaption'))
+      .slice(0, 4).map(e => e.textContent.trim().replace(/\s+/g, ' '));
+  r.artBlocksGone = document.querySelectorAll('#drawer .art').length;
   return JSON.stringify(r);
 })()`;
 

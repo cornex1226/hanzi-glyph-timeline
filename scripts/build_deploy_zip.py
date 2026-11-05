@@ -54,21 +54,20 @@ files += sorted(refs)
 LEGACY = ["docs/glyphs/oracle/云-oracle.svg", "docs/glyphs/seal/云-seal.svg"]
 files += LEGACY
 
-# 实物对照：抽屉里的「实物对照」用 artifacts.json 的 names 去命中著录 citation，
-# 所以清单与图片都是运行期依赖，必须一起打包（没有该文件时静默跳过）。
-ART_JSON = "docs/data/artifacts.json"
-ART_REFS = []
-if os.path.exists(os.path.join(ROOT, ART_JSON)):
-    files.append(ART_JSON)
-    _art = json.load(open(os.path.join(ROOT, ART_JSON), encoding="utf-8"))
-    for _a in _art.get("artifacts", []):
-        for _im in _a.get("images", []):
-            if _im.get("file"):
-                ART_REFS.append(_im["file"])
-    files += ART_REFS
-    print("实物对照: %d 个实物 / %d 张图" % (len(_art.get("artifacts", [])), len(ART_REFS)))
+# 逐字字形图：抽屉里的「逐字字形」按字读 cuhk_glyphs.json，图在 docs/cuhk_glyphs/**，
+# 都是运行期依赖，必须一起打包（没有该文件时静默跳过）。
+CG_JSON = "docs/data/cuhk_glyphs.json"
+CG_REFS = []
+if os.path.exists(os.path.join(ROOT, CG_JSON)):
+    files.append(CG_JSON)
+    _cg = json.load(open(os.path.join(ROOT, CG_JSON), encoding="utf-8"))
+    for _r in _cg.get("records", []):
+        if _r.get("local_file"):
+            CG_REFS.append(_r["local_file"])
+    files += CG_REFS
+    print("逐字字形图: %d 张" % len(CG_REFS))
 else:
-    print("实物对照: 未找到 %s（跳过）" % ART_JSON)
+    print("逐字字形图: 未找到 %s（跳过）" % CG_JSON)
 
 files = sorted(set(files))
 print("引用条数: Commons %d + 汉典 %d = %d" % (n_commons, n_zdic, n_commons + n_zdic))

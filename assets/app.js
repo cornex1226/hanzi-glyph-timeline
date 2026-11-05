@@ -72,11 +72,24 @@ const CHAR_LOOKUP = new Set();         // 索引里有数据的字（不加载�
 const CHAR_PENDING = {};               // char -> Promise，避免同一字并发重复请求
 const DUP_BY_FILE = {};                // local_file -> duplicate_files 条目
 
-/* ---------------------------------------------- 实物对照（docs/data/artifacts.json）
-   只收「有图」的实物；前端按 evidence 的 citation 文本去命中 names，
-   所以不必重新生成 chain/ 下的 53 个分片。 */
-const ART = { ready:false, list:[] };
-const ART_URL = 'docs/data/artifacts.json';
+/* ---------------------------------------------- 逐字字形图（docs/data/cuhk_glyphs.json）
+   每个字、每件实物一张 75×75 的图，图里只有这一个字，出处写在图下。
+   与整器照的区别：整器照上有成百上千字，读者找不到目标字，所以不做整器照。 */
+const CG = { ready:false, byChar:{} };      /* base 字 → { groupId: [逐字图, …] } */
+const CG_URL = 'docs/data/cuhk_glyphs.json';
+/* 素/漢簡、漢帛书归隶书期；其余简帛（上博/郭店/清华/包山…）归战国期 */
+const CG_QINHAN = /睡虎地|馬王堆|马王堆|張家山|张家山|銀雀山|银雀山|居延|武威|臨沂|临沂|龍崗|龙岗|嶽麓|岳麓|關沮|关沮|里耶|放馬灘|放马滩|周家臺|周家台/;
+
+/* CUHK 的阶段键 → 本站 7 主期之一 */
+function cgGroup(rec){
+  const st = rec.stage;
+  if (st === 'oracle') return 'oracle';
+  if (st === 'bronze') return 'bronze';
+  if (st === 'seal')   return 'xiaozhuan';
+  if (st === 'slip')   return CG_QINHAN.test(rec.caption || '') ? 'lishu' : 'zhanguo';
+  if (st === 'other')  return 'zhanguo';    /* 古陶文、古玺：多为战国 */
+  return null;
+}
 const PROV_ORDER = ['甲骨片号','青铜器名+集成号','碑名+录文','碑名','简号+篇名',
                     '简牍篇名+简号','简帛批次','出土实物','实物出处'];
 
@@ -94,27 +107,34 @@ function pickProv(evidence){
   return best;
 }
 
-/* 本期著录里提到、且我们手上真有实物图的那些实物 */
-function artifactsFor(evidence){
-  if (!ART.ready || !ART.list.length) return [];
-  const blob = (evidence || []).map(e => e.citation || '').join(' ');
-  const hit = [];
-  for (const a of ART.list){
-    if (hit.indexOf(a) >= 0) continue;
-    if ((a.names || []).some(nm => nm && blob.indexOf(nm) >= 0)) hit.push(a);
-  }
-  return hit;
+/* 本字在某一期、从实物上逐字切下来的字形图（不是整器照） */
+function glyphsFor(groupId, ch){
+  if (!CG.ready) return [];
+  const recs = CG.byChar[ch] || [];
+  return recs[groupId] || [];
 }
 
-function loadArtifacts(){
-  return fetch(ART_URL, { cache:'no-cache' })
+function loadCuhk(){
+  return fetch(CG_URL, { cache:'no-cache' })
     .then(r => (r.ok ? r.json() : null))
     .then(j => {
-      if (!j || !Array.isArray(j.artifacts)) return;
-      ART.list = j.artifacts.filter(a => (a.images || []).length);
-      ART.ready = true;
+      if (!j || !Array.isArray(j.records)) return;
+      const map = {};
+      for (const r of j.records){
+        const g = cgGroup(r);
+        if (!g) continue;
+        const base = r.base || r.char;
+        if (!map[base]) map[base] = {};
+        if (!map[base][g]) map[base][g] = [];
+        map[base][g].push(Object.assign({ g: g }, r));
+      }
+      /* 同期内排序：拓片/简帛实拍在前，玺印次之，摹本最后 */
+      const rank = r => (r.stage === 'bronze' || r.stage === 'slip') ? 0 : (r.stage === 'other' ? 1 : 2);
+      for (const c in map) for (const g in map[c]) map[c][g].sort((a, b) => rank(a) - rank(b));
+      CG.byChar = map;
+      CG.ready = true;
     })
-    .catch(() => { /* 没有实物图也能正常用 */ });
+    .catch(() => { /* 没有逐字图也能正常用 */ });
 }
 const state = {
   char: '人',
@@ -468,7 +488,7 @@ function renderToolbar(model){
     '</div>';
 }
 
-function cardHTML(model, group, item, provText, certLabel, provType, arts){
+function cardHTML(model, group, item, provText, certLabel, provType){
   const isZ = item.kind === 'zdic';
   const title = model.char + ' · ' + group.name + ' · ' + stageInfo(item.stage_key).stage;
   const src = isZ ? '汉典 zdic' : (item.license || 'Public domain');
@@ -478,7 +498,6 @@ function cardHTML(model, group, item, provText, certLabel, provType, arts){
       'data-act="card" data-group="' + group.id + '" data-file="' + esc(item.local_file) + '" ' +
       'data-sub="' + esc(item.stage_key) + '" title="' + esc(title) + '">' +
       '<span class="cert cert-' + certLabel + '">本期' + certLabel + '</span>' +
-      (arts && arts.length ? '<span class="artbadge" title="本期有实物对照图，点开卡片可看">实物</span>' : '') +
       '<div class="thumb"><img loading="lazy" src="' + esc(item.local_file) + '" alt="' + esc(title) + '"></div>' +
       '<div class="bd">' +
         '<span class="src">' + esc(src) + (dup ? ' · 同图重复' : '') + '</span>' +
@@ -490,40 +509,30 @@ function cardHTML(model, group, item, provText, certLabel, provType, arts){
     '</button>';
 }
 
-/* 抽屉里的「实物对照」：只放「图上能看见文字」的铭文拓片 / 碑面刻字。逐张署名是 CC BY-SA 的强制义务。 */
-function artBlockHTML(arts){
-  if (!arts || !arts.length) return '';
-  return '<div class="dsec"><h3>实 物 对 照（' + arts.length + '）</h3>' +
-    '<p class="tagline" style="margin-bottom:10px">下面是本期著录所指向的实物上的<b>铭文</b>——整幅拓片或碑面刻字，' +
-      '用来和上面的摹写字形对照。<b>它不是这张摹写图的底本</b>——摹写依据的是《說文解字》《六書通》《金文編》等字编，' +
-      '与具体文物没有逐一对应关系。' +
-      '<br><b>注意</b>：本站只收<b>图面上能看见文字</b>的图；本字确实见于这篇铭文，但<b>图上没有标出它的具体位置</b>，' +
-      '要确认得另按著录号查原拓或原器。器物全景照、展厅照因为看不到任何字形，一律不展示。</p>' +
-    arts.map(a => '<div class="art">' +
-      '<div class="art-h"><b>' + esc(a.names[0]) + '</b>' +
-        (a.museum ? '<span class="mu">' + esc(a.museum) + '</span>' : '') +
-        (a.integrated_no ? '<span class="in">集成 ' + esc(a.integrated_no) + '</span>' : '') +
-      '</div>' +
-      (a.images || []).map(function(im){
-        const kind = im.image_kind === 'rubbing' ? '铭文拓片'
-                   : im.image_kind === 'stele' ? '碑面刻字'
-                   : im.image_kind === 'inscribed_object' ? '器上铭文'
-                   : '铭文';
-        return '<figure class="art-f">' +
-        (im.file ? '<img loading="lazy" src="' + esc(im.file) + '" alt="' + esc(a.names[0]) + '">' : '') +
-        '<figcaption>' +
-          '<span class="ak">' + kind + '</span>' +
-          '　' + esc(a.names[0]) +
-          (im.credit ? '　·　作者/摄影：' + esc(im.credit) : '') +
-          (im.license ? '　·　许可：<b>' + esc(im.license) + '</b>' : '') +
-          (im.description_url
-            ? '　·　<a href="' + esc(im.description_url) + '" target="_blank" rel="noopener">Wikimedia Commons</a>'
-            : '') +
-        '</figcaption>' +
-      '</figure>';
-      }).join('') +
-    '</div>').join('') +
-  '</div>';
+/* 抽屉里的「逐字字形」：每张图就是这一个字，从那件实物上切下来的。
+   图源 CUHK《漢語多功能字庫》（© 版權所有，仅作学习引用）。 */
+function glyphBlockHTML(recs, ch){
+  if (!recs || !recs.length) return '';
+  const card = r => {
+    const ref = (r.stage === 'bronze' && r.ref) ? '集成 ' + r.ref
+              : (r.ref ? 'CHANT ' + r.ref : '');
+    return '<figure class="cg">' +
+      '<img loading="lazy" src="' + esc(r.local_file) + '" alt="' + esc(ch) + ' · ' + esc(r.artifact || '') + '">' +
+      '<figcaption>' +
+        '<b>' + esc(r.artifact || r.stage_cn) + '</b>' +
+        (r.era ? '［' + esc(r.era) + '］' : '') +
+        (ref ? '<br>' + esc(ref) : '') +
+      '</figcaption>' +
+    '</figure>';
+  };
+  return '<div class="dsec"><h3>逐 字 字 形（' + recs.length + '）</h3>' +
+    '<p class="tagline" style="margin-bottom:10px">下面每一张图都<b>只有「' + esc(ch) + '」这一个字</b>，' +
+      '是从那件青铜器的拓片、那支简牍的实拍照、那方古玺的印面上切下来的；图下就是它的出处' +
+      '（器名＋时代＋《殷周金文集成》号／简牍篇名＋简号／陶文与玺印汇编编号）。' +
+      '<br><b>本站不放整器照</b>：一件器物上的照片有成百上千字，读者在图上根本找不到这个字。' +
+      '<br><span class="tagline">图源：香港中文大學《漢語多功能字庫》（© 版權所有，无再分发许可），' +
+      '此处仅作学习引用并逐张注明出处，不随本站对外转载。甲骨部分为字库的手摹字形，不是实物拓片。</span></p>' +
+    '<div class="cg-grid">' + recs.map(card).join('') + '</div></div>';
 }
 
 /* 主轴：把七期串成一条线。节点集合与栏位集合完全一致（都由 state.visible 决定），
@@ -565,7 +574,6 @@ function renderTimeline(model){
     const pv = pickProv(g.evidence);
     const provText = pv ? (pv.citation || '') : '';
     const provType = pv ? (pv.type || '') : '';
-    const groupArts = artifactsFor(g.evidence);
     const conflicts = conflictsFor(model.char, model.variants)
       .filter(k => k.topic && (k.topic.includes(g.name) || g.keys.some(x => k.topic.includes(stageInfo(x).stage))));
 
@@ -587,7 +595,7 @@ function renderTimeline(model){
           '<div class="sh">' + esc(sub.label) + (sub.era ? ' · ' + esc(sub.era) : '') +
             '<span style="opacity:.7">' + sub.items.length + '</span></div>' +
           '<div class="cards">' +
-            list.map(it => cardHTML(model, g, it, provText, cert, provType, groupArts)).join('') +
+            list.map(it => cardHTML(model, g, it, provText, cert, provType)).join('') +
           '</div>' +
           (more > 0 || (expanded && sub.items.length > cap)
             ? '<button class="pill" data-act="more" data-key="' + esc(key) + '">' +
@@ -675,7 +683,7 @@ function renderFooter(){
       '<p>配套全文核对表：<code>' + esc(DATA.companion_markdown || '') + '</code></p>' +
       '<p>数据入口：字表 <code>' + esc(INDEX_URL) + '</code> ＋ 单字分片 <code>docs/data/chain/&lt;字&gt;.json</code>' +
         '（首屏只读字表，选中某字时才读该字分片；本站不复制、不修改这些文件）。</p>' +
-      '<p>图源清单：<code>' + esc(gs.manifest || '') + '</code>　实物清单：<code>' + esc(ART_URL) + '</code>' +
+      '<p>图源清单：<code>' + esc(gs.manifest || '') + '</code>　逐字字形图清单：<code>' + esc(CG_URL) + '</code>' +
         '　补充图源清单：<code>' + esc(zs.manifest || '') + '</code>（本地目录 <code>' + esc(zs.local_dir || '') + '</code>）</p>' +
     '</details>';
   const certRows = Object.keys(cl).map(k => '<li><b>' + esc(k) + '</b>：' + esc(cl[k]) + '</li>').join('');
@@ -740,7 +748,7 @@ function renderFooter(){
         '<li><b>用途</b>：本站为个人学习、教学与研究用途的非商业项目，不提供任何商业授权；站内内容不构成鉴定意见或学术定论。</li>' +
         '<li><b>字形图的性质</b>：站内 ' + totalImgs + ' 张字形图全部是依据《說文解字》（徐鉉本）、《六書通》、《金文編》、《續甲骨文編》等字编<b>重绘的摹写</b>，不是文物照片、拓片或摹本原件，笔画细节可能与文物原貌有出入。' + esc(gs.warning || '') + '</li>' +
         '<li><b>授权状况</b>：Wikimedia Commons 部分 ' + (counts.records || '') + ' 条 —— ' + licText + '，均按原声明标注；汉典 zdic 部分 ' + (zs.record_count || '') + ' 张<b>授权存疑</b>：该站条款页 §四自述奉行 CC0，但其字源字形图重摹自《甲骨文编》《金文编》《战国古文字典》等仍有版权的现代字编，CC0 难以覆盖该衍生图，故本站仅作学习参考，权利状态以原站为准。</li>' +
-        '<li><b>实物对照图</b>：只收录<b>图面上能看见文字</b>的铭文拓片、拓本或碑面刻字（器物全景照、展厅照因看不到字形一律不收）；图片均取自 Wikimedia Commons，逐张标注了作者／摄影者、许可与原始页面。著作权归原作者，本站仅作对照展示，转载或再利用请以 Commons 原始页面为准。</li>' +
+        '<li><b>逐字字形图</b>：每个字那一行下面的小图，是从实物上切下来的<b>单字</b>（青铜器拓片、简牍实拍、古玺印面），图上只有这一个字，图下标注器名＋时代＋集成号／简牍篇名＋简号／汇编编号。图片取自香港中文大學《漢語多功能字庫》，该站页脚为「© 版權所有」、未给出再分发许可，本站仅按学习与研究目的引用并逐张注明出处，<b>不对外转载</b>；甲骨部分为该库的手摹字形，不是实物拓片。整器／整碑照片一律不放——那种图上有成百上千字，读者找不到目标字。</li>' +
         '<li><b>准确性</b>：实物著录（甲骨片号、青铜器名及《殷周金文集成》号、简号、碑名、《说文》卷次）取自公开学术来源，可能存在转述错误或各家口径不一；一切以原始报告与底本为准，本站不对引用准确性作担保。</li>' +
         '<li><b>侵权处理</b>：若权利人认为本站内容侵犯其合法权益，请联系站点维护者，经核实后将立即删除或替换相关内容。</li>' +
       '</ol>' +
@@ -775,7 +783,7 @@ function openDrawer(charName, groupId, localFile, subKey){
 
   const p = [];
   const techRows = [];                       // 收进抽屉底部「技术核验信息」，默认不显示
-  const groupArts = artifactsFor(group.evidence);
+  const groupGlyphs = glyphsFor(group.id, model.char);
   let licText = '—';
   p.push('<div class="drawer-head"><div>' +
     '<h2>' + esc(model.char) + '　·　' + esc(group.name) + (item ? '　·　' + esc(stageInfo(item.stage_key).stage) : '') + '</h2>' +
@@ -814,7 +822,7 @@ function openDrawer(charName, groupId, localFile, subKey){
   }
   p.push('</div>');
 
-  p.push(artBlockHTML(groupArts));
+  p.push(glyphBlockHTML(groupGlyphs, model.char));
 
   if (item){
     p.push('<div class="dsec"><h3>图 源 与 授 权</h3><div class="dkv">' +
@@ -1186,7 +1194,7 @@ function wire(){
   if (DATA.glyph_source && DATA.glyph_source.zdic_cat_labels)
     Object.assign(ZDIC_CAT_LABEL, DATA.glyph_source.zdic_cat_labels);
 
-  await loadArtifacts();
+  await loadCuhk();
 
   const fromHash = hashChar();
   if (fromHash && CHAR_LOOKUP.has(fromHash)) state.char = fromHash;
