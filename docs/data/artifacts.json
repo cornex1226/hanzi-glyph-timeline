@@ -109,7 +109,7 @@
     {
       "file": "docs/artifacts/bronze/e-jun-qi-jie-2.jpg",
       "bytes": 457162,
-      "image_kind": "photo",
+      "image_kind": "inscribed_object",
       "credit": "Cangminzho",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -536,7 +536,7 @@
         {
           "file": "docs/artifacts/bronze/e-jun-qi-jie-2.jpg",
           "bytes": 457162,
-          "image_kind": "photo",
+          "image_kind": "inscribed_object",
           "credit": "Cangminzho",
           "license": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",

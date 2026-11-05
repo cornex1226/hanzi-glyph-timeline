@@ -274,8 +274,13 @@ def build_targets():
 
 
 def norm_kind(is_stele, title):
-    """统一图类标签：rubbing=拓片（文字）/ stele=碑面刻字（石面照片）/ photo=整器照（不收）。"""
+    """统一图类标签：
+    rubbing=拓片（文字）/ stele=碑面刻字（石面照片）/ inscribed_object=器上铭文（原器照片）
+    photo=整器照（看不到字，不收）
+    """
     t = title or ""
+    if t in ALLOW:
+        return "inscribed_object"        # 人工确认「字就在器物上」的原器照
     if RE_TEXT.search(t):
         return "rubbing"
     return "stele" if is_stele else "photo"

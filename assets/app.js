@@ -507,6 +507,7 @@ function artBlockHTML(arts){
       (a.images || []).map(function(im){
         const kind = im.image_kind === 'rubbing' ? '铭文拓片'
                    : im.image_kind === 'stele' ? '碑面刻字'
+                   : im.image_kind === 'inscribed_object' ? '器上铭文'
                    : '铭文';
         return '<figure class="art-f">' +
         (im.file ? '<img loading="lazy" src="' + esc(im.file) + '" alt="' + esc(a.names[0]) + '">' : '') +
