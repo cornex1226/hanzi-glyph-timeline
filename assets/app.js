@@ -490,24 +490,28 @@ function cardHTML(model, group, item, provText, certLabel, provType, arts){
     '</button>';
 }
 
-/* 抽屉里的「实物对照」：文物原件照片 / 拓片。必须逐张署名，这是 CC BY-SA 的强制义务。 */
+/* 抽屉里的「实物对照」：只放「图上能看见文字」的铭文拓片 / 碑面刻字。逐张署名是 CC BY-SA 的强制义务。 */
 function artBlockHTML(arts){
   if (!arts || !arts.length) return '';
   return '<div class="dsec"><h3>实 物 对 照（' + arts.length + '）</h3>' +
-    '<p class="tagline" style="margin-bottom:10px">下面是本期著录所指向的实物原件照片或拓片，' +
+    '<p class="tagline" style="margin-bottom:10px">下面是本期著录所指向的实物上的<b>铭文</b>——整幅拓片或碑面刻字，' +
       '用来和上面的摹写字形对照。<b>它不是这张摹写图的底本</b>——摹写依据的是《說文解字》《六書通》《金文編》等字编，' +
-      '与具体文物没有逐一对应关系；但用它可以看出这个字在这一期「长什么样」。' +
-      '<br><b>注意</b>：这里是整器／整碑的照片或拓片，<b>并非该字在这件器物上的局部</b>；' +
-      '要在铭文里找到这个字，需要另按著录号查原拓或原器。</p>' +
+      '与具体文物没有逐一对应关系。' +
+      '<br><b>注意</b>：本站只收<b>图面上能看见文字</b>的图；本字确实见于这篇铭文，但<b>图上没有标出它的具体位置</b>，' +
+      '要确认得另按著录号查原拓或原器。器物全景照、展厅照因为看不到任何字形，一律不展示。</p>' +
     arts.map(a => '<div class="art">' +
       '<div class="art-h"><b>' + esc(a.names[0]) + '</b>' +
         (a.museum ? '<span class="mu">' + esc(a.museum) + '</span>' : '') +
         (a.integrated_no ? '<span class="in">集成 ' + esc(a.integrated_no) + '</span>' : '') +
       '</div>' +
-      (a.images || []).map(im => '<figure class="art-f">' +
+      (a.images || []).map(function(im){
+        const kind = im.image_kind === 'rubbing' ? '铭文拓片'
+                   : im.image_kind === 'stele' ? '碑面刻字'
+                   : '铭文';
+        return '<figure class="art-f">' +
         (im.file ? '<img loading="lazy" src="' + esc(im.file) + '" alt="' + esc(a.names[0]) + '">' : '') +
         '<figcaption>' +
-          '<span class="ak">' + (im.image_kind === 'rubbing' ? '拓片' : '原器照片') + '</span>' +
+          '<span class="ak">' + kind + '</span>' +
           '　' + esc(a.names[0]) +
           (im.credit ? '　·　作者/摄影：' + esc(im.credit) : '') +
           (im.license ? '　·　许可：<b>' + esc(im.license) + '</b>' : '') +
@@ -515,7 +519,8 @@ function artBlockHTML(arts){
             ? '　·　<a href="' + esc(im.description_url) + '" target="_blank" rel="noopener">Wikimedia Commons</a>'
             : '') +
         '</figcaption>' +
-      '</figure>').join('') +
+      '</figure>';
+      }).join('') +
     '</div>').join('') +
   '</div>';
 }
@@ -734,7 +739,7 @@ function renderFooter(){
         '<li><b>用途</b>：本站为个人学习、教学与研究用途的非商业项目，不提供任何商业授权；站内内容不构成鉴定意见或学术定论。</li>' +
         '<li><b>字形图的性质</b>：站内 ' + totalImgs + ' 张字形图全部是依据《說文解字》（徐鉉本）、《六書通》、《金文編》、《續甲骨文編》等字编<b>重绘的摹写</b>，不是文物照片、拓片或摹本原件，笔画细节可能与文物原貌有出入。' + esc(gs.warning || '') + '</li>' +
         '<li><b>授权状况</b>：Wikimedia Commons 部分 ' + (counts.records || '') + ' 条 —— ' + licText + '，均按原声明标注；汉典 zdic 部分 ' + (zs.record_count || '') + ' 张<b>授权存疑</b>：该站条款页 §四自述奉行 CC0，但其字源字形图重摹自《甲骨文编》《金文编》《战国古文字典》等仍有版权的现代字编，CC0 难以覆盖该衍生图，故本站仅作学习参考，权利状态以原站为准。</li>' +
-        '<li><b>实物对照图</b>：文物原件照片与拓片均取自 Wikimedia Commons，逐张标注了作者／摄影者、许可与原始页面；著作权归原作者，本站仅作对照展示，转载或再利用请以 Commons 原始页面为准。</li>' +
+        '<li><b>实物对照图</b>：只收录<b>图面上能看见文字</b>的铭文拓片、拓本或碑面刻字（器物全景照、展厅照因看不到字形一律不收）；图片均取自 Wikimedia Commons，逐张标注了作者／摄影者、许可与原始页面。著作权归原作者，本站仅作对照展示，转载或再利用请以 Commons 原始页面为准。</li>' +
         '<li><b>准确性</b>：实物著录（甲骨片号、青铜器名及《殷周金文集成》号、简号、碑名、《说文》卷次）取自公开学术来源，可能存在转述错误或各家口径不一；一切以原始报告与底本为准，本站不对引用准确性作担保。</li>' +
         '<li><b>侵权处理</b>：若权利人认为本站内容侵犯其合法权益，请联系站点维护者，经核实后将立即删除或替换相关内容。</li>' +
       '</ol>' +

@@ -33,18 +33,35 @@
 
 ### 唯一的例外：`artifacts/` 里是真正的实物照片
 
-`docs/artifacts/<bronze|stele>/<id>-<n>.<ext>` 与清单 `docs/data/artifacts.json` 是**真正的文物及其拓片照片**
-（青铜器 16 件 ＋ 历代碑刻 11 通），全部取自 Wikimedia Commons，逐张记录 `credit`（作者/摄影者）、
-`license`／`license_url`（原文声明）、`commons_title`、`description_url`、`image_kind`（拓片 / 原件照片）。
-由 `scripts/collect_artifacts.py` 按器物名、碑名检索后下载 `Special:FilePath?width=900` 缩略图得到。
+`docs/artifacts/<bronze|stele>/<id>-<n>.<ext>` 与清单 `docs/data/artifacts.json` 是**真正的文物拓片与碑面照片**，
+全部取自 Wikimedia Commons，逐张记录 `credit`（作者/摄影者）、`license`／`license_url`（原文声明）、
+`commons_title`、`description_url`、`image_kind`。
+
+**采集规则（硬性）**：只收**图面上能看见文字**的图 —— 铭文拓片、拓本、全形拓、石经、碑面刻字照片；
+**器物全景照、展厅展陈照一律不收**（看不到任何字形）。`image_kind` 三值对应界面上的标签：
+
+| `image_kind` | 界面标签 | 含义 |
+|---|---|---|
+| `rubbing` | 铭文拓片 | 拓片／拓本／全形拓，文字最清楚 |
+| `stele` | 碑面刻字 | 石面原刻照片，字大多可读 |
+| `photo` | —— | 整器照，**不会收**（仅作规则占位） |
+
+清单里的 `not_found` 列出「被著录引用、但 Commons 上没有可确认的铭文类图片」的器物／碑刻 ——
+它们仍然有文字著录，只是没有配图，**不拿别的器物或示意图顶替**。
+
+由 `scripts/expand_artifacts.py` 生成：它从 `evidence_chain.json` 的著录里抽出所有被引用的青铜器与碑刻
+（按被引用的字数排序），逐件在 Commons 检索、打分、下载 `Special:FilePath?width=900` 缩略图；
+PDF 格式的拓本卷用 `pypdf` 抽出内嵌大图后转成 JPEG。支持 `--dry-run`（只列出将下载什么）。
+采到一件就落盘一次，中断后重跑会跳过已有图片。
 
 网上的口径已经拆清楚，别混：
 
 - **字形卡片**里的「本期著录」是**文字证据**（片号／器名＋集成号／简号／碑名／《说文》卷次），不是图；
-- **抽屉**里的「实 物 对 照」才是 `artifacts/` 的照片，且明写「**它不是这张摹写图的底本**」——
-  器物/碑刻照片只作「这个字确实出现在这件东西上」的旁证，不能因为同页显示就当成该字形的图像来源。
+- **抽屉**里的「实 物 对 照」才是 `artifacts/` 的图，且明写「**它不是这张摹写图的底本**」——
+  器物/碑刻图只作「这个字确实出现在这件铭文里」的旁证，不能因为同页显示就当成该字形的图像来源；
+- 图上**没有标出本字的具体位置**，要定位得另按著录号查原拓或原器。
 
-补采：改 `scripts/collect_artifacts.py` 的 `ARTIFACTS` 列表后重跑（已下载的会跳过），
+补采／扩充：直接重跑 `scripts/expand_artifacts.py`（已有图的会跳过，只补 `not_found` 里还没找到的）；
 再重跑 `scripts/build_deploy_zip.py` 才会把新图打进部署包。
 
 ---
