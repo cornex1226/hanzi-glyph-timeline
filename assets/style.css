@@ -465,6 +465,34 @@ main{ max-width:1680px; margin:0 auto; padding:22px 24px 8px; }
 .conf .ct{ font-size:12.5px; font-weight:600; color:#7d5a24; margin-bottom:4px; }
 .conf .cd{ font-size:12px; color:#6d5a3d; line-height:1.7; }
 .conf .cs{ font-size:11px; color:#9c8a6d; margin-top:5px; }
+
+/* 每期底部的「口径矛盾」：默认收起，展开看全文 */
+.conf-fold{
+  margin-top:10px; border:1px solid #e8d7bd; border-radius:var(--radius-sm);
+  background:#fdf8ef; padding:0 13px;
+}
+.conf-fold > summary{
+  cursor:pointer; list-style:none; padding:10px 0;
+  font-size:12px; font-weight:600; color:#7d5a24; user-select:none;
+}
+.conf-fold > summary::-webkit-details-marker{ display:none; }
+.conf-fold > summary::after{ content:" ▾"; color:#b39b6e; }
+.conf-fold[open] > summary::after{ content:" ▴"; }
+.conf-fold .cf-body{ padding:2px 0 12px; }
+.conf-fold .cd{ font-size:12px; color:#6d5a3d; line-height:1.7; margin-bottom:9px; }
+.conf-fold .cd:last-child{ margin-bottom:0; }
+.conf-fold .cd b{ color:#7d5a24; }
+.conf-fold .cs{ font-size:11px; color:#9c8a6d; margin-top:4px; }
+
+/* 卡片上只提一句：本期有矛盾 */
+.card .cwarn{
+  margin-top:5px; font-size:10px; line-height:1.4; color:#a5732a;
+  background:#fdf6e9; border:1px solid #eddcc0; border-radius:4px;
+  padding:2px 5px; display:inline-block;
+}
+
+/* 不属于任何单一一期的矛盾：横跨整条时间轴，别被挤成一列 */
+.conf-left{ grid-column:1 / -1; margin-top:4px; }
 .note{ background:#fff; border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:var(--radius-xs); padding:10px 13px; font-size:12.5px; color:var(--ink-2); line-height:1.7; }
 .tagline{ font-size:11.5px; color:var(--muted); }
 .btn-row{ display:flex; gap:9px; flex-wrap:wrap; }

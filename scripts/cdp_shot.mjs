@@ -118,6 +118,24 @@ const METRICS = `(() => {
   r.cgCaptions = Array.from(document.querySelectorAll('#drawer .cg-grid .cg figcaption'))
       .slice(0, 4).map(e => e.textContent.trim().replace(/\s+/g, ' '));
   r.artBlocksGone = document.querySelectorAll('#drawer .art').length;
+  // 口径矛盾：期底折叠块 + 卡片一句话提示
+  r.confFold = document.querySelectorAll('.conf-fold').length;
+  r.confOpen = document.querySelectorAll('.conf-fold[open]').length;
+  r.confSummary = Array.from(document.querySelectorAll('.conf-fold > summary'))
+      .slice(0, 3).map(e => e.textContent.trim());
+  r.cwarn = document.querySelectorAll('.card .cwarn').length;
+  r.cwarnText = (document.querySelector('.card .cwarn') || {}).textContent || '';
+  // 「出处网站」标签是否替换掉了「来源：」
+  r.siteLabel = document.querySelectorAll('.evbox .ee').length
+      ? document.querySelector('.evbox .ee').textContent.slice(0, 14) : null;
+  // 内部文件名是否泄漏到正文（应为 0）
+  r.rawFileLeak = (document.body.innerText.match(/report_new40_\d+\.md|03-战国文字与小篆\.md|commons_glyphs\.json/g) || []).length;
+  r.zzGone = (document.body.innerText.indexOf('本站不放整器照') >= 0) ? 1 : 0;
+  const _h1 = (document.querySelector('h1') || {}).textContent || '';
+  const _ch = (_h1.match(/[\u4e00-\u9fff]/) || [''])[0];
+  r.confTotal = (typeof conflictsFor === 'function' && _ch) ? conflictsFor(_ch, []).length : -1;
+  r.tlHasConf = (document.querySelector('#timeline').innerHTML.indexOf('conf-fold') >= 0) ? 1 : 0;
+  r.confLeft = document.querySelectorAll('.conf-left').length;
   return JSON.stringify(r);
 })()`;
 

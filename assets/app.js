@@ -43,7 +43,17 @@ const SOURCE_SITES = [
   [/05-图片资源与授权调研\.md/i, ['Wikimedia Commons']],
   [/commons_glyphs\.json|commons_inventory\.json|commons_files_raw\.json|acc_enumeration\.json/i, ['Wikimedia Commons']],
   [/zdic_glyphs\.json|glyphs_zdic/i, ['漢典 zdic.net']],
-  [/chain_new40_part\d*\.json/i, ['漢語多功能字庫（香港中文大學）', '汉语国学']]
+  [/chain_new40_part\d*\.json/i, ['漢語多功能字庫（香港中文大學）', '汉语国学']],
+  /* 第二批 40 字的 8 份调研报告：底本仍是字库＋汉语国学，具体到哪一家看括号里的线索 */
+  [/report_new40_\d+\.md/i, ['漢語多功能字庫（香港中文大學）', '汉语国学']]
+];
+/* 括号里的线索优先于文件名：它才说明这条著录实际出自哪家 */
+const SITE_HINT = [
+  [/汉典|漢典/, '漢典 zdic.net'],
+  [/康熙/, '漢典 zdic.net'],
+  [/汉语国学|漢語國學/, '汉语国学'],
+  [/维基文库|維基文庫/, '维基文库'],
+  [/CUHK|字库|字庫|形義通解|形义通解/, '漢語多功能字庫（香港中文大學）']
 ];
 /* 把 "03-战国文字与小篆.md；04-隶书与楷书.md" 这类内部值翻成 "漢語多功能字庫 · 汉语国学 · 维基文库" */
 function siteNames(raw){
@@ -51,13 +61,21 @@ function siteNames(raw){
   const out = [];
   const push = s => { if (s && out.indexOf(s) < 0) out.push(s); };
   parts.forEach(p => {
-    let mapped = null;
-    for (let i = 0; i < SOURCE_SITES.length; i++){
-      if (SOURCE_SITES[i][0].test(p)){ mapped = SOURCE_SITES[i][1]; break; }
+    /* 1) 括号里的线索 */
+    const hint = p.match(/（([^）]*)）/);
+    if (hint){
+      const hits = [];
+      SITE_HINT.forEach(([re, nm]) => { if (re.test(hint[1]) && hits.indexOf(nm) < 0) hits.push(nm); });
+      if (hits.length){ hits.forEach(push); return; }
     }
-    if (mapped){ mapped.forEach(push); return; }
-    if (/[\/\\]|\.(json|md|py|txt|xml)$/i.test(p)){ push('本站整理'); return; }
-    push(p.replace(/（[^）]*）/g, '').trim() || '本站整理');
+    /* 2) 文件名映射 */
+    const clean = p.replace(/（[^）]*）/g, '').trim();
+    for (let i = 0; i < SOURCE_SITES.length; i++){
+      if (SOURCE_SITES[i][0].test(clean)){ SOURCE_SITES[i][1].forEach(push); return; }
+    }
+    /* 3) 兜底：绝不把内部文件名吐给读者 */
+    if (/[\/\\]|\.(json|md|py|txt|xml|html?)$/i.test(clean)){ push('本站整理'); return; }
+    push(clean || '本站整理');
   });
   return out.length ? out.join(' · ') : '—';
 }
@@ -439,7 +457,7 @@ function renderHero(model){
             gapped.map(g => g.name + '（' + esc((g.notes[0] || '该期无字形实例').slice(0, 46)) + '…）').join('；') + '</div>'
           : '') +
         (conflicts.length
-          ? '<div class="hero-note warn"><b>本字存在 ' + conflicts.length + ' 条各家口径矛盾</b>，已在对应期标出 ⚠，点开卡片可看原文。</div>'
+          ? '<div class="hero-note warn"><b>本字存在 ' + conflicts.length + ' 条各家口径矛盾</b>，卡片上标 ⚠，全文集中在该期底部的「本期 N 条口径矛盾」（默认收起）。</div>'
           : '') +
       '</div>' +
     '</div>';
@@ -488,7 +506,7 @@ function renderToolbar(model){
     '</div>';
 }
 
-function cardHTML(model, group, item, provText, certLabel, provType){
+function cardHTML(model, group, item, provText, certLabel, provType, confN){
   const isZ = item.kind === 'zdic';
   const title = model.char + ' · ' + group.name + ' · ' + stageInfo(item.stage_key).stage;
   const src = isZ ? '汉典 zdic' : (item.license || 'Public domain');
@@ -505,6 +523,7 @@ function cardHTML(model, group, item, provText, certLabel, provType){
           '<span class="tag">' + (provType ? esc(provType) + ' · ' : '') + '本期著录·非此图专属</span>' +
           '<span class="pvt">' + esc(provText || '本期无著录') + '</span>' +
         '</div>' +
+        (confN ? '<div class="cwarn">⚠ 本期有 ' + confN + ' 条口径矛盾</div>' : '') +
       '</div>' +
     '</button>';
 }
@@ -529,7 +548,6 @@ function glyphBlockHTML(recs, ch){
     '<p class="tagline" style="margin-bottom:10px">下面每一张图都<b>只有「' + esc(ch) + '」这一个字</b>，' +
       '是从那件青铜器的拓片、那支简牍的实拍照、那方古玺的印面上切下来的；图下就是它的出处' +
       '（器名＋时代＋《殷周金文集成》号／简牍篇名＋简号／陶文与玺印汇编编号）。' +
-      '<br><b>本站不放整器照</b>：一件器物上的照片有成百上千字，读者在图上根本找不到这个字。' +
       '<br><span class="tagline">图源：香港中文大學《漢語多功能字庫》（© 版權所有，无再分发许可），' +
       '此处仅作学习引用并逐张注明出处，不随本站对外转载。甲骨部分为字库的手摹字形，不是实物拓片。</span></p>' +
     '<div class="cg-grid">' + recs.map(card).join('') + '</div></div>';
@@ -568,6 +586,8 @@ function renderTimeline(model){
 
   if (!visible.length){ host.innerHTML = '<p style="color:var(--muted)">七期都被筛掉了，点工具条上的期名恢复。</p>'; return; }
 
+  /* 矛盾按「期」分组；不落在任何一期上的（主题不提期名）另外收一个块，别让它消失 */
+  const usedTopics = [];
   host.innerHTML = visible.map(g => {
     const cert = g.certLabel;
     const pct = g.gap ? 0 : Math.round(g.imgCount / maxImg * 100);
@@ -575,7 +595,11 @@ function renderTimeline(model){
     const provText = pv ? (pv.citation || '') : '';
     const provType = pv ? (pv.type || '') : '';
     const conflicts = conflictsFor(model.char, model.variants)
-      .filter(k => k.topic && (k.topic.includes(g.name) || g.keys.some(x => k.topic.includes(stageInfo(x).stage))));
+      .filter(k => {
+        const hay = (k.topic || '') + ' ' + (k.detail || '');
+        return k.topic && (hay.includes(g.name) || g.keys.some(x => hay.includes(stageInfo(x).stage)));
+      });
+    conflicts.forEach(k => { if (usedTopics.indexOf(k.topic) < 0) usedTopics.push(k.topic); });
 
     let body = '';
     if (g.gap){
@@ -595,7 +619,7 @@ function renderTimeline(model){
           '<div class="sh">' + esc(sub.label) + (sub.era ? ' · ' + esc(sub.era) : '') +
             '<span style="opacity:.7">' + sub.items.length + '</span></div>' +
           '<div class="cards">' +
-            list.map(it => cardHTML(model, g, it, provText, cert, provType)).join('') +
+            list.map(it => cardHTML(model, g, it, provText, cert, provType, conflicts.length)).join('') +
           '</div>' +
           (more > 0 || (expanded && sub.items.length > cap)
             ? '<button class="pill" data-act="more" data-key="' + esc(key) + '">' +
@@ -610,7 +634,7 @@ function renderTimeline(model){
           '<div class="eh"><span>本期著录 ' + g.evidence.length + ' 条</span><span>状态：' + cert + '</span></div>' +
           g.evidence.map(e =>
             '<div class="ei"><b>［' + esc(e.type || '著录') + '·' + esc(e.certainty || '') + '］</b> ' + esc(e.citation || '') +
-            '<div class="ee">来源：' + esc(siteNames(e.source)) + '</div></div>').join('') +
+            '<div class="ee">出处网站：' + esc(siteNames(e.source)) + '</div></div>').join('') +
         '</div>'
       : '';
 
@@ -622,12 +646,27 @@ function renderTimeline(model){
         '<div class="bar"><span style="width:' + pct + '%"></span></div>' +
       '</div>' +
       '<div class="col-body">' + body + evbox +
-        (conflicts.length ? '<div class="conf"><div class="ct">⚠ 各家口径不一</div>' +
-          conflicts.map(k => '<div class="cd">' + esc(k.topic) + '：' + esc((k.detail || '').slice(0, 120)) + '…</div>').join('') +
-          '<div class="cs">点开该期卡片可看矛盾全文</div></div>' : '') +
+        (conflicts.length ? '<details class="conf-fold"><summary>⚠ 本期 ' + conflicts.length +
+          ' 条口径矛盾（点开看全文）</summary>' +
+          '<div class="cf-body">' +
+            conflicts.map(k => '<div class="cd"><b>' + esc(k.topic) + '</b>' +
+              '<div>' + esc(k.detail || '（无原文）') + '</div>' +
+              (k.sources ? '<div class="cs">出处网站：' + k.sources.map(s => esc(siteNames(s))).join('、') + '</div>' : '') +
+              '</div>').join('') +
+          '</div></details>' : '') +
       '</div>' +
     '</article>';
-  }).join('');
+  }).join('') + (function(){
+    const left = conflictsFor(model.char, model.variants).filter(k => usedTopics.indexOf(k.topic) < 0);
+    if (!left.length) return '';
+    return '<div class="conf-left"><details class="conf-fold"><summary>⚠ 本字另有 ' + left.length +
+        ' 条口径矛盾（不属于任何单一一期，点开看全文）</summary><div class="cf-body">' +
+      left.map(k => '<div class="cd"><b>' + esc(k.topic) + '</b>' +
+        '<div>' + esc(k.detail || '（无原文）') + '</div>' +
+        (k.sources ? '<div class="cs">出处网站：' + k.sources.map(s => esc(siteNames(s))).join('、') + '</div>' : '') +
+        '</div>').join('') +
+      '</div></details></div>';
+  })();
 }
 
 async function renderCompare(){
@@ -815,7 +854,7 @@ function openDrawer(charName, groupId, localFile, subKey){
         '<span class="ty" style="background:#fff;border-color:#dfd9d1;color:var(--muted)">' + esc(e.certainty || '') + '</span>' +
         '<span class="tagline">' + (e.specific_to_glyph ? '此图专属' : '本期代表著录 · 非此图专属') + '</span>' +
         '</div><div class="cite">' + esc(e.citation || '') + '</div>' +
-        '<div class="sr">来源：' + esc(siteNames(e.source)) + '</div></div>');
+        '<div class="sr">出处网站：' + esc(siteNames(e.source)) + '</div></div>');
     });
   } else {
     p.push('<div class="note">该期没有任何著录条目。</div>');

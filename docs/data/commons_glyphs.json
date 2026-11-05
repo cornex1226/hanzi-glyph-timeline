@@ -13042,11 +13042,11 @@
       "variant": "1",
       "commons_title": "File:車-kaishu.png",
       "local_file": "docs/glyphs/kaishu/車-kaishu-thumb.png",
-      "file_bytes": 372,
+      "file_bytes": 7572,
       "direct_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/%E8%BB%8A-kaishu.png",
-      "thumb_url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E8%BB%8A-kaishu.png?width=250",
-      "local_pixel_width": 250,
-      "local_pixel_height": 250,
+      "thumb_url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E8%BB%8A-kaishu.png?width=300",
+      "local_pixel_width": 300,
+      "local_pixel_height": 300,
       "special_filepath": "https://commons.wikimedia.org/wiki/Special:FilePath/%E8%BB%8A-kaishu.png",
       "description_url": "https://commons.wikimedia.org/wiki/File%3A%E8%BB%8A-kaishu.png",
       "mime": "image/png",
@@ -13060,7 +13060,8 @@
       "tracing_not_artifact": true,
       "artifact_catalogues_in_metadata": [],
       "note": "此图不得标注为具体文物；若 metadata 里出现著录号，只是分类/命名残留，不构成出处。",
-      "categories": "GPL|Public domain images of fonts|車|Kaishu script radicals (PNG)"
+      "categories": "GPL|Public domain images of fonts|車|Kaishu script radicals (PNG)",
+      "thumb_fallback": "原图（300×300，image/png）；Commons 的缩略图服务把这幅灰度+透明通道的 PNG 压成纯黑（250px 缩略图只有 372 B、整张 RGB=0），故不用 ?width= 缩略图，直接取原文件"
     },
     {
       "char": "车",
