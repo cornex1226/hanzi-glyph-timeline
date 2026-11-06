@@ -136,6 +136,12 @@ const METRICS = `(() => {
   r.confTotal = (typeof conflictsFor === 'function' && _ch) ? conflictsFor(_ch, []).length : -1;
   r.tlHasConf = (document.querySelector('#timeline').innerHTML.indexOf('conf-fold') >= 0) ? 1 : 0;
   r.confLeft = document.querySelectorAll('.conf-left').length;
+  r.evTotal = document.querySelectorAll('.evbox').length;
+  r.evOpen = document.querySelectorAll('.evbox[open]').length;
+  r.evItems = document.querySelectorAll('.evbox .ei').length;
+  r.evSummary = Array.from(document.querySelectorAll('.evbox > summary')).slice(0, 2)
+      .map(e => e.textContent.replace(/\s+/g, ' ').trim());
+  r.heroNote = Array.from(document.querySelectorAll('.hero-note')).map(e => e.textContent.trim()).join(' || ').slice(0, 160);
   return JSON.stringify(r);
 })()`;
 

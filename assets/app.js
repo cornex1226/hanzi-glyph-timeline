@@ -457,7 +457,7 @@ function renderHero(model){
             gapped.map(g => g.name + '（' + esc((g.notes[0] || '该期无字形实例').slice(0, 46)) + '…）').join('；') + '</div>'
           : '') +
         (conflicts.length
-          ? '<div class="hero-note warn"><b>本字存在 ' + conflicts.length + ' 条各家口径矛盾</b>，卡片上标 ⚠，全文集中在该期底部的「本期 N 条口径矛盾」（默认收起）。</div>'
+          ? '<div class="hero-note warn"><b>本字存在 ' + conflicts.length + ' 条各家口径矛盾</b></div>'
           : '') +
       '</div>' +
     '</div>';
@@ -630,12 +630,16 @@ function renderTimeline(model){
     }
 
     const evbox = g.evidence.length
-      ? '<div class="evbox">' +
-          '<div class="eh"><span>本期著录 ' + g.evidence.length + ' 条</span><span>状态：' + cert + '</span></div>' +
+      ? '<details class="evbox"><summary class="eh">' +
+          '<span>本期著录 ' + g.evidence.length + ' 条</span>' +
+          '<span>状态：' + cert + ' · 点开 ▾</span>' +
+        '</summary>' +
+          '<div class="ev-body">' +
           g.evidence.map(e =>
             '<div class="ei"><b>［' + esc(e.type || '著录') + '·' + esc(e.certainty || '') + '］</b> ' + esc(e.citation || '') +
             '<div class="ee">出处网站：' + esc(siteNames(e.source)) + '</div></div>').join('') +
-        '</div>'
+          '</div>' +
+        '</details>'
       : '';
 
     return '<article class="col" data-cert="' + cert + '">' +

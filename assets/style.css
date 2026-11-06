@@ -396,8 +396,15 @@ main{ max-width:1680px; margin:0 auto; padding:22px 24px 8px; }
 .gap .g3{ font-size:11.5px; line-height:1.6; color:var(--ink-2); max-width:200px; }
 
 /* 期级出处块 */
-.evbox{ background:#fff; border:1px solid var(--line); border-radius:var(--radius-xs); padding:8px 9px; }
-.evbox .eh{ font-size:10.5px; color:var(--muted); letter-spacing:.4px; margin-bottom:5px; display:flex; justify-content:space-between; gap:6px; }
+.evbox{ background:#fff; border:1px solid var(--line); border-radius:var(--radius-xs); padding:0 9px; }
+.evbox > summary.eh{
+  cursor:pointer; list-style:none; user-select:none;
+  font-size:10.5px; color:var(--muted); letter-spacing:.4px;
+  padding:8px 0; display:flex; justify-content:space-between; gap:6px;
+}
+.evbox > summary.eh::-webkit-details-marker{ display:none; }
+.evbox > summary.eh:hover{ color:var(--gold-deep); }
+.evbox .ev-body{ padding:0 0 9px; }
 .evbox .ei{ font-size:11px; line-height:1.55; color:var(--ink-2); }
 .evbox .ei + .ei{ margin-top:5px; padding-top:5px; border-top:1px dotted var(--line-2); }
 .evbox .ei b{ color:var(--ink); font-weight:600; }
