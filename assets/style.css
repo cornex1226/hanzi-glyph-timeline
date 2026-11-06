@@ -644,3 +644,63 @@ main{ max-width:1680px; margin:0 auto; padding:22px 24px 8px; }
 .ftech p{ font-size:11px; line-height:1.7; }
 .ftech ul{ font-size:11px; line-height:1.7; }
 .ftech ul li{ margin-bottom:1px; }
+
+/* ============================================================
+   样张 C 落地：纸纹 + 时代色带 + 本字水印 + 首屏书法横带
+   原则：颜色只走细线（轴、节点圈、列头顶边、卡片顶边），不碰正文，
+   所以 2614 张小字形图的对比度一点不损失。
+   ============================================================ */
+
+/* 极轻的手工纸纤维：SVG 噪点，不占图片文件、约 0 字节额外请求 */
+body{
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.52 0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 时代色：由 app.js 用 style="--era:…;--era-soft:rgba(…)" 注入到轴节点与列上 */
+.axis .node::before{ background:var(--era, var(--line)); opacity:.55; height:3px; }
+.axis .node .dot{
+  border-color:var(--era, var(--gold)); color:var(--era, var(--gold-deep));
+  box-shadow:0 0 0 4px rgba(247,245,242,.9);
+}
+.axis .node.gap .dot{ border-style:dashed; border-color:var(--gapc); color:var(--blank); }
+.axis .node.off .dot{ border-color:var(--line); }
+.col-head{ border-top:3px solid var(--era, var(--line)); }
+.col-head .bar span{ background:var(--era, var(--gold)); }
+.card{ border-top:2px solid var(--era-soft, var(--line-2)); }
+
+/* 本字水印：取这个字最早一期的一张摹写，压到 6% 放在大字背后 */
+.hero{ position:relative; overflow:hidden; }
+.hero-wm{
+  position:absolute; right:26px; top:50%; transform:translateY(-50%);
+  width:320px; height:320px; object-fit:contain; pointer-events:none;
+  opacity:.062; filter:grayscale(1) contrast(1.04);
+}
+@media (max-width:980px){ .hero-wm{ display:none; } }
+
+/* 首屏书法横带：只占顶部一条，底部渐隐回纸色，滚动即消失，永不进正文 */
+.inkline{
+  position:relative; height:168px; overflow:hidden;
+  background:#f4f0e8; margin-bottom:-46px;
+}
+.inkline[hidden]{ display:none !important; }
+.inkline img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  object-position:36% 44%;
+  filter:grayscale(1) contrast(1.08) brightness(1.06); opacity:.44;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.9) 18%,rgba(0,0,0,.75) 62%,transparent 100%);
+          mask-image:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.9) 18%,rgba(0,0,0,.75) 62%,transparent 100%);
+}
+.inkline::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg,rgba(247,245,242,.55) 0%,rgba(247,245,242,0) 26%,
+             rgba(247,245,242,0) 56%,rgba(247,245,242,.86) 92%,var(--paper) 100%);
+}
+@media (max-width:760px){ .inkline{ height:112px; margin-bottom:-30px; } }
+
+/* 打印：纸纹、水印、书法横带一律不出图 */
+@media print{
+  body{ background-image:none !important; }
+  .inkline, .hero-wm{ display:none !important; }
+  .card{ border-top-color:var(--line) !important; }
+}

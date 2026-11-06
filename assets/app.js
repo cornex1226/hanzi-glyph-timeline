@@ -24,6 +24,24 @@ const GROUPS = [
 const GROUP_OF_KEY = {};
 GROUPS.forEach(g => g.keys.forEach(k => { GROUP_OF_KEY[k] = g.id; }));
 
+/* ---- 时代色：只用于轴线路、节点圈、列头与卡片顶边这几条细线上，正文一律不动。
+   取色思路是矿物／材质：卜骨赭、铜锈绿、朱砂、陶褐、石青、简牍黄、松烟。 ---- */
+const ERA = {
+  oracle:    [168, 132,  90],
+  bronze:    [125, 143, 121],
+  zhanguo:   [171,  98,  73],
+  dazhuan:   [155, 123,  82],
+  xiaozhuan: [108, 132, 150],
+  lishu:     [168, 137,  92],
+  kaishu:    [ 74,  74,  72]
+};
+function eraHex(rgb){ return '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join(''); }
+function eraStyle(gid){
+  const c = ERA[gid];
+  if (!c) return '';
+  return ' style="--era:' + eraHex(c) + ';--era-soft:rgba(' + c.join(',') + ',.34)"';
+}
+
 /* 繁体 / 异体字头 → 本数据集里的简体键 */
 const ALIASES = {
   '學':'学','斅':'学','從':'从','𨑢':'从','華':'花','雲':'云','艸':'草','靁':'雷','𦷣':'草'
@@ -412,6 +430,17 @@ function conflictsFor(char, variants){
 }
 
 /* --------------------------------------------------------------- 渲染 */
+/* 首屏水印：取这个字最早一期的一张摹写字形，压到极淡放在大字背后。
+   用本字自己的字形而不是随机装饰 —— 换字时背景也跟着换，背景本身在讲故事。 */
+function heroWatermark(model){
+  for (const g of model.groups){
+    const list = g.commons || [];
+    const hit = list.find(x => x && x.local_file);
+    if (hit) return hit.local_file;
+  }
+  return '';
+}
+
 function renderHero(model){
   const host = $('#hero');
   const c = model.raw;
@@ -425,7 +454,10 @@ function renderHero(model){
 
   const conflicts = conflictsFor(model.char, model.variants);
 
+  const wm = heroWatermark(model);
+
   host.innerHTML =
+    (wm ? '<img class="hero-wm" src="' + esc(wm) + '" alt="" aria-hidden="true">' : '') +
     '<div class="hero-main">' +
       '<div class="hero-glyph">' + esc(model.char) + '</div>' +
       '<div class="hero-meta">' +
@@ -568,7 +600,7 @@ function renderAxis(model){
       (gap ? '本期无任何字形实例 —— 缺环' : '本期 ' + g.imgCount + ' 张字形 · 状态 ' + g.certLabel) +
       '\n点击只看／隐藏本期';
     return '<button class="node' + (gap ? ' gap' : '') + '" type="button" role="listitem"' +
-        ' data-group="' + g.id + '" title="' + esc(title) + '">' +
+        ' data-group="' + g.id + '" title="' + esc(title) + '"' + eraStyle(g.id) + '>' +
       '<span class="dot">' + (gap ? '缺' : g.imgCount) + '</span>' +
       '<span class="nm">' + esc(g.name) + '</span>' +
       '<span class="yr">' + esc(g.yr || '') + '</span>' +
@@ -642,7 +674,7 @@ function renderTimeline(model){
         '</details>'
       : '';
 
-    return '<article class="col" data-cert="' + cert + '">' +
+    return '<article class="col" data-cert="' + cert + '"' + eraStyle(g.id) + '>' +
       '<div class="col-head">' +
         '<div class="h1"><span class="nm">' + esc(g.name) + '</span>' +
           '<span class="cnt">' + (g.gap ? '0 形' : g.imgCount + ' 形') + '</span></div>' +
@@ -794,6 +826,7 @@ function renderFooter(){
         '<li><b>逐字字形图</b>：每个字那一行下面的小图，是从实物上切下来的<b>单字</b>（青铜器拓片、简牍实拍、古玺印面），图上只有这一个字，图下标注器名＋时代＋集成号／简牍篇名＋简号／汇编编号。图片取自香港中文大學《漢語多功能字庫》，该站页脚为「© 版權所有」、未给出再分发许可，本站仅按学习与研究目的引用并逐张注明出处，<b>不对外转载</b>；甲骨部分为该库的手摹字形，不是实物拓片。整器／整碑照片一律不放——那种图上有成百上千字，读者找不到目标字。</li>' +
         '<li><b>准确性</b>：实物著录（甲骨片号、青铜器名及《殷周金文集成》号、简号、碑名、《说文》卷次）取自公开学术来源，可能存在转述错误或各家口径不一；一切以原始报告与底本为准，本站不对引用准确性作担保。</li>' +
         '<li><b>侵权处理</b>：若权利人认为本站内容侵犯其合法权益，请联系站点维护者，经核实后将立即删除或替换相关内容。</li>' +
+        '<li><b>首屏背景</b>：页面顶部的书法横带取自 Wikimedia Commons 的<b>公有领域</b>扫描件（Public domain / CC0），每次刷新随机换一张；作者、许可与原页逐件记录在 <code>assets/bg/manifest.json</code>。它只是氛围，不承载任何字形证据。</li>' +
       '</ol>' +
       '<p class="lg-foot">数据整理：' + esc(DATA.generated_by || '') + '　|　字形图与实物图均标注到原站　|　技术文件路径见上方「技术核验信息」</p>' +
     '</div>' +
@@ -1215,6 +1248,34 @@ function wire(){
 }
 
 /* --------------------------------------------------------------- 启动 */
+/* 首屏书法横带：从 assets/bg/manifest.json 里随机挑一张公有领域名作。
+   只是氛围，不承载任何证据；取不到就整条不带，不让它影响正文。 */
+const BG_URL = 'assets/bg/manifest.json';
+async function loadInkline(){
+  const band = $('#inkline');
+  const img = $('#inklineImg');
+  if (!band || !img) return;
+  try{
+    const res = await fetch(BG_URL, { cache:'force-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    const items = (json.items || []).filter(it => it && it.file);
+    if (!items.length) throw new Error('清单为空');
+    const pick = items[Math.floor(Math.random() * items.length)];
+    await new Promise((ok, no) => {
+      img.onload = ok;
+      img.onerror = no;
+      img.src = pick.file;
+    });
+    band.dataset.title = pick.commons_title || '';
+    band.dataset.license = pick.license || '';
+    band.dataset.url = pick.description_url || '';
+    band.hidden = false;
+  } catch (err){
+    band.hidden = true;                     /* 拿不到就当没有背景，页面照常 */
+  }
+}
+
 (async function init(){
   try{
     const res = await fetch(INDEX_URL, { cache:'no-cache' });
@@ -1238,6 +1299,7 @@ function wire(){
     Object.assign(ZDIC_CAT_LABEL, DATA.glyph_source.zdic_cat_labels);
 
   await loadCuhk();
+  loadInkline();                            /* 不阻塞首屏：背景慢慢来 */
 
   const fromHash = hashChar();
   if (fromHash && CHAR_LOOKUP.has(fromHash)) state.char = fromHash;

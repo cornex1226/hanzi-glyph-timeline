@@ -1,0 +1,100 @@
+{
+  "generated_by": "scripts/collect_backgrounds.py",
+  "source": "Wikimedia Commons（仅公有领域 / CC0）",
+  "note": "首屏书法横带用图。全部为公有领域扫描件，著作权已失效；数字化者可能主张扫描件权利，故逐张标注来源与原页。",
+  "width": 1600,
+  "count": 7,
+  "items": [
+    {
+      "slug": "bo-yuan-tie",
+      "file": "assets/bg/bo-yuan-tie.jpg",
+      "commons_title": "File:The Calligraphy Model Boyuan by Wang Xun.jpg",
+      "license": "public domain",
+      "artist": "div class=\"fn value\" Wang Xun /div",
+      "credit": "a rel=\"nofollow\" class=\"external free\" href=\"http://www.epochtimes.com/gb/7/7/20/n1778222.htm\" http://www.epochtimes.com/gb/7/7/20/n1778222.htm /a",
+      "description_url": "https://commons.wikimedia.org/wiki/File:The_Calligraphy_Model_Boyuan_by_Wang_Xun.jpg",
+      "width": 7087,
+      "height": 531,
+      "download_width": 2936,
+      "bytes": 398801
+    },
+    {
+      "slug": "han-shi-tie",
+      "file": "assets/bg/han-shi-tie.jpg",
+      "commons_title": "File:Su Shi-Cold Food Observance.jpg",
+      "license": "public domain",
+      "artist": "bdi a href=\"https://en.wikipedia.org/wiki/en:Su_Shi\" class=\"extiw\" title=\"w:en:Su Shi\" span title=\"Chinese writer and po",
+      "credit": "a rel=\"nofollow\" class=\"external free\" href=\"http://www.wenhuacn.com/shufa/mingtie/04songyuanliaojin/sushi_hanshi00.jpg\" http://www.wenhuacn.com/shufa/mingtie/0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Su_Shi-Cold_Food_Observance.jpg",
+      "width": 7852,
+      "height": 480,
+      "download_width": 3200,
+      "bytes": 396507
+    },
+    {
+      "slug": "ji-zhi-wen",
+      "file": "assets/bg/ji-zhi-wen.jpg",
+      "commons_title": "File:Yan Zhenqing - Draft of a Requiem to My Nephew.jpg",
+      "license": "public domain",
+      "artist": "div class=\"fn value\" Yan Zhenqing br 顏真卿 br (709–785) /div",
+      "credit": "a rel=\"nofollow\" class=\"external text\" href=\"http://theme.npm.edu.tw/exh102/animecarnival/en/ch01-4.html#a0\" Decipher the Calligraphy /a . i NPM's Anime Carniva",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Yan_Zhenqing_-_Draft_of_a_Requiem_to_My_Nephew.jpg",
+      "width": 6903,
+      "height": 400,
+      "download_width": 3200,
+      "bytes": 293457
+    },
+    {
+      "slug": "lanting-xu",
+      "file": "assets/bg/lanting-xu.jpg",
+      "commons_title": "File:\"Lan-ting Xu\" Preface to the Poems Composed at the Orchid Pavilion, copy by an artist in the Tang dynasty - Google Art Project.jpg",
+      "license": "public domain",
+      "artist": "Unknown",
+      "credit": "a rel=\"nofollow\" class=\"external text\" href=\"//www.google.com/culturalinstitute/asset-viewer/ywEprX4yT7LKJQ\" ywEprX4yT7LKJQ at Google Cultural Institute /a , zo",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%22Lan-ting_Xu%22_Preface_to_the_Poems_Composed_at_the_Orchid_Pavilion,_copy_by_an_artist_in_the_Tang_dynasty_-_Google_Art_Project.jpg",
+      "width": 4673,
+      "height": 1560,
+      "download_width": 1400,
+      "bytes": 347222
+    },
+    {
+      "slug": "sang-luan-tie",
+      "file": "assets/bg/sang-luan-tie.jpg",
+      "commons_title": "File:王羲之 喪亂二謝得示帖.jpg",
+      "license": "public domain",
+      "artist": "王羲之",
+      "credit": "a rel=\"nofollow\" class=\"external free\" href=\"https://wxz.shufayi.com/391.html\" https://wxz.shufayi.com/391.html /a",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E7%BE%B2%E4%B9%8B_%E5%96%AA%E4%BA%82%E4%BA%8C%E8%AC%9D%E5%BE%97%E7%A4%BA%E5%B8%96.jpg",
+      "width": 1435,
+      "height": 640,
+      "download_width": 1400,
+      "bytes": 183492
+    },
+    {
+      "slug": "shu-su-tie",
+      "file": "assets/bg/shu-su-tie.jpg",
+      "commons_title": "File:蜀素帖.jpg",
+      "license": "public domain",
+      "artist": "bdi a href=\"https://en.wikipedia.org/wiki/en:Mi_Fu\" class=\"extiw\" title=\"w:en:Mi Fu\" span title=\"Chinese artist (1051-11",
+      "credit": "a rel=\"nofollow\" class=\"external free\" href=\"http://painting.npm.gov.tw/npm_public/System/View.jsp?ObjectID=2802&amp;type=1\" http://painting.npm.gov.tw/npm_publ",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E8%9C%80%E7%B4%A0%E5%B8%96.jpg",
+      "width": 14898,
+      "height": 792,
+      "download_width": 3200,
+      "bytes": 348170
+    },
+    {
+      "slug": "zi-xu-tie",
+      "file": "assets/bg/zi-xu-tie.jpg",
+      "commons_title": "File:Huaisu - Autobiography.jpg",
+      "license": "public domain",
+      "artist": "bdi a href=\"https://en.wikipedia.org/wiki/en:Huaisu\" class=\"extiw\" title=\"w:en:Huaisu\" span title=\"Buddhist monk and cal",
+      "credit": "a rel=\"nofollow\" class=\"external text\" href=\"http://theme.npm.edu.tw/exh102/animecarnival/en/ch01-5.html#a0\" Decipher the Calligraphy: Autobiography /a . i NPM'",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Huaisu_-_Autobiography.jpg",
+      "width": 23427,
+      "height": 480,
+      "download_width": 3200,
+      "bytes": 149310
+    }
+  ]
+}

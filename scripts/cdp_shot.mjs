@@ -135,7 +135,32 @@ const METRICS = `(() => {
   const _ch = (_h1.match(/[\u4e00-\u9fff]/) || [''])[0];
   r.confTotal = (typeof conflictsFor === 'function' && _ch) ? conflictsFor(_ch, []).length : -1;
   r.tlHasConf = (document.querySelector('#timeline').innerHTML.indexOf('conf-fold') >= 0) ? 1 : 0;
+  try{
+    var _b = document.querySelector('.inkline');
+    if (_b){
+      var _r = _b.getBoundingClientRect();
+      var _i = _b.querySelector('img');
+      var _cs = getComputedStyle(_b), _is = _i ? getComputedStyle(_i) : null;
+      r.bandRect = [Math.round(_r.top), Math.round(_r.height), Math.round(_r.width)];
+      r.bandStyle = [_cs.display, _cs.visibility, _cs.opacity, _cs.position, _cs.zIndex].join('|');
+      r.bandImgStyle = _is ? [_is.display, _is.opacity, _is.objectFit, _is.width, _is.height].join('|') : 'no-img';
+      r.bandImgNatural = _i ? [_i.naturalWidth, _i.naturalHeight] : null;
+    }
+  }catch(e){ r.bandErr = String(e); }
   r.confLeft = document.querySelectorAll('.conf-left').length;
+  var il = document.querySelector('.inkline');
+  var ili = document.querySelector('#inklineImg');
+  r.inklineShown = il ? !il.hidden : false;
+  r.inklineSrc = ili ? (ili.getAttribute('src') || '') : '';
+  r.inklineOk = ili ? (ili.complete && ili.naturalWidth > 0) : false;
+  var wm = document.querySelector('.hero-wm');
+  r.wmSrc = wm ? (wm.getAttribute('src') || '') : '';
+  r.wmOk = wm ? (wm.complete && wm.naturalWidth > 0) : false;
+  r.eraNodes = Array.from(document.querySelectorAll('.axis .node'))
+      .filter(function(e){ return !!e.style.getPropertyValue('--era'); }).length;
+  r.eraCols = Array.from(document.querySelectorAll('.col'))
+      .filter(function(e){ return !!e.style.getPropertyValue('--era'); }).length;
+  r.bodyBg = getComputedStyle(document.body).backgroundImage.slice(0, 24);
   r.evTotal = document.querySelectorAll('.evbox').length;
   r.evOpen = document.querySelectorAll('.evbox[open]').length;
   r.evItems = document.querySelectorAll('.evbox .ei').length;
