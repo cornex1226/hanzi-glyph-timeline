@@ -1261,12 +1261,22 @@ async function loadInkline(){
     const json = await res.json();
     const items = (json.items || []).filter(it => it && it.file);
     if (!items.length) throw new Error('清单为空');
-    const pick = items[Math.floor(Math.random() * items.length)];
+    // ?bg=<slug> 可指定某一件（方便挑选背景或截图），否则每次随机
+    let forced = null;
+    try{
+      const m = /[?&]bg=([^&#]+)/.exec(location.search || '');
+      if (m){
+        const want = decodeURIComponent(m[1]);
+        forced = items.filter(it => it.slug === want)[0] || null;
+      }
+    }catch(e){ /* 参数坏了就当没给 */ }
+    const pick = forced || items[Math.floor(Math.random() * items.length)];
     await new Promise((ok, no) => {
       img.onload = ok;
       img.onerror = no;
       img.src = pick.file;
     });
+    if (pick.opacity) img.style.opacity = String(pick.opacity);
     band.dataset.title = pick.commons_title || '';
     band.dataset.license = pick.license || '';
     band.dataset.url = pick.description_url || '';
