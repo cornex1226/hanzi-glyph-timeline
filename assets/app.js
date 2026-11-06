@@ -826,7 +826,7 @@ function renderFooter(){
         '<li><b>逐字字形图</b>：每个字那一行下面的小图，是从实物上切下来的<b>单字</b>（青铜器拓片、简牍实拍、古玺印面），图上只有这一个字，图下标注器名＋时代＋集成号／简牍篇名＋简号／汇编编号。图片取自香港中文大學《漢語多功能字庫》，该站页脚为「© 版權所有」、未给出再分发许可，本站仅按学习与研究目的引用并逐张注明出处，<b>不对外转载</b>；甲骨部分为该库的手摹字形，不是实物拓片。整器／整碑照片一律不放——那种图上有成百上千字，读者找不到目标字。</li>' +
         '<li><b>准确性</b>：实物著录（甲骨片号、青铜器名及《殷周金文集成》号、简号、碑名、《说文》卷次）取自公开学术来源，可能存在转述错误或各家口径不一；一切以原始报告与底本为准，本站不对引用准确性作担保。</li>' +
         '<li><b>侵权处理</b>：若权利人认为本站内容侵犯其合法权益，请联系站点维护者，经核实后将立即删除或替换相关内容。</li>' +
-        '<li><b>首屏背景</b>：页面顶部的书法横带取自 Wikimedia Commons 的<b>公有领域</b>扫描件（Public domain / CC0），每次刷新随机换一张；作者、许可与原页逐件记录在 <code>assets/bg/manifest.json</code>。它只是氛围，不承载任何字形证据。</li>' +
+        '<li><b>背景图</b>：页面顶部的书法横带、整页极淡的水印层、页脚卷尾，都取自 Wikimedia Commons 的<b>公有领域</b>扫描件（Public domain / CC0），每次刷新随机换；作者、许可与原页逐件记录在 <code>assets/bg/manifest.json</code>。它们只是氛围，不承载任何字形证据；水印层透明到 6% 上下，只出现在卡片缝隙与页边，正文区域没有任何覆盖。</li>' +
       '</ol>' +
       '<p class="lg-foot">数据整理：' + esc(DATA.generated_by || '') + '　|　字形图与实物图均标注到原站　|　技术文件路径见上方「技术核验信息」</p>' +
     '</div>' +
@@ -835,7 +835,8 @@ function renderFooter(){
         DATA.chars.length + ' 字 · 共 ' + DATA.chars.reduce((n,c) => n + (c.total || 0), 0) + ' 张字形</span>' +
       '<span>摹写 ≠ 实物　|　数据整理：' + esc(DATA.generated_by || '') + '</span>' +
     '</div>' +
-  '</div>';
+  '</div>' +
+  '<div class="footer-tail" aria-hidden="true"></div>';
 }
 
 /* --------------------------------------------------------------- 抽屉 */
@@ -1277,6 +1278,17 @@ async function loadInkline(){
       img.src = pick.file;
     });
     if (pick.opacity) img.style.opacity = String(pick.opacity);
+    // 整页水印层（方案 1）：与首屏横带同一张，正文在卡片里，只在缝隙与页边露出
+    const root = document.documentElement;
+    const bgOp = Math.max(0.030, Math.min(0.070, (pick.opacity || 0.44) * 0.145));
+    root.style.setProperty('--vbg', 'url("' + pick.file + '")');
+    root.style.setProperty('--vbg-o', bgOp.toFixed(3));
+    // 页脚卷尾（方案 5）：优先拓片，保证与纸底有足够反差
+    const rubs = items.filter(it => it.kind === 'rubbing');
+    const pool = rubs.length ? rubs : items;
+    const tail = pool[Math.floor(Math.random() * pool.length)];
+    root.style.setProperty('--vtail', 'url("' + tail.file + '")');
+    root.style.setProperty('--vtail-o', tail.kind === 'rubbing' ? '0.34' : '0.22');
     band.dataset.title = pick.commons_title || '';
     band.dataset.license = pick.license || '';
     band.dataset.url = pick.description_url || '';

@@ -17,7 +17,8 @@
    "height": 531,
    "download_width": 2936,
    "bytes": 398801,
-   "opacity": 0.44
+   "opacity": 0.44,
+   "kind": "ink"
   },
   {
    "slug": "da-ke-ding-ming",
@@ -34,7 +35,8 @@
    "note": "大克鼎铭文（西周中期，金文）",
    "saved_width": 1400,
    "saved_height": 746,
-   "opacity": 0.24
+   "opacity": 0.24,
+   "kind": "rubbing"
   },
   {
    "slug": "han-shi-tie",
@@ -48,7 +50,8 @@
    "height": 480,
    "download_width": 3200,
    "bytes": 396507,
-   "opacity": 0.44
+   "opacity": 0.44,
+   "kind": "ink"
   },
   {
    "slug": "ji-zhi-wen",
@@ -62,7 +65,8 @@
    "height": 400,
    "download_width": 3200,
    "bytes": 293457,
-   "opacity": 0.44
+   "opacity": 0.44,
+   "kind": "ink"
   },
   {
    "slug": "lanting-xu",
@@ -76,7 +80,8 @@
    "height": 1560,
    "download_width": 1400,
    "bytes": 347222,
-   "opacity": 0.44
+   "opacity": 0.44,
+   "kind": "ink"
   },
   {
    "slug": "qin-zhao-ban",
@@ -93,7 +98,8 @@
    "note": "秦诏版（秦，小篆）",
    "saved_width": 1400,
    "saved_height": 738,
-   "opacity": 0.24
+   "opacity": 0.24,
+   "kind": "rubbing"
   },
   {
    "slug": "sang-luan-tie",
@@ -107,7 +113,8 @@
    "height": 640,
    "download_width": 1400,
    "bytes": 183492,
-   "opacity": 0.44
+   "opacity": 0.44,
+   "kind": "ink"
   },
   {
    "slug": "shu-su-tie",
@@ -121,7 +128,8 @@
    "height": 792,
    "download_width": 3200,
    "bytes": 348170,
-   "opacity": 0.44
+   "opacity": 0.44,
+   "kind": "ink"
   },
   {
    "slug": "zi-xu-tie",
@@ -135,7 +143,8 @@
    "height": 480,
    "download_width": 3200,
    "bytes": 149310,
-   "opacity": 0.44
+   "opacity": 0.44,
+   "kind": "ink"
   }
  ]
 }
