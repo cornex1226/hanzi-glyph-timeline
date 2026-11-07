@@ -706,16 +706,23 @@ body{
 }
 
 /* ---------------------------------------------- 整页固定水印层（只在缝隙/页边露出） */
+/* 整页水印层：绝对定位到 body，高度=文档高度，随页面一起滚动（S3）。
+   顶部 top 让出书法横带的高度，避免两张图重叠（B2）；
+   整体用 mask 向下渐淡，越往下越接近纯纸。 */
+body{ position:relative; }
 .v-behind{
-  position:fixed; inset:0; z-index:50; pointer-events:none;
+  position:absolute; left:0; right:0; bottom:0; top:168px;
+  z-index:50; pointer-events:none; overflow:hidden;
   mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.72) 42%,rgba(0,0,0,.28) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.72) 42%,rgba(0,0,0,.28) 100%);
 }
 .v-behind img{
-  display:block; width:100%; height:100%;
-  object-fit:cover; object-position:center 42%;
-  opacity:var(--vbg-o, .05);
+  display:block; width:100%; height:auto;
+  opacity:var(--vbg-o, .08);
   filter:grayscale(1) contrast(1.02);
 }
+@media (max-width:760px){ .v-behind{ top:112px; } }
 header.topbar, main, .footer{ position:relative; z-index:1; }
 
 /* ---------------------------------------------- 页脚卷尾 */
