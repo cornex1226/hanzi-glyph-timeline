@@ -707,8 +707,12 @@ body{
 
 /* ---------------------------------------------- 整页固定水印层（只在缝隙/页边露出） */
 .v-behind{
-  position:fixed; inset:0; z-index:0; pointer-events:none;
-  background:var(--vbg, none) center 42%/cover no-repeat;
+  position:fixed; inset:0; z-index:50; pointer-events:none;
+  mix-blend-mode:multiply;
+}
+.v-behind img{
+  display:block; width:100%; height:100%;
+  object-fit:cover; object-position:center 42%;
   opacity:var(--vbg-o, .05);
   filter:grayscale(1) contrast(1.02);
 }

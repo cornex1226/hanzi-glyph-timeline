@@ -1280,9 +1280,11 @@ async function loadInkline(){
     if (pick.opacity) img.style.opacity = String(pick.opacity);
     // 整页水印层（方案 1）：与首屏横带同一张，正文在卡片里，只在缝隙与页边露出
     const root = document.documentElement;
-    const bgOp = Math.max(0.030, Math.min(0.070, (pick.opacity || 0.44) * 0.145));
+    const bgOp = Math.max(0.045, Math.min(0.130, (pick.opacity || 0.44) * 0.25));
     root.style.setProperty('--vbg', 'url("' + pick.file + '")');
     root.style.setProperty('--vbg-o', bgOp.toFixed(3));
+    const vbImg = document.getElementById('vBehindImg');
+    if (vbImg && vbImg.getAttribute('src') !== pick.file) vbImg.src = pick.file;
     // 页脚卷尾（方案 5）：优先拓片，保证与纸底有足够反差
     const rubs = items.filter(it => it.kind === 'rubbing');
     const pool = rubs.length ? rubs : items;
